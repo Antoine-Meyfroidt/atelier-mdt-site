@@ -513,7 +513,7 @@ footer{margin-top:0}
         <span class="n">02 — VEILLE EN ABONNEMENT</span>
         <h3>Garder une longueur d'avance</h3>
         <p>Ce que font vos concurrents, les appels d'offres de votre métier, les tendances de votre secteur, ce que l'IA change dans votre métier&nbsp;: je cherche à votre place, et vous recevez l'essentiel par email, lisible en deux minutes, au rythme que vous choisissez. <b>Rien à installer chez vous.</b></p>
-        <span class="px"><strong>300&nbsp;€&nbsp;HT, puis dès 70&nbsp;€&nbsp;HT/mois</strong><span>3 exemples →</span></span>
+        <span class="px"><strong>150&nbsp;€&nbsp;HT, puis dès 70&nbsp;€&nbsp;HT/mois</strong><span>3 exemples →</span></span>
       </a>
       <a class="f" href="exemples-donnees.html">
         <span class="n">03 — DONNÉES ET ÉTUDES</span>
@@ -725,7 +725,7 @@ footer{margin-top:0}
     6:[[34,9],[22,24],[15,17],[9,21],[6,7],[14,22]]
   };
   var ROLES={1:['seule'],2:['revoir','pousser'],3:['revoir','pilier','pousser'],4:['revoir','pilier','saison','pousser'],5:['revoir','pilier','saison','pousser','petite'],6:['revoir','pilier','saison','pousser','petite','autres']};
-  var PALIERS=[['Essentiel','450'+NB+'€'+NB+'HT'],['Étendu','550'+NB+'€'+NB+'HT'],['Complet','700'+NB+'€'+NB+'HT'],['Sur mesure','Sur devis']];
+  var PALIERS=[['Essentiel','500'+NB+'€'+NB+'HT'],['Étendu','600'+NB+'€'+NB+'HT'],['Complet','750'+NB+'€'+NB+'HT'],['Sur mesure','Sur devis']];
   var ANS=['un an','deux ans','trois ans','plus de trois ans'],ANS_C=['Un an','2 ans','3 ans','Plus de 3 ans'];
 
   function liens(detail,dTexte,preuve,pTexte,cta){
@@ -753,7 +753,7 @@ footer{margin-top:0}
 
     if(m==='veille'){
       var f=FREQ[Math.max(0,Math.min(5,Number(c.freq.value)))],ry=RY[etat.rythme]||RY.hebdo;
-      var avant=f[1]?f[1]/2:null,apres=ry.gap/2,an1=300+12*ry.m,l2;
+      var avant=f[1]?f[1]/2:null,apres=ry.gap/2,an1=150+12*ry.m,l2;
       ecrit('o-freq',f[0]);c.freq.setAttribute('aria-valuetext',f[0]);
       if(avant===null)resultat(1,'Par un client',"aujourd'hui : vous l'apprenez le jour où un client négocie",false);
       else resultat(1,'≈'+NB+jours(avant),"aujourd'hui, en moyenne, entre un changement chez un concurrent et le moment où vous le voyez",false);
@@ -761,7 +761,7 @@ footer{margin-top:0}
       else if(apres===avant)l2='avec la veille '+ry.nom+" : le même rythme qu'aujourd'hui, sans le relevé à faire vous-même";
       else l2='avec la veille '+ry.nom+" : moins souvent que vous aujourd'hui — prenez un rythme plus court";
       resultat(2,'≈'+NB+jours(apres),l2,true);
-      resultat(3,euros(an1)+NB+'HT',"la première année : 300 € HT d'installation, puis "+ry.m+NB+'€'+NB+'HT par mois',false);
+      resultat(3,euros(an1)+NB+'HT',"la première année : 150 € HT d'installation, puis "+ry.m+NB+'€'+NB+'HT par mois',false);
       var larg=function(d){return Math.max(2,Math.min(80,d/90*80)).toFixed(1)+'%';};
       $('b-now-w').style.width=avant===null?'80%':larg(avant);
       ecrit('b-now-t',avant===null?'par un client, le jour où il négocie':'≈'+NB+jours(avant));
@@ -811,7 +811,7 @@ footer{margin-top:0}
       ecrit('o-pers',nb(p,'personne','personnes'));c.pers.setAttribute('aria-valuetext',nb(p,'personne','personnes'));
       if(p===1)fmt=['l\'accompagnement individuel',150,'Format : accompagnement individuel — deux heures sur trois tâches de votre semaine, 150'+NB+'€'+NB+'HT'];
       else if(p<=8){pr=400+50*Math.max(0,p-4);fmt=["l'atelier d'équipe",pr,p<=4?"Format : atelier d'équipe de 3 h 30, 400"+NB+'€'+NB+"HT jusqu'à quatre personnes":"Format : atelier d'équipe de 3 h 30, 400"+NB+'€'+NB+'HT + 50'+NB+'€'+NB+'HT par personne au-delà de quatre, soit '+pr+NB+'€'+NB+'HT'];}
-      else if(p>=10){pr=1000+50*(p-4);fmt=['le déploiement structuré',pr,'Format : déploiement structuré — socle 600'+NB+'€'+NB+'HT + atelier 400'+NB+'€'+NB+'HT, + 50'+NB+'€'+NB+'HT par personne au-delà de quatre, soit '+euros(pr)+NB+'HT'];}
+      else if(p>=10){pr=1200+50*(p-4);fmt=['le déploiement structuré',pr,'Format : déploiement structuré — socle 800'+NB+'€'+NB+'HT + atelier 400'+NB+'€'+NB+'HT, + 50'+NB+'€'+NB+'HT par personne au-delà de quatre, soit '+euros(pr)+NB+'HT'];}
       var anI=p*48;
       resultat(1,'≈'+NB+grp(anI)+NB+'h','rendues sur un an, à une heure par personne et par semaine',true);
       resultat(2,'≈'+NB+euros(anI*t),'de temps rendu, chaque année',false);
