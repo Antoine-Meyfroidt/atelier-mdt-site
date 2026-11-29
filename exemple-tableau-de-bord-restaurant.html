@@ -20,8 +20,8 @@
 <meta name="theme-color" content="#10233F">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(assets/fonts/manrope-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
 :root{--nuit:#10233F;--panneau:#182F52;--ambre:#F5B62E;--sourd:#9FB0C8;--trait:#2A4470;--froid:#E9EEF6}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -175,7 +175,7 @@ section.limites{background:var(--nuit);border-top:1px solid var(--trait);border-
 
 /* ══ TABLEAU DE BORD DE DÉMONSTRATION — styles propres à cette page, préfixés .tb ══ */
 .large{max-width:1140px;margin:0 auto;padding:0 22px}
-.tb{--bg:#F2F5FA;--surface:#FFFFFF;--ink:#10233F;--ink-2:#4A6591;--ink-3:#7387A6;--rule:#D3DCE8;--s1:#10233F;--s-hi:#F5B62E;--s-ref:#7387A6;--grid:#D3DCE8;
+.tb{--bg:#F2F5FA;--surface:#FFFFFF;--ink:#10233F;--ink-2:#4A6591;--ink-3:#4A6591;--rule:#D3DCE8;--s1:#10233F;--s-hi:#F5B62E;--s-ref:#7387A6;--grid:#D3DCE8;
   background:var(--bg);color:var(--ink);border-radius:5px;overflow:hidden;font-size:14.5px;line-height:1.6;margin-top:26px;border:1px solid #2A4470}
 .tb *{box-sizing:border-box}
 .tb .band{background:#10233F;color:#E9EEF6;padding:22px 22px 18px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid #2A4470}
@@ -355,7 +355,7 @@ section.limites{background:var(--nuit);border-top:1px solid var(--trait);border-
 
 <section><div class="in">
   <h2 class="lbl">CE QUE COUVRE LE PALIER COMPLET</h2>
-  <div class="palier"><div><div class="k">Sources</div><div class="v">2 à 3</div><div class="m">ici 3</div></div><div><div class="k">Fichiers</div><div class="v">jusqu'à 40</div><div class="m">ici 27</div></div><div><div class="k">Historique</div><div class="v">3 ans</div><div class="m">ici oct. 2023 – sept. 2026</div></div><div><div class="k">Formats</div><div class="v">2 au plus</div><div class="m">ici 2 : changement de caisse</div></div><div><div class="k">Activités</div><div class="v">jusqu'à 15</div><div class="m">ici 12</div></div></div>
+  <div class="palier"><div><div class="k">Sources</div><div class="v">3</div><div class="m">ici 3</div></div><div><div class="k">Fichiers</div><div class="v">jusqu'à 40</div><div class="m">ici 27</div></div><div><div class="k">Historique</div><div class="v">3 ans</div><div class="m">ici oct. 2023 – sept. 2026</div></div><div><div class="k">Formats</div><div class="v">3 au plus</div><div class="m">ici 2 : changement de caisse</div></div><div><div class="k">Activités</div><div class="v">jusqu'à 15</div><div class="m">ici 12</div></div></div>
   <p class="note-palier">Le palier se décide sur le critère le plus élevé : c'est la quantité de données à remettre en ordre qui fait le prix, pas le tableau lui-même. <a href="offres.html#donnees">Les quatre paliers et leurs prix →</a></p>
 </div></section>
 

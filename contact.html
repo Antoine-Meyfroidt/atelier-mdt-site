@@ -20,8 +20,8 @@
 <meta name="theme-color" content="#10233F">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(assets/fonts/manrope-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
 :root{--nuit:#10233F;--panneau:#182F52;--ambre:#F5B62E;--sourd:#9FB0C8;--trait:#2A4470;--froid:#E9EEF6}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -234,6 +234,7 @@ nav .burger{display:none}
         <input class="hp" id="_gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="rgpd">Vos informations servent à vous répondre et à suivre notre échange. Elles sont conservées trois ans, ni cédées ni revendues, et vous pouvez demander leur suppression à tout moment. <a href="mentions-legales.html#donnees" style="color:var(--ambre)">Comment vos données sont traitées</a>.</p>
         <button type="submit">Envoyer</button>
+        <noscript><p style="margin:10px 0 0;font-size:13px;color:var(--sourd)">Sans JavaScript, votre demande part quand même, mais la page de confirmation et l'agenda ne s'affichent pas : pour réserver un créneau, écrivez à antoine@atelier-mdt.fr ou appelez le 07 43 68 80 97.</p></noscript>
         <div class="erreur" id="form-erreur" hidden>L'envoi n'a pas abouti. Vous pouvez réessayer, ou m'écrire directement à <a href="mailto:antoine@atelier-mdt.fr">antoine@atelier-mdt.fr</a>.</div>
       </form>
     </div>

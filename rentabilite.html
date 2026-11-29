@@ -20,8 +20,8 @@
 <meta name="theme-color" content="#10233F">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(assets/fonts/manrope-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
 :root{--nuit:#10233F;--panneau:#182F52;--ambre:#F5B62E;--sourd:#9FB0C8;--trait:#2A4470;--froid:#E9EEF6;--ambre-txt:#8A6210}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -184,7 +184,7 @@ nav .burger{display:none}
     <div class="row"><b>12 h</b><span>par mois dans cet exemple, soit <strong>près de deux journées de travail</strong> rendues à l'équipe</span></div>
     <div class="row"><b>≈ 144 h</b><span>sur une année pleine, pour un forfait payé <strong>une seule fois</strong></span></div>
     <div class="row"><b>≈ 7 sem.</b><span>le temps qu'il faut pour rembourser 500 € au coût horaire retenu</span></div>
-    <div class="note">Hypothèses : gain de 3 h par semaine constaté sur un flux de réservations d'anniversaires en production ; coût horaire chargé de 25 € ; 48 semaines. Un flux de cinq demandes par semaine rapporte moins, un flux de cinquante rapporte davantage. Le premier échange sert précisément à compter vos demandes et à refaire ce calcul avec votre volume.</div>
+    <div class="note">Hypothèses : gain de 3 h par semaine estimé sur un flux de réservations d'anniversaires en production ; coût horaire chargé de 25 € ; 48 semaines. Un flux de cinq demandes par semaine rapporte moins, un flux de cinquante rapporte davantage. Le premier échange sert précisément à compter vos demandes et à refaire ce calcul avec votre volume.</div>
   </div>
   <div class="livre">
     <div><b>Ce que vous recevez</b>Le flux en production sur vos comptes, un document de maintenance écrit pour des non-techniciens, une session de passation d'une heure à votre référent interne.</div>

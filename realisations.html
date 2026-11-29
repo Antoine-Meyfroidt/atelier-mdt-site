@@ -20,7 +20,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(assets/fonts/manrope-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
   :root{--nuit:#10233F;--panneau:#182F52;--ambre:#F5B62E;--sourd:#9FB0C8;--trait:#2A4470;--froid:#E9EEF6}
   *{margin:0;padding:0;box-sizing:border-box}
@@ -143,28 +144,28 @@ nav .burger{display:none}
       <div class="top"><div class="num">RÉALISATION 01</div><div class="go">Voir les 6 pièces →</div></div>
       <h3>Les demandes d'anniversaire se confirment toutes seules</h3>
       <p>Formulaire du site, tri automatique, confirmation personnalisée envoyée depuis la boîte de l'équipe — même le dimanche, en quelques minutes. Livré avec un document de maintenance de quatre pages.</p>
-      <div class="meta"><span><b>3 h</b> récupérées / semaine</span><span><b>Quelques minutes</b> de délai de réponse</span><span>Gravity Forms · Outlook · Power Automate</span></div>
+      <div class="meta"><span><b>≈ 3 h</b> estimées / semaine</span><span><b>Quelques minutes</b> de délai de réponse</span><span>Gravity Forms · Outlook · Power Automate</span></div>
     </a>
 
     <a class="card" href="realisation-02-devis-b2b.html">
       <div class="top"><div class="num">RÉALISATION 02</div><div class="go">Voir les 3 pièces →</div></div>
       <h3>Les demandes de devis arrivent qualifiées, et le prospect le sait</h3>
       <p>Deux notifications conditionnelles : une pour le commercial, une pour le prospect. L'accusé de réception reconnaît le type de projet et récapitule la demande.</p>
-      <div class="meta"><span><b>2 h</b> récupérées / semaine</span><span><b>0</b> lead sans réponse</span><span>Gravity Forms · Notifications HTML</span></div>
+      <div class="meta"><span><b>≈ 2 h</b> estimées / semaine</span><span><b>0</b> lead sans réponse</span><span>Gravity Forms · Notifications HTML</span></div>
     </a>
 
     <a class="card" href="realisation-03-lots.html">
       <div class="top"><div class="num">RÉALISATION 03</div><div class="go">Voir les 8 pièces →</div></div>
       <h3>Les demandes de dons ne débordent plus le budget</h3>
       <p>Trois flux, deux outils, un classeur de pilotage et une jauge mensuelle plafonnée. Chaque association reçoit une réponse, et le budget reste sous contrôle.</p>
-      <div class="meta"><span><b>100 %</b> des demandes traitées</span><span><b>1 / jour</b> exécution automatique</span><span>Make · Power Automate · Excel</span></div>
+      <div class="meta"><span><b>1</b> réponse à chaque demande</span><span><b>1 / jour</b> exécution automatique</span><span>Make · Power Automate · Excel</span></div>
     </a>
 
     <a class="card" href="realisation-04-veille.html">
       <div class="top"><div class="num">RÉALISATION 04</div><div class="go">Voir les 6 pièces →</div></div>
       <h3>Chaque lundi à 8 h, la veille est déjà faite</h3>
-      <p>Sept concurrents, six indicateurs, collecte automatisée sur quatre sources en parallèle, analyse et envoi. Le rapport ne s'arrête pas aux chiffres : il dit ce qui a bougé.</p>
-      <div class="meta"><span><b>14</b> modules dans le scénario</span><span><b>8 h 01</b> chaque lundi</span><span>Make · Apify · Claude · Excel · Outlook</span></div>
+      <p>Sept concurrents, six indicateurs, collecte automatisée sur quatre sources, analyse et envoi. Le rapport ne s'arrête pas aux chiffres : il dit ce qui a bougé.</p>
+      <div class="meta"><span><b>11</b> modules dans le scénario</span><span><b>8 h 01</b> chaque lundi</span><span>Make · Apify · Claude · Excel · Outlook</span></div>
     </a>
 
     <a class="card" href="realisation-05-data.html">
@@ -175,8 +176,8 @@ nav .burger{display:none}
     </a>
 
     <a class="card" href="realisation-06-ia.html">
-      <div class="top"><div class="num">RÉALISATION 06</div><div class="go">Voir les 7 pièces →</div></div>
-      <h3>Une équipe de terrain qui utilise l'IA au quotidien</h3>
+      <div class="top"><div class="num">RÉALISATION 06</div><div class="go">Voir les 6 pièces →</div></div>
+      <h3>Une équipe de terrain outillée en IA</h3>
       <p>Dix projets avec instructions et niveaux d'accès, dont un projet d'accueil, deux ateliers nominatifs, quatre skills distribués. De zéro usage à un dispositif structuré, construit par couches successives.</p>
       <div class="meta"><span><b>10</b> projets IA</span><span><b>2</b> ateliers · 22 et 32 diapositives</span><span>Claude · Skills</span></div>
     </a>
@@ -191,8 +192,8 @@ nav .burger{display:none}
     <a class="card" href="realisation-08-benchmark.html">
       <div class="top"><div class="num">RÉALISATION 08</div><div class="go">Voir les 3 pièces →</div></div>
       <h3>Un prix fixé sur des données, pas sur une intuition</h3>
-      <p>Relevé des comparables régionaux sur neuf critères, sources croisées et notées en fiabilité, trois constats qui ont recadré la question de départ.</p>
-      <div class="meta"><span><b>3</b> zones de marché</span><span><b>2</b> sources croisées par prix</span><span>Étude de marché · Excel</span></div>
+      <p>Relevé des comparables régionaux sur neuf critères, sources publiques notées en fiabilité, trois constats qui ont recadré la question de départ.</p>
+      <div class="meta"><span><b>3</b> zones de marché</span><span><b>10</b> prix relevés, source et fiabilité notées</span><span>Étude de marché · Excel</span></div>
     </a>
 
   </div>
