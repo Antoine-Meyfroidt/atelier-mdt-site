@@ -204,6 +204,14 @@ nav .burger{display:none}
 /* Le sommaire est un <nav> : il ne doit pas hériter de la barre du menu (collante, bordure basse). */
 nav.sommaire{position:static!important;top:auto!important;z-index:auto!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:0!important}
 @media(max-width:860px){nav .brand .wm em{display:none!important}}
+/* Tarif après lancement (29/11/2026) : écrit à côté du prix de lancement, jamais barré. */
+.tarif-apres{display:block;margin-top:7px;font-size:12.5px;line-height:1.45;color:var(--sourd)}
+.tarif-apres strong{color:var(--froid);font-weight:700;white-space:nowrap}
+.prix .tarif-apres{max-width:236px;margin-left:auto;padding-top:7px;border-top:1px solid var(--trait)}
+.ry .tarif-apres{margin-top:9px;padding-top:8px;border-top:1px dashed var(--trait);font-size:12.3px;line-height:1.55}
+.paliers tr.tarif-apres-l td{color:var(--froid);font-weight:700;white-space:nowrap}
+@media(max-width:640px){.prix .tarif-apres{max-width:none;margin-left:0}}
+
 </style>
 </head>
 <body>
@@ -225,7 +233,7 @@ nav.sommaire{position:static!important;top:auto!important;z-index:auto!important
   <div class="eyebrow">OFFRES</div>
   <h1>Des prix écrits, avant qu'on se parle</h1>
   <p class="sub">Tout est en forfait ou en abonnement sans engagement. Pas de taux horaire caché, pas de surprise en fin de mission. Ce que vous lisez ici est ce que vous lirez sur le devis.</p>
-  <div class="bandeau"><span class="tag">PRIX DE LANCEMENT</span><div><b>Valables pour les premiers clients.</b></div></div>
+  <div class="bandeau"><span class="tag">PRIX DE LANCEMENT</span><div><b>Valables pour les premiers clients.</b> Sous chaque prix, le tarif qui s'appliquera ensuite.</div></div>
   <div class="liens2">
     <a href="realisations.html">Des preuves de ce qui est déjà fait&nbsp;? →</a>
     <a href="rentabilite.html">L'investissement en vaut-il la peine&nbsp;? →</a>
@@ -248,7 +256,7 @@ nav.sommaire{position:static!important;top:auto!important;z-index:auto!important
   <h2 class="lbl">AUTOMATISATION</h2>
   <div class="off">
   <div><h3>Automatiser le traitement d'une demande</h3><p class="d">Demandes de réservation, de devis, de contact, de partenariat : chaque message reçoit une réponse immédiate et personnalisée, envoyée depuis vos adresses. Votre équipe ne traite plus que ce qui demande un jugement.</p><ul><li>Construit <b>sur vos comptes</b> : vous en restez propriétaire</li><li>Document de maintenance rédigé pour des non-techniciens</li><li>Session de passation d'une heure à votre référent interne</li><li>Aucune maintenance imposée — interventions ultérieures sur devis, si vous le souhaitez</li></ul><p class="renta"><a href="rentabilite.html#auto">Ce que ça rapporte, en chiffres →</a></p><p class="exlien"><a href="exemples-automatisation.html">Sept exemples de flux automatisables →</a></p><p class="alire"><span>À lire avant de décider&nbsp;:</span> <a href="article-automatiser-demandes-de-devis.html">Répondre à chaque demande de devis le jour même</a> · <a href="questions.html#maintenance">Pourquoi aucune maintenance n'est incluse&nbsp;?</a> · <a href="questions.html#propriete">Qui est propriétaire de ce qui est construit&nbsp;?</a></p></div>
-  <div class="prix"><div class="from">FORFAIT, À PARTIR DE</div><b>500 €</b><span>HT · selon la complexité du flux</span><span class="delai">LIVRÉ EN 3 SEMAINES</span></div>
+  <div class="prix"><div class="from">FORFAIT, À PARTIR DE</div><b>500 €</b><span>HT · selon la complexité du flux</span><span class="tarif-apres">Tarif après lancement&nbsp;: <strong>dès 700 € HT</strong></span><span class="delai">LIVRÉ EN 3 SEMAINES</span></div>
 </div>
 </div></section>
 
@@ -256,27 +264,27 @@ nav.sommaire{position:static!important;top:auto!important;z-index:auto!important
   <h2 class="lbl">VEILLE EN ABONNEMENT</h2>
   <div class="off">
   <div><h3>Veille en abonnement</h3><p class="d">Les virages qu'une entreprise rate se paient rarement tout de suite, mais ils se paient. Savoir ce que font vos concurrents, ce qui s'ouvre sur votre marché et ce que l'IA change dans votre métier, c'est garder une longueur d'avance. Encore faut-il avoir le temps de chercher, et savoir où et quoi chercher&nbsp;: c'est ce que je fais pour vous. Vous recevez l'essentiel par email, lisible en deux minutes, au rythme de votre choix — sans rien installer.</p><ul><li>Vous choisissez <b>le thème, le rythme, le jour et l'heure</b> de réception</li><li>Veille concurrentielle : jusqu'à 5 concurrents suivis</li><li><b>Sans engagement</b>, résiliable avec trente jours de préavis, effet à la fin de la période mensuelle où il expire</li><li>Changement de rythme : <b>50 € HT</b>, effet le mois suivant</li></ul><p class="renta"><a href="rentabilite.html#veille">Ce que ça rapporte, en chiffres →</a></p><p class="exlien"><a href="exemples-veille.html">Trois exemples de veilles →</a></p><p class="alire"><span>À lire avant de décider&nbsp;:</span> <a href="article-veille-tendances-secteur.html">Les tendances de votre secteur, sans vous y noyer</a> · <a href="questions.html#arreter-la-veille">Puis-je arrêter la veille quand je veux&nbsp;?</a> · <a href="questions.html#source-de-veille">Que se passe-t-il si une source disparaît&nbsp;?</a></p></div>
-  <div class="prix"><div class="from">INSTALLATION 150 € PUIS</div><b>dès 70 €</b><span>HT par mois · selon le rythme</span><span class="delai">1RE LIVRAISON SOUS 2 SEMAINES</span></div>
+  <div class="prix"><div class="from">INSTALLATION 150 € PUIS</div><b>dès 70 €</b><span>HT par mois · selon le rythme</span><span class="tarif-apres">Tarif après lancement&nbsp;: installation <strong>200 €</strong>, puis <strong>dès 85 € HT</strong> par mois</span><span class="delai">1RE LIVRAISON SOUS 2 SEMAINES</span></div>
 </div>
   <div class="rythmes">
     <div class="ry">
       <div class="nom">MENSUELLE</div>
       <div class="prix2">70 €<em> HT/mois</em></div>
-      <div class="det"><b>1 édition</b> par mois<br>Thème supplémentaire : <b>+35&nbsp;€ HT/mois</b></div>
+      <div class="det"><b>1 édition</b> par mois<br>Thème supplémentaire : <b>+35&nbsp;€ HT/mois</b><span class="tarif-apres">Après lancement&nbsp;: <strong>85&nbsp;€ HT/mois</strong> · thème supplémentaire <strong>+40&nbsp;€ HT/mois</strong></span></div>
     </div>
     <div class="ry">
       <div class="nom">TOUTES LES 2 SEMAINES</div>
       <div class="prix2">85 €<em> HT/mois</em></div>
-      <div class="det"><b>2 éditions</b> par mois<br>Thème supplémentaire : <b>+40&nbsp;€ HT/mois</b></div>
+      <div class="det"><b>2 éditions</b> par mois<br>Thème supplémentaire : <b>+40&nbsp;€ HT/mois</b><span class="tarif-apres">Après lancement&nbsp;: <strong>100&nbsp;€ HT/mois</strong> · thème supplémentaire <strong>+50&nbsp;€ HT/mois</strong></span></div>
     </div>
     <div class="ry reco">
       <span class="tag">RECOMMANDÉ</span>
       <div class="nom">HEBDOMADAIRE</div>
       <div class="prix2">100 €<em> HT/mois</em></div>
-      <div class="det"><b>4 éditions</b> par mois<br>Thème supplémentaire : <b>+50&nbsp;€ HT/mois</b></div>
+      <div class="det"><b>4 éditions</b> par mois<br>Thème supplémentaire : <b>+50&nbsp;€ HT/mois</b><span class="tarif-apres">Après lancement&nbsp;: <strong>120&nbsp;€ HT/mois</strong> · thème supplémentaire <strong>+60&nbsp;€ HT/mois</strong></span></div>
     </div>
   </div>
-  <p class="socle"><b>Installation : 150 € HT, quel que soit le rythme choisi.</b> Premier envoi sous deux semaines. Paiement&nbsp;: l'installation et la première mensualité sont facturées à l'acceptation du devis et payables sous huit jours&nbsp;; les mensualités suivantes sont facturées d'avance, au début de chaque période mensuelle. Thème supplémentaire : +75 € HT à l'installation, puis +35, +40 ou +50 € HT par mois selon le rythme. Changement de rythme en cours d'abonnement : 50 € HT, effet le mois suivant. L'abonnement ne se met pas en pause : il se poursuit, ou il se résilie avec trente jours de préavis&nbsp;; la résiliation prend effet à la fin de la période mensuelle où le préavis expire, et cette période reste due. De mon côté, je peux interrompre les envois quatre semaines par an au plus, en vous prévenant au moins quinze jours avant : ces semaines ne vous sont pas facturées.</p>
+  <p class="socle"><b>Installation : 150 € HT, quel que soit le rythme choisi.</b> Premier envoi sous deux semaines. Paiement&nbsp;: l'installation et la première mensualité sont facturées à l'acceptation du devis et payables sous huit jours&nbsp;; les mensualités suivantes sont facturées d'avance, au début de chaque période mensuelle. Thème supplémentaire : +75 € HT à l'installation, puis +35, +40 ou +50 € HT par mois selon le rythme. Tarif après lancement&nbsp;: installation 200 € HT&nbsp;; thème supplémentaire +100 € HT à l'installation, puis +40, +50 ou +60 € HT par mois. Changement de rythme en cours d'abonnement : 50 € HT, effet le mois suivant. L'abonnement ne se met pas en pause : il se poursuit, ou il se résilie avec trente jours de préavis&nbsp;; la résiliation prend effet à la fin de la période mensuelle où le préavis expire, et cette période reste due. De mon côté, je peux interrompre les envois quatre semaines par an au plus, en vous prévenant au moins quinze jours avant : ces semaines ne vous sont pas facturées.</p>
 
   <h2 class="lbl" style="margin-top:34px">COMMENT CHOISIR VOTRE RYTHME</h2>
   <p class="socle" style="margin-top:0"><b>Même contenu dans les trois cas</b>&nbsp;: seule change la période couverte, donc la longueur du rapport.</p>
@@ -316,8 +324,8 @@ nav.sommaire{position:static!important;top:auto!important;z-index:auto!important
 <section id="donnees"><div class="in">
   <h2 class="lbl">DONNÉES ET PILOTAGE</h2>
   <div class="off">
-  <div><h3>Tableau de bord</h3><p class="d">Vos exports de caisse ou de facturation deviennent un pilotage lisible : saisonnalité, performance par activité, écarts d'une année sur l'autre. Livré avec sa méthodologie.</p><ul><li>Vous m'envoyez vos exports, je nettoie, je fusionne, je construis</li><li>Lisible par un dirigeant en cinq minutes, pas un outil d'analyste</li><li>Option mise à jour périodique : <b>150 € HT par trimestre</b></li><li>Prérequis : pouvoir exporter vos données — c'est la première question que je pose</li></ul><p class="renta"><a href="rentabilite.html#data">Ce que ça rapporte, en chiffres →</a></p><p class="exlien"><a href="exemples-donnees.html">Des exemples concrets de tableaux de bord et d'études →</a></p><p class="alire"><span>À lire avant de décider&nbsp;:</span> <a href="article-tableau-de-bord-ventes.html">5 questions qu'un tableau de bord règle</a> · <a href="questions.html#vos-informations">Que deviennent les informations que je vous transmets&nbsp;?</a></p></div>
-  <div class="prix"><div class="from">FORFAIT, DE</div><b>500 à 750 €</b><span>HT · quatre paliers, sur devis au-delà</span><span class="delai">LIVRÉ EN 2 À 3 SEMAINES</span></div>
+  <div><h3>Tableau de bord</h3><p class="d">Vos exports de caisse ou de facturation deviennent un pilotage lisible : saisonnalité, performance par activité, écarts d'une année sur l'autre. Livré avec sa méthodologie.</p><ul><li>Vous m'envoyez vos exports, je nettoie, je fusionne, je construis</li><li>Lisible par un dirigeant en cinq minutes, pas un outil d'analyste</li><li>Option mise à jour périodique : <b>150 € HT par trimestre</b> (200 € HT par trimestre après le lancement)</li><li>Prérequis : pouvoir exporter vos données — c'est la première question que je pose</li></ul><p class="renta"><a href="rentabilite.html#data">Ce que ça rapporte, en chiffres →</a></p><p class="exlien"><a href="exemples-donnees.html">Des exemples concrets de tableaux de bord et d'études →</a></p><p class="alire"><span>À lire avant de décider&nbsp;:</span> <a href="article-tableau-de-bord-ventes.html">5 questions qu'un tableau de bord règle</a> · <a href="questions.html#vos-informations">Que deviennent les informations que je vous transmets&nbsp;?</a></p></div>
+  <div class="prix"><div class="from">FORFAIT, DE</div><b>500 à 750 €</b><span>HT · quatre paliers, sur devis au-delà</span><span class="tarif-apres">Tarif après lancement&nbsp;: <strong>700 à 1 100 € HT</strong></span><span class="delai">LIVRÉ EN 2 À 3 SEMAINES</span></div>
 </div>
   <div style="padding-bottom:24px;border-bottom:1px solid var(--trait)">
     <p class="pourquoi"><b>Pourquoi le prix varie.</b> Construire le tableau prend le même temps chez tout le monde&nbsp;; ce qui change, c'est la remise en ordre de vos exports. Un an d'un seul logiciel, c'est une demi-journée&nbsp;; trois ans de deux logiciels qui ont changé de format, trois fois plus. Le prix suit la quantité de données à remettre en ordre, pas le tableau lui-même.</p>
@@ -331,6 +339,7 @@ nav.sommaire{position:static!important;top:auto!important;z-index:auto!important
           <th class="p">Sur mesure<em>devis</em></th>
         </tr></thead>
         <tbody>
+          <tr class="tarif-apres-l"><th>Tarif après lancement</th><td>700 € HT</td><td>850 € HT</td><td>1 100 € HT</td><td>devis</td></tr>
           <tr><th>Sources de données</th><td>1 (caisse <b>ou</b> facturation)</td><td>2</td><td>3</td><td>4 et plus</td></tr>
           <tr><th>Fichiers à fusionner</th><td>jusqu'à 6</td><td>jusqu'à 18</td><td>jusqu'à 40</td><td>plus de 40</td></tr>
           <tr><th>Historique</th><td>1 an</td><td>2 ans</td><td>3 ans</td><td>plus de 3 ans</td></tr>
@@ -349,7 +358,7 @@ nav.sommaire{position:static!important;top:auto!important;z-index:auto!important
   </div>
   <div class="off">
   <div><h3>Étude ponctuelle</h3><p class="d">Rentabilité d'un produit ou d'un partenariat, benchmark tarifaire de votre marché : une décision qui engage mérite un chiffrage avant, pas un regret après.</p><ul><li>Coût complet, point mort, scénarios prudents, recommandation explicite</li><li>Sources publiques croisées et notées en fiabilité pour un benchmark</li><li>Périmètre fermé et prix fixé au devis</li></ul><p class="renta"><a href="rentabilite.html#data">Ce que ça rapporte, en chiffres →</a></p><p class="exlien"><a href="exemples-donnees.html">Des exemples d'études →</a></p><p class="alire"><span>À lire avant de décider&nbsp;:</span> <a href="questions.html#si-ca-ne-marche-pas">Et si ça ne marche pas&nbsp;?</a></p></div>
-  <div class="prix"><div class="from">SUR DEVIS, À PARTIR DE</div><b>450 €</b><span>HT · selon le périmètre</span><span class="delai">2 À 3 SEMAINES</span></div>
+  <div class="prix"><div class="from">SUR DEVIS, À PARTIR DE</div><b>450 €</b><span>HT · selon le périmètre</span><span class="tarif-apres">Tarif après lancement&nbsp;: <strong>dès 800 € HT</strong></span><span class="delai">2 À 3 SEMAINES</span></div>
 </div>
 </div></section>
 
@@ -358,16 +367,17 @@ nav.sommaire{position:static!important;top:auto!important;z-index:auto!important
   <p class="socle" style="margin-top:0;margin-bottom:6px;font-size:14.5px;max-width:70ch">L'IA est l'un des virages à ne pas manquer. La question n'est plus de savoir s'il faut le prendre, mais comment&nbsp;: quoi lui confier, dans quel cadre, avec quelles limites, dans votre métier. Que vous cherchiez à rattraper vos concurrents ou à prendre de l'avance, je pars de votre niveau&nbsp;: un questionnaire vous est envoyé avant la première séance, et l'accompagnement se construit sur vos réponses.</p>
   <div class="off">
   <div><h3>Accompagnement individuel</h3><p class="d">Deux heures en visio sur vos tâches réelles — pas de théorie — puis deux supports personnalisés d'après votre métier, l'un pour démarrer, l'autre pour aller plus loin.</p><ul><li>Pour un dirigeant, un libéral, un gérant</li><li>Après notre échange, vous recevez en un seul envoi <b>le devis, les créneaux proposés et le questionnaire de niveau</b>, à me retourner deux jours ouvrés avant la séance</li><li>Deux supports remis par email après la séance — <b>la prestation s'arrête là</b>, sans support ouvert ensuite</li><li>Des usages que vous pouvez reproduire le lendemain</li></ul><p class="renta"><a href="rentabilite.html#ia">Ce que ça rapporte, en chiffres →</a></p><p class="exlien"><a href="exemples-ia.html">Six exemples d'accompagnement →</a></p><p class="alire"><span>À lire avant de décider&nbsp;:</span> <a href="article-ia-equipe-laisse-tomber.html">Votre équipe a testé l'IA puis laissé tomber&nbsp;?</a> · <a href="questions.html#claude-chatgpt-copilot">Claude, ChatGPT ou Copilot&nbsp;?</a></p></div>
-  <div class="prix"><div class="from">FORFAIT</div><b>150 €</b><span>HT</span><span class="delai">SOUS 2 SEMAINES</span></div>
+  <div class="prix"><div class="from">FORFAIT</div><b>150 €</b><span>HT</span><span class="tarif-apres">Tarif après lancement&nbsp;: <strong>190 € HT</strong></span><span class="delai">SOUS 2 SEMAINES</span></div>
 </div>
   <div class="off">
   <div><h3>Atelier d'équipe</h3><p class="d"><b>Trois heures trente, pause comprise</b>, sur les cas concrets de votre équipe. Chaque participant reçoit ensuite un complément personnalisé.</p><ul><li>Jusqu'à 4 participants inclus · <b>+50 € HT</b> par participant supplémentaire, complément compris · 8 au plus</li><li>Questionnaire de niveau envoyé aux participants après signature</li><li><b>Je me déplace chez vous</b>, selon mes disponibilités — en visio si vous préférez, mais l'atelier fonctionne mieux sur place</li><li>Déplacement : <b>compris</b> dans Rennes et 15 km alentour · <b>60 € HT</b> de 15 à 40 km · <b>120 € HT</b> de 40 à 80 km · au-delà, visio ou devis</li></ul><p class="renta"><a href="rentabilite.html#ia">Ce que ça rapporte, en chiffres →</a></p><p class="exlien"><a href="exemples-ia.html">Six exemples d'accompagnement →</a></p><p class="alire"><span>À lire avant de décider&nbsp;:</span> <a href="questions.html#deplacements">Vous déplacez-vous&nbsp;?</a> · <a href="questions.html#opco">Est-ce pris en charge par mon OPCO&nbsp;?</a></p></div>
-  <div class="prix"><div class="from">FORFAIT, À PARTIR DE</div><b>400 €</b><span>HT · 3 h 30 sur place</span><span class="delai">SOUS 2 SEMAINES</span></div>
+  <div class="prix"><div class="from">FORFAIT, À PARTIR DE</div><b>400 €</b><span>HT · 3 h 30 sur place</span><span class="tarif-apres">Tarif après lancement&nbsp;: <strong>dès 550 € HT</strong></span><span class="delai">SOUS 2 SEMAINES</span></div>
 </div>
   <div class="off">
   <div><h3>Déploiement IA structuré</h3><p class="d">Pour les structures de dix personnes et plus : un espace de travail organisé par domaine métier, avec instructions et documents de référence, comme celui présenté dans les réalisations. <b>Socle et atelier ne se vendent pas séparément</b> : des outils livrés sans accompagnement ne servent pas.</p><ul><li><b>Socle, 800 € HT : jusqu'à six domaines métier</b> — assistants par métier, niveaux d'accès, ce que l'assistant ne doit pas faire, guide d'accueil · <b>+60 € HT</b> par domaine supplémentaire</li><li><b>Atelier de 3 h 30 inclus, 400 € HT</b> — même barème de déplacement s'il se tient sur site</li><li>Passation d'une heure à votre référent interne, comprise · livrable individuel au-delà de quatre participants : <b>+50 € HT par personne</b>, jusqu'à 20</li><li>Exemple&nbsp;: 12 personnes et 8 domaines métier — socle 800 € + 2 domaines × 60 € + atelier 400 € + 8 livrables individuels × 50 € = <b>1 720 € HT</b></li><li><b>Proposé sur Claude</b>&nbsp;; ailleurs, on en parle au cas par cas</li><li>Abonnement à l'outil souscrit et payé par vous, hors devis — plan Team d'Anthropic : <b>20 à 25 $ par personne et par mois</b> selon l'engagement, dès deux utilisateurs <span style="color:#9FB0C8">(grille officielle relevée en septembre 2026, à revérifier avant de signer)</span></li></ul><p class="renta"><a href="rentabilite.html#ia">Ce que ça rapporte, en chiffres →</a></p><p class="exlien"><a href="exemples-ia.html">Six exemples d'accompagnement →</a></p><p class="alire"><span>À lire avant de décider&nbsp;:</span> <a href="questions.html#plus-grandes-structures">Travaillez-vous avec de plus grandes structures&nbsp;?</a></p></div>
-  <div class="prix"><div class="from">À PARTIR DE</div><b>1 200 €</b><span>HT · socle 800 € + atelier 400 €</span><span class="delai">LIVRÉ EN 3 SEMAINES</span></div>
+  <div class="prix"><div class="from">À PARTIR DE</div><b>1 200 €</b><span>HT · socle 800 € + atelier 400 €</span><span class="tarif-apres">Tarif après lancement&nbsp;: <strong>dès 1 500 € HT</strong> · socle 1 000 € + atelier 500 €</span><span class="delai">LIVRÉ EN 3 SEMAINES</span></div>
 </div>
+  <p class="alire" style="margin-top:20px"><span>Organisme de formation certifié&nbsp;?</span> <a href="formations.html">Trois programmes de formation à l'IA, à porter à votre catalogue</a></p>
 </div></section>
 
 <section id="deroulement"><div class="in">
