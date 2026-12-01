@@ -184,6 +184,29 @@ section.limites{background:var(--nuit);border-top:1px solid var(--trait);border-
 .demo-une span.d{display:block;font-size:13.5px;color:var(--sourd);margin-top:3px;max-width:60ch}
 .demo-une .go{font-size:13px;font-weight:800;color:var(--froid);white-space:nowrap}
 .demo-une:hover .go{text-decoration:underline}
+
+/* ══ BARRE DES FAMILLES — lot du 01/12/2026, bloc autonome ══ */
+.barre-familles{z-index:15;background:rgba(16,35,63,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--trait,#2A4470)}
+.barre-familles.colle{position:sticky;top:75px;margin-top:28px;border-top:1px solid var(--trait,#2A4470)}
+.barre-familles.fixe{position:fixed;top:75px;left:0;right:0;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.barre-familles.fixe.visible{opacity:1;visibility:visible;transform:none}
+.barre-familles .in{display:flex;align-items:center;gap:6px;padding-top:8px;padding-bottom:8px;overflow-x:auto;scrollbar-width:none}
+.barre-familles .in::-webkit-scrollbar{display:none}
+.barre-familles .k{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--sourd,#9FB0C8);margin-right:8px}
+.barre-familles a{flex:none;font-size:13.5px;font-weight:700;line-height:1.2;color:var(--froid,#E9EEF6);text-decoration:none;padding:8px 13px;border:1px solid var(--trait,#2A4470);border-radius:999px;white-space:nowrap}
+.barre-familles a:hover{border-color:var(--ambre,#F5B62E);color:var(--ambre,#F5B62E)}
+.barre-familles a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outline-offset:2px}
+.barre-familles a.on,.barre-familles a.on:hover{background:var(--ambre,#F5B62E);border-color:var(--ambre,#F5B62E);color:#10233F}
+.barre-familles a .c{display:none}
+@media(max-width:800px){.barre-familles.colle,.barre-familles.fixe{top:63px}}
+@media(max-width:760px){.barre-familles .k{display:none}}
+@media(max-width:620px){.barre-familles a{font-size:13px;padding:8px 11px}.barre-familles a .l{display:none}.barre-familles a .c{display:inline}}
+@media(max-width:374px){.barre-familles .in{gap:5px}.barre-familles a{font-size:12px;padding:8px 7px}}
+@media(prefers-reduced-motion:reduce){.barre-familles.fixe{transition:none}}
+@media print{.barre-familles{display:none}}
+section[id]{scroll-margin-top:112px}
+.ex{scroll-margin-top:118px}
+@media(max-width:800px){section[id]{scroll-margin-top:100px}.ex{scroll-margin-top:106px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://atelier-mdt.fr/"}, {"@type": "ListItem", "position": 2, "name": "Exemples", "item": "https://atelier-mdt.fr/exemples.html"}, {"@type": "ListItem", "position": 3, "name": "Six briques pour travailler avec l'IA, seul ou en équipe", "item": "https://atelier-mdt.fr/exemples-ia.html"}]}</script>
 </head>
@@ -208,6 +231,7 @@ section.limites{background:var(--nuit);border-top:1px solid var(--trait);border-
   <p class="sub">L'IA est l'un des virages à ne pas manquer. Reste à savoir comment le prendre&nbsp;: quoi lui confier, dans quel cadre, avec quelles limites. Je pars de votre niveau, évalué par un questionnaire avant de commencer, pour vous aider à rattraper vos concurrents ou à prendre de l'avance.</p>
   <p class="chapo">Offre correspondante&nbsp;: <a href="offres.html">Accompagnement, atelier, déploiement</a>, dès 150 € HT.</p>
 </div></header>
+<div class="barre-familles colle" id="barre-familles" role="navigation" aria-label="Les quatre familles" data-page="exemples" data-famille="ia"><div class="in"><span class="k" aria-hidden="true">LES QUATRE FAMILLES</span><a href="exemples-automatisation.html" data-fam="auto">Automatisation</a><a href="exemples-veille.html" data-fam="veille">Veille</a><a href="exemples-donnees.html" data-fam="data"><span class="l">Tableaux de bord</span><span class="c">Données</span></a><a href="exemples-ia.html" data-fam="ia" class="on" aria-current="page"><span class="l">Accompagnement IA</span><span class="c">IA</span></a></div></div>
 <section id="demonstration" style="padding-top:34px"><div class="in">
   <a class="demo-une" href="exemple-accompagnement-ia.html"><span><span class="k">DÉMONSTRATION INTERACTIVE</span><b>Ce qu'on travaillerait chez vous, seul ou en équipe</b><span class="d">Votre métier et votre niveau : les trois tâches, la demande avant et après. Puis l'espace de travail d'une équipe de quinze personnes.</span></span><span class="go">Essayer →</span></a>
 </div></section>
@@ -319,6 +343,80 @@ section.limites{background:var(--nuit);border-top:1px solid var(--trait);border-
   document.addEventListener('click',function(e){if(n.classList.contains('ouvert')&&!n.contains(e.target))etat(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')etat(false);});
   window.addEventListener('resize',function(){if(window.innerWidth>800)etat(false);});
+})();
+</script>
+<script>
+/* Barre des familles — autonome : aucune dépendance externe, aucun stockage dans le navigateur. */
+(function(){
+  var b=document.getElementById('barre-familles');if(!b)return;
+  var n=document.querySelector('body > nav')||document.querySelector('nav');
+  var page=b.getAttribute('data-page'),fam=b.getAttribute('data-famille')||'';
+  var OFF={auto:'automatisation',veille:'veille',data:'donnees',ia:'ia'};
+  var REN={auto:'auto',veille:'veille',data:'data',ia:'ia'};
+  var EX={auto:'exemples-automatisation.html',veille:'exemples-veille.html',data:'exemples-donnees.html',ia:'exemples-ia.html'};
+  var puces=[].slice.call(b.querySelectorAll('a[data-fam]')),rail=b.firstElementChild,vu=null,verrou=0,attente=false;
+  var liens=n?[].slice.call(n.querySelectorAll('.links a')).map(function(a){return {a:a,h:a.getAttribute('href')||''};}):[];
+  function hauteur(){return n?n.offsetHeight:63;}
+  function centrer(a){if(a&&rail&&rail.scrollWidth>rail.clientWidth)rail.scrollLeft=Math.max(0,a.offsetLeft-(rail.clientWidth-a.offsetWidth)/2);}
+  function caler(){b.style.top=hauteur()+'px';}
+  /* La famille suit le visiteur : les entrées Offres, Exemples et Rentabilité du menu mènent à la famille
+     en cours de lecture ; sans famille en cours, elles retrouvent leur lien d'origine. */
+  function menu(f){
+    liens.forEach(function(l){
+      if(l.a.classList.contains('on'))return;
+      var h=l.h.split('#')[0],c=l.h;
+      if(f){
+        if(h==='offres.html')c='offres.html#'+OFF[f];
+        else if(h==='rentabilite.html')c='rentabilite.html#'+REN[f];
+        else if(h==='exemples.html')c=EX[f];
+      }
+      if(l.a.getAttribute('href')!==c)l.a.setAttribute('href',c);
+    });
+  }
+  function marquer(f){
+    if(f===vu)return;vu=f;
+    puces.forEach(function(a){
+      var on=a.getAttribute('data-fam')===f;
+      a.classList.toggle('on',on);
+      if(on){
+        a.setAttribute('aria-current','true');centrer(a);
+      }else a.removeAttribute('aria-current');
+    });
+    menu(f);
+  }
+  caler();
+  if(b.classList.contains('fixe')){
+    var ids=page==='offres'?OFF:page==='rentabilite'?REN:null,secs=[];
+    if(ids)Object.keys(ids).forEach(function(f){var e=document.getElementById(ids[f]);if(e)secs.push({f:f,el:e});});
+    var fin=secs.length?secs[secs.length-1].el.nextElementSibling:null,rep=document.querySelector(b.getAttribute('data-repere')||'.sommaire');
+    var suivre=function(){
+      attente=false;
+      var hn=hauteur(),seuil=hn+b.offsetHeight+28,act='';
+      secs.forEach(function(s){if(s.el.getBoundingClientRect().top<=seuil)act=s.f;});
+      if(fin&&fin.getBoundingClientRect().top<=seuil)act='';
+      if(secs.length&&Date.now()>verrou)marquer(act);
+      b.classList.toggle('visible',rep?rep.getBoundingClientRect().bottom<hn+b.offsetHeight:(window.pageYOffset||0)>200);
+    };
+    var demander=function(){
+      if(attente)return;attente=true;
+      if(window.requestAnimationFrame)window.requestAnimationFrame(suivre);else window.setTimeout(suivre,50);
+    };
+    var viser=function(h){
+      if(!ids)return;
+      Object.keys(ids).forEach(function(f){if(ids[f]===h){verrou=Date.now()+2200;marquer(f);window.setTimeout(demander,2250);}});
+    };
+    var ancre=function(){viser((location.hash||'').replace('#',''));};
+    puces.forEach(function(a){a.addEventListener('click',function(){if(ids)viser(ids[a.getAttribute('data-fam')]);});});
+    window.addEventListener('hashchange',ancre);
+    window.addEventListener('scroll',demander,{passive:true});
+    window.addEventListener('resize',function(){caler();demander();});
+    window.addEventListener('scrollend',function(){verrou=0;demander();});
+    ancre();suivre();
+  }else{
+    window.addEventListener('resize',function(){caler();centrer(b.querySelector('a.on'));});
+    centrer(b.querySelector('a.on'));
+    menu(fam);
+  }
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4ee482cc16a74712b603b71a2d98cfa1"}'></script><!-- End Cloudflare Web Analytics -->
