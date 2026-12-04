@@ -331,6 +331,27 @@ h2.grand{margin-top:12px;font-size:clamp(28px,3.6vw,40px);font-weight:800;letter
 main .appel a:focus-visible{outline-color:var(--nuit)}
 @media(max-width:760px){.appel .in{grid-template-columns:1fr}}
 footer{margin-top:0}
+
+/* ══ PIED DE PAGE EN QUATRE COLONNES — lot du 01/12/2026 (2), bloc autonome ══ */
+footer .plan-site{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:26px 30px;padding:8px 0 24px;font-size:13.5px;line-height:1.4}
+footer .plan-site .ps-t{margin:0 0 7px;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--ambre,#F5B62E)}
+footer .plan-site ul{list-style:none;margin:0;padding:0}
+footer .plan-site li{margin:0;padding:0;color:var(--sourd,#9FB0C8)}
+footer .plan-site a{display:inline-block;padding:4px 0;color:var(--froid,#E9EEF6);text-decoration:none;overflow-wrap:anywhere}
+footer .plan-site a:hover{color:var(--ambre,#F5B62E);text-decoration:underline}
+footer .plan-site a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outline-offset:2px}
+footer .plan-site a.ps-fort{font-weight:800;color:var(--ambre,#F5B62E)}
+footer .plan-site .ps-lieu{padding:4px 0}
+footer .plan-site .ps-hors a{margin-right:12px}
+footer .plan-site .ps-hors a:last-child{margin-right:0}
+footer .row.ps-bas{padding-top:14px;border-top:1px solid var(--trait,#2A4470);align-items:center}
+footer .row.ps-bas a{display:inline-block;padding:4px 0}
+footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outline-offset:2px}
+@media(max-width:760px){footer .plan-site{grid-template-columns:1fr 1fr;gap:24px 22px}}
+@media(max-width:359px){footer .plan-site{grid-template-columns:1fr}}
+@media print{footer .plan-site{display:block;padding:0 0 4px}footer .plan-site .ps-col{display:none}footer .plan-site .ps-col:last-child{display:block}footer .plan-site .ps-t{display:none}footer .plan-site li{display:inline;margin-right:14px}footer .plan-site a{display:inline;padding:0}footer .plan-site .ps-lieu{padding:0;white-space:nowrap}footer .row.ps-bas{padding-top:8px;border-top:0}footer .row.ps-bas a{padding:0}}
+#brochure{scroll-margin-top:75px}
+@media(max-width:800px){#brochure{scroll-margin-top:63px}}
 </style>
 </head>
 <body>
@@ -648,10 +669,53 @@ footer{margin-top:0}
 </section>
 
 </main>
-<footer><div class="in"><div class="row">
-  <span>Atelier MDT · Automatisation · Veille · Tableaux de bord · Accompagnement IA</span>
-  <span><a href="mailto:antoine@atelier-mdt.fr">antoine@atelier-mdt.fr</a> · <a href="tel:+33743688097">07 43 68 80 97</a> · <a href="https://www.linkedin.com/in/antoine-meyfroidt/" rel="noopener">linkedin.com/in/antoine-meyfroidt</a> · <a href="https://www.malt.fr/profile/antoinemeyfroidt" rel="noopener">Malt</a> · <a href="https://share.google/6U1bBCivJdjeVEOeF" rel="noopener">Fiche Google</a> · <a href="questions.html">Questions fréquentes</a> · <a href="articles.html">Articles</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a></span>
-</div></div></footer>
+<footer><div class="in">
+  <div class="plan-site" role="navigation" aria-label="Plan du site">
+    <div class="ps-col">
+      <p class="ps-t">OFFRES</p>
+      <ul>
+        <li><a href="offres.html#automatisation">Traitement automatisé des demandes</a></li>
+        <li><a href="offres.html#veille">Veille en abonnement</a></li>
+        <li><a href="offres.html#donnees">Tableaux de bord et études</a></li>
+        <li><a href="offres.html#ia">Accompagnement IA</a></li>
+        <li><a href="offres.html">Tous les prix</a></li>
+        <li><a href="rentabilite.html">Ce que ça rapporte</a></li>
+      </ul>
+    </div>
+    <div class="ps-col">
+      <p class="ps-t">PREUVES</p>
+      <ul>
+        <li><a href="realisations.html">Les huit réalisations</a></li>
+        <li><a href="exemples.html">Les 22 exemples</a></li>
+        <li><a href="exemples.html#demonstrations">Les démonstrations</a></li>
+        <li><a href="index.html#brochure">Les deux brochures</a></li>
+      </ul>
+    </div>
+    <div class="ps-col">
+      <p class="ps-t">ATELIER MDT</p>
+      <ul>
+        <li><a href="qui-suis-je.html">Qui suis-je</a></li>
+        <li><a href="questions.html">Questions fréquentes</a></li>
+        <li><a href="articles.html">Articles</a></li>
+        <li><a href="formations.html">Organismes de formation</a></li>
+      </ul>
+    </div>
+    <div class="ps-col">
+      <p class="ps-t">CONTACT</p>
+      <ul>
+        <li><a class="ps-fort" href="contact.html">Échanger 30 minutes</a></li>
+        <li><a href="mailto:antoine@atelier-mdt.fr">antoine@atelier-mdt.fr</a></li>
+        <li><a href="tel:+33743688097">07 43 68 80 97</a></li>
+        <li class="ps-hors"><a href="https://www.linkedin.com/in/antoine-meyfroidt/" rel="noopener">LinkedIn</a> <a href="https://www.malt.fr/profile/antoinemeyfroidt" rel="noopener">Malt</a> <a href="https://share.google/6U1bBCivJdjeVEOeF" rel="noopener">Fiche Google</a></li>
+        <li class="ps-lieu">Rennes et à distance</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row ps-bas">
+    <span>Atelier MDT · Automatisation · Veille · Tableaux de bord · Accompagnement IA</span>
+    <span><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a></span>
+  </div>
+</div></footer>
 
 <script>
 /* Menu mobile — autonome, aucune dépendance externe. */

@@ -111,6 +111,35 @@ nav .burger{display:none}
   nav.ouvert .in .links a.btn-nav{justify-content:center!important;margin-top:16px!important;height:46px!important;padding:0 18px!important;border:0!important;border-radius:5px!important;background:var(--ambre,#F5B62E)!important;color:#10233F!important;font-weight:800!important}
 }
 @media(max-width:860px){nav .brand .wm em{display:none!important}}
+
+/* ══ PIED DE PAGE EN QUATRE COLONNES — lot du 01/12/2026 (2), bloc autonome ══ */
+footer .plan-site{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:26px 30px;padding:8px 0 24px;font-size:13.5px;line-height:1.4}
+footer .plan-site .ps-t{margin:0 0 7px;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--ambre,#F5B62E)}
+footer .plan-site ul{list-style:none;margin:0;padding:0}
+footer .plan-site li{margin:0;padding:0;color:var(--sourd,#9FB0C8)}
+footer .plan-site a{display:inline-block;padding:4px 0;color:var(--froid,#E9EEF6);text-decoration:none;overflow-wrap:anywhere}
+footer .plan-site a:hover{color:var(--ambre,#F5B62E);text-decoration:underline}
+footer .plan-site a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outline-offset:2px}
+footer .plan-site a.ps-fort{font-weight:800;color:var(--ambre,#F5B62E)}
+footer .plan-site .ps-lieu{padding:4px 0}
+footer .plan-site .ps-hors a{margin-right:12px}
+footer .plan-site .ps-hors a:last-child{margin-right:0}
+footer .row.ps-bas{padding-top:14px;border-top:1px solid var(--trait,#2A4470);align-items:center}
+footer .row.ps-bas a{display:inline-block;padding:4px 0}
+footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outline-offset:2px}
+@media(max-width:760px){footer .plan-site{grid-template-columns:1fr 1fr;gap:24px 22px}}
+@media(max-width:359px){footer .plan-site{grid-template-columns:1fr}}
+@media print{footer .plan-site{display:block;padding:0 0 4px}footer .plan-site .ps-col{display:none}footer .plan-site .ps-col:last-child{display:block}footer .plan-site .ps-t{display:none}footer .plan-site li{display:inline;margin-right:14px}footer .plan-site a{display:inline;padding:0}footer .plan-site .ps-lieu{padding:0;white-space:nowrap}footer .row.ps-bas{padding-top:8px;border-top:0}footer .row.ps-bas a{padding:0}}
+
+/* ══ RÉALISATIONS PAR FAMILLE — lot du 01/12/2026 (2), bloc autonome ══ */
+.card .num .fam-nom{color:var(--froid,#E9EEF6)}
+.card .num .fam-nom::before{content:"· ";color:var(--ambre,#F5B62E)}
+.card[id]{scroll-margin-top:91px}
+.card.fam-vue,.card:target{border-color:var(--ambre,#F5B62E)}
+.card:focus-visible{outline:2px solid var(--ambre,#F5B62E);outline-offset:2px}
+@media(max-width:800px){.card[id]{scroll-margin-top:79px}}
+/* Téléphone : l'étiquette passe sous le numéro, sans élargir la ligne (le lien « Voir les pièces » reste à sa place). */
+@media(max-width:560px){.card .num .fam-nom{display:block;width:0;white-space:nowrap;margin-top:3px}.card .num .fam-nom::before{content:none}}
 </style>
 </head>
 <body>
@@ -140,57 +169,57 @@ nav .burger{display:none}
   <h2 class="lbl">LES HUIT RÉALISATIONS</h2>
   <div class="cards">
 
-    <a class="card" href="realisation-01-anniversaires.html">
-      <div class="top"><div class="num">RÉALISATION 01</div><div class="go">Voir les 6 pièces →</div></div>
+    <a class="card" id="famille-auto" data-fam="auto" href="realisation-01-anniversaires.html">
+      <div class="top"><div class="num">RÉALISATION 01 <span class="fam-nom">AUTOMATISATION</span></div><div class="go">Voir les 6 pièces →</div></div>
       <h3>Les demandes d'anniversaire se confirment toutes seules</h3>
       <p>Formulaire du site, tri automatique, confirmation personnalisée envoyée depuis la boîte de l'équipe — même le dimanche, en quelques minutes. Livré avec un document de maintenance de quatre pages.</p>
       <div class="meta"><span><b>≈ 3 h</b> estimées / semaine</span><span><b>Quelques minutes</b> de délai de réponse</span><span>Gravity Forms · Outlook · Power Automate</span></div>
     </a>
 
-    <a class="card" href="realisation-02-devis-b2b.html">
-      <div class="top"><div class="num">RÉALISATION 02</div><div class="go">Voir les 3 pièces →</div></div>
+    <a class="card" data-fam="auto" href="realisation-02-devis-b2b.html">
+      <div class="top"><div class="num">RÉALISATION 02 <span class="fam-nom">AUTOMATISATION</span></div><div class="go">Voir les 3 pièces →</div></div>
       <h3>Les demandes de devis arrivent qualifiées, et le prospect le sait</h3>
       <p>Deux notifications conditionnelles : une pour le commercial, une pour le prospect. L'accusé de réception reconnaît le type de projet et récapitule la demande.</p>
       <div class="meta"><span><b>≈ 2 h</b> estimées / semaine</span><span><b>0</b> lead sans réponse</span><span>Gravity Forms · Notifications HTML</span></div>
     </a>
 
-    <a class="card" href="realisation-03-lots.html">
-      <div class="top"><div class="num">RÉALISATION 03</div><div class="go">Voir les 8 pièces →</div></div>
+    <a class="card" data-fam="auto" href="realisation-03-lots.html">
+      <div class="top"><div class="num">RÉALISATION 03 <span class="fam-nom">AUTOMATISATION</span></div><div class="go">Voir les 8 pièces →</div></div>
       <h3>Les demandes de dons ne débordent plus le budget</h3>
       <p>Trois flux, deux outils, un classeur de pilotage et une jauge mensuelle plafonnée. Chaque association reçoit une réponse, et le budget reste sous contrôle.</p>
       <div class="meta"><span><b>1</b> réponse à chaque demande</span><span><b>1 / jour</b> exécution automatique</span><span>Make · Power Automate · Excel</span></div>
     </a>
 
-    <a class="card" href="realisation-04-veille.html">
-      <div class="top"><div class="num">RÉALISATION 04</div><div class="go">Voir les 6 pièces →</div></div>
+    <a class="card" id="famille-veille" data-fam="veille" href="realisation-04-veille.html">
+      <div class="top"><div class="num">RÉALISATION 04 <span class="fam-nom">VEILLE</span></div><div class="go">Voir les 6 pièces →</div></div>
       <h3>Chaque lundi à 8 h, la veille est déjà faite</h3>
       <p>Sept concurrents, six indicateurs, collecte automatisée sur quatre sources, analyse et envoi. Le rapport ne s'arrête pas aux chiffres : il dit ce qui a bougé.</p>
       <div class="meta"><span><b>11</b> modules dans le scénario</span><span><b>8 h 01</b> chaque lundi</span><span>Make · Apify · Claude · Excel · Outlook</span></div>
     </a>
 
-    <a class="card" href="realisation-05-data.html">
-      <div class="top"><div class="num">RÉALISATION 05</div><div class="go">Voir les 4 pièces →</div></div>
+    <a class="card" id="famille-data" data-fam="data" href="realisation-05-data.html">
+      <div class="top"><div class="num">RÉALISATION 05 <span class="fam-nom">TABLEAUX DE BORD ET ÉTUDES</span></div><div class="go">Voir les 4 pièces →</div></div>
       <h3>Trois ans de ventes enfin lisibles</h3>
       <p>Trente-neuf exports mensuels normalisés en une base unique, deux tableaux de bord et un manuel de lecture pour la direction. Ouvrables dans le navigateur.</p>
       <div class="meta"><span><b>39</b> exports fusionnés</span><span><b>3 ans</b> d'historique</span><span>Excel · HTML</span></div>
     </a>
 
-    <a class="card" href="realisation-06-ia.html">
-      <div class="top"><div class="num">RÉALISATION 06</div><div class="go">Voir les 6 pièces →</div></div>
+    <a class="card" id="famille-ia" data-fam="ia" href="realisation-06-ia.html">
+      <div class="top"><div class="num">RÉALISATION 06 <span class="fam-nom">ACCOMPAGNEMENT IA</span></div><div class="go">Voir les 6 pièces →</div></div>
       <h3>Une équipe de terrain outillée en IA</h3>
       <p>Dix projets avec instructions et niveaux d'accès, dont un projet d'accueil, deux ateliers nominatifs, quatre skills distribués. De zéro usage à un dispositif structuré, construit par couches successives.</p>
       <div class="meta"><span><b>10</b> projets IA</span><span><b>2</b> ateliers · 22 et 32 diapositives</span><span>Claude · Skills</span></div>
     </a>
 
-    <a class="card" href="realisation-07-granites.html">
-      <div class="top"><div class="num">RÉALISATION 07</div><div class="go">Voir les 9 pièces →</div></div>
+    <a class="card" data-fam="data" href="realisation-07-granites.html">
+      <div class="top"><div class="num">RÉALISATION 07 <span class="fam-nom">TABLEAUX DE BORD ET ÉTUDES</span></div><div class="go">Voir les 9 pièces →</div></div>
       <h3>Une étude de rentabilité qui a lancé un produit</h3>
       <p>Coût complet reconstitué, point mort en unités vendues, trois scénarios projetés sur douze mois, recommandation explicite. Le produit est en vente.</p>
       <div class="meta"><span><b>1,1</b> vente / jour d'ouverture pour être rentable</span><span><b>3</b> scénarios chiffrés</span><span>Excel · Analyse fournisseur</span></div>
     </a>
 
-    <a class="card" href="realisation-08-benchmark.html">
-      <div class="top"><div class="num">RÉALISATION 08</div><div class="go">Voir les 3 pièces →</div></div>
+    <a class="card" data-fam="data" href="realisation-08-benchmark.html">
+      <div class="top"><div class="num">RÉALISATION 08 <span class="fam-nom">TABLEAUX DE BORD ET ÉTUDES</span></div><div class="go">Voir les 3 pièces →</div></div>
       <h3>Un prix fixé sur des données, pas sur une intuition</h3>
       <p>Relevé des comparables régionaux sur neuf critères, sources publiques notées en fiabilité, trois constats qui ont recadré la question de départ.</p>
       <div class="meta"><span><b>3</b> zones de marché</span><span><b>10</b> prix relevés, source et fiabilité notées</span><span>Étude de marché · Excel</span></div>
@@ -206,10 +235,53 @@ nav .burger{display:none}
 </div></div>
 
 </main>
-<footer><div class="in"><div class="row">
-  <span>Atelier MDT · Automatisation · Veille · Tableaux de bord · Accompagnement IA</span>
-  <span><a href="mailto:antoine@atelier-mdt.fr">antoine@atelier-mdt.fr</a> · <a href="tel:+33743688097">07 43 68 80 97</a> · <a href="https://www.linkedin.com/in/antoine-meyfroidt/" rel="noopener">linkedin.com/in/antoine-meyfroidt</a> · <a href="https://www.malt.fr/profile/antoinemeyfroidt" rel="noopener">Malt</a> · <a href="https://share.google/6U1bBCivJdjeVEOeF" rel="noopener">Fiche Google</a> · <a href="questions.html">Questions fréquentes</a> · <a href="articles.html">Articles</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a></span>
-</div></div></footer>
+<footer><div class="in">
+  <div class="plan-site" role="navigation" aria-label="Plan du site">
+    <div class="ps-col">
+      <p class="ps-t">OFFRES</p>
+      <ul>
+        <li><a href="offres.html#automatisation">Traitement automatisé des demandes</a></li>
+        <li><a href="offres.html#veille">Veille en abonnement</a></li>
+        <li><a href="offres.html#donnees">Tableaux de bord et études</a></li>
+        <li><a href="offres.html#ia">Accompagnement IA</a></li>
+        <li><a href="offres.html">Tous les prix</a></li>
+        <li><a href="rentabilite.html">Ce que ça rapporte</a></li>
+      </ul>
+    </div>
+    <div class="ps-col">
+      <p class="ps-t">PREUVES</p>
+      <ul>
+        <li><a href="realisations.html">Les huit réalisations</a></li>
+        <li><a href="exemples.html">Les 22 exemples</a></li>
+        <li><a href="exemples.html#demonstrations">Les démonstrations</a></li>
+        <li><a href="index.html#brochure">Les deux brochures</a></li>
+      </ul>
+    </div>
+    <div class="ps-col">
+      <p class="ps-t">ATELIER MDT</p>
+      <ul>
+        <li><a href="qui-suis-je.html">Qui suis-je</a></li>
+        <li><a href="questions.html">Questions fréquentes</a></li>
+        <li><a href="articles.html">Articles</a></li>
+        <li><a href="formations.html">Organismes de formation</a></li>
+      </ul>
+    </div>
+    <div class="ps-col">
+      <p class="ps-t">CONTACT</p>
+      <ul>
+        <li><a class="ps-fort" href="contact.html">Échanger 30 minutes</a></li>
+        <li><a href="mailto:antoine@atelier-mdt.fr">antoine@atelier-mdt.fr</a></li>
+        <li><a href="tel:+33743688097">07 43 68 80 97</a></li>
+        <li class="ps-hors"><a href="https://www.linkedin.com/in/antoine-meyfroidt/" rel="noopener">LinkedIn</a> <a href="https://www.malt.fr/profile/antoinemeyfroidt" rel="noopener">Malt</a> <a href="https://share.google/6U1bBCivJdjeVEOeF" rel="noopener">Fiche Google</a></li>
+        <li class="ps-lieu">Rennes et à distance</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row ps-bas">
+    <span>Atelier MDT · Automatisation · Veille · Tableaux de bord · Accompagnement IA</span>
+    <span><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a></span>
+  </div>
+</div></footer>
 
 <script>
 /* Menu mobile — autonome, aucune dépendance externe. */
@@ -226,6 +298,32 @@ nav .burger{display:none}
   document.addEventListener('click',function(e){if(n.classList.contains('ouvert')&&!n.contains(e.target))etat(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')etat(false);});
   window.addEventListener('resize',function(){if(window.innerWidth>800)etat(false);});
+})();
+</script>
+<script>
+/* Réalisations par famille — arrivée par realisations.html#famille-… : les cartes de la famille sont encadrées,
+   rien n'est masqué, et les entrées Offres, Exemples et Rentabilité du menu mènent à cette famille.
+   Autonome : aucune dépendance externe, aucun stockage dans le navigateur. */
+(function(){
+  var OFF={auto:'automatisation',veille:'veille',data:'donnees',ia:'ia'};
+  var EX={auto:'exemples-automatisation.html',veille:'exemples-veille.html',data:'exemples-donnees.html',ia:'exemples-ia.html'};
+  var n=document.querySelector('body > nav')||document.querySelector('nav');
+  var liens=n?[].slice.call(n.querySelectorAll('.links a')).map(function(a){return {a:a,h:a.getAttribute('href')||''};}):[];
+  var cartes=[].slice.call(document.querySelectorAll('.card[data-fam]'));
+  function voir(){
+    var m=/^#famille-(auto|veille|data|ia)$/.exec(location.hash||''),f=m?m[1]:'';
+    cartes.forEach(function(c){c.classList.toggle('fam-vue',!!f&&c.getAttribute('data-fam')===f);});
+    liens.forEach(function(l){
+      var c=l.h;
+      if(f){
+        if(l.h==='offres.html')c='offres.html#'+OFF[f];
+        else if(l.h==='rentabilite.html')c='rentabilite.html#'+f;
+        else if(l.h==='exemples.html')c=EX[f];
+      }
+      if(l.a.getAttribute('href')!==c)l.a.setAttribute('href',c);
+    });
+  }
+  window.addEventListener('hashchange',voir);voir();
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4ee482cc16a74712b603b71a2d98cfa1"}'></script><!-- End Cloudflare Web Analytics -->
