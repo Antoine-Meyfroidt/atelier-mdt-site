@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Test de positionnement IA en 3 minutes — Atelier MDT</title>
-<meta name="description" content="Onze questions, trois minutes : trouvez le niveau de formation à l'IA générative qui vous correspond, Premiers pas ou Approfondi, et la fiche programme adaptée.">
+<meta name="description" content="Onze questions au plus, trois minutes : trouvez le niveau de formation à l'IA générative qui vous correspond, Premiers pas ou Approfondi, et la fiche programme adaptée.">
 <link rel="canonical" href="https://atelier-mdt.fr/positionnement.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://atelier-mdt.fr/positionnement.html">
@@ -223,7 +223,7 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
 <header class="h"><div class="in tp">
   <div class="eyebrow">FORMATIONS IA · TEST DE POSITIONNEMENT</div>
   <h1>Quel niveau de formation à l'IA vous correspond&nbsp;?</h1>
-  <p class="sub">Onze questions, environ trois minutes. Répondez selon ce que vous faites vraiment&nbsp;: il n'y a pas de piège, et «&nbsp;je ne l'ai jamais fait&nbsp;» est une réponse utile.</p>
+  <p class="sub">Onze questions au plus, environ trois minutes. Répondez selon ce que vous faites vraiment&nbsp;: il n'y a pas de piège, et «&nbsp;je ne l'ai jamais fait&nbsp;» est une réponse utile.</p>
 </div></header>
 <section style="padding-top:0"><div class="in tp"><div id="tp" aria-live="polite"><noscript><p class="tp-card">Ce test a besoin de JavaScript. Vous pouvez aussi m'écrire à antoine@atelier-mdt.fr.</p></noscript></div>
 <p class="retour no-print"><a href="formations.html">Les programmes de formation →</a> &nbsp;·&nbsp; <a href="index.html">L'accueil</a></p>
@@ -297,12 +297,13 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
 window.TP_CONFIG = {
   mode: 'site',
   version: '2026-12-07',
-  /* Adresse de réception des réponses (webhook Make) : à renseigner au déploiement, jamais recopiée ailleurs. Vide = rien n'est envoyé. */
-  endpoint: 'https://hook.eu1.make.com/mwgdg6x8tmt1h3zktclmmm48i17qwqiw',
+  /* Adresse de réception des réponses : vide depuis le 07/12/2026. Vide = rien n'est envoyé ; ni case à cocher ni adresse email ne sont demandées. Tout ce qui est écrit ici est lisible par n'importe quel visiteur : ne jamais y coller l'adresse d'un webhook. */
+  endpoint: '',
   base: 'assets/',
   baseAbsolue: 'https://atelier-mdt.fr/assets/',
   noteCatalogue: "Ces formations sont proposées par des organismes de formation certifiés : elles ne se réservent pas sur ce site. Pour en parler, ou pour un accompagnement en direct, prenez trente minutes avec moi.",
-  mentionRGPD: "Atelier MDT (Antoine Meyfroidt, entrepreneur individuel) utilise vos coordonnées et vos réponses pour calculer votre résultat et, si vous le demandez, vous l\u2019envoyer. Elles ne servent à vous recontacter que si vous avez coché la case prévue, et ne sont jamais cédées. Conservation : 3 ans après votre dernier échange. Vous pouvez y accéder, les faire rectifier ou supprimer en écrivant à <a href=\"mailto:antoine@atelier-mdt.fr\">antoine@atelier-mdt.fr</a>. <a href=\"mentions-legales.html\">Mentions légales</a>."
+  mentionRGPD: "Atelier MDT (Antoine Meyfroidt, entrepreneur individuel) reçoit vos coordonnées, vos réponses et votre résultat seulement si vous cochez une case ci-dessus, pour vous envoyer votre résultat ou vous recontacter selon la case cochée ; ces données ne sont jamais cédées. Sans case cochée, votre résultat est calculé dans votre navigateur et rien n\u2019est envoyé ni conservé. Conservation : 3 ans après votre dernier échange. Vous pouvez y accéder, les faire rectifier ou supprimer en écrivant à <a href=\"mailto:antoine@atelier-mdt.fr\">antoine@atelier-mdt.fr</a>. <a href=\"mentions-legales.html#positionnement\">Mentions légales</a>.",
+  mentionSansEnvoi: "Vos réponses et votre résultat restent dans votre navigateur : rien n\u2019est envoyé à Atelier MDT ni conservé. <a href=\"mentions-legales.html#positionnement\">Mentions légales</a>."
 };
 </script>
 
@@ -388,36 +389,38 @@ function answered(s){ var v=ans[s.id]; return s.type==='multi' ? (v&&v.length>0)
 
 function renderGate(){
   var site = CFG.mode!=='organisme';
+  var envoi = site && !!CFG.endpoint;
   var h = '<div class="tp-card"><div class="tp-prog"><i style="width:96%"></i></div>'+
    '<div class="tp-step">DERNIÈRE ÉTAPE</div><h2 class="tp-q">Votre résultat est prêt</h2>'+
-   '<p class="tp-help">'+(site?'Indiquez vos coordonnées pour l’afficher.':'Indiquez votre nom pour l’afficher et le transmettre à votre organisme de formation.')+'</p>'+
+   '<p class="tp-help">'+(site?(envoi?'Indiquez votre prénom et votre nom pour l’afficher. L’adresse email n’est nécessaire que si vous cochez une des deux cases.':'Indiquez votre prénom et votre nom pour les afficher sur votre résultat : ils restent dans votre navigateur.'):'Indiquez votre nom pour l’afficher et le transmettre à votre organisme de formation.')+'</p>'+
    '<form id="tp-form" novalidate><div class="tp-two">'+
    '<div class="tp-field"><label for="tp-prenom">Prénom</label><input id="tp-prenom" autocomplete="given-name" required></div>'+
    '<div class="tp-field"><label for="tp-nom">Nom</label><input id="tp-nom" autocomplete="family-name" required></div></div>'+
-   (site?'<div class="tp-field"><label for="tp-email">Adresse email</label><input id="tp-email" type="email" autocomplete="email" required></div>':'')+
+   (envoi?'<div class="tp-field"><label for="tp-email">Adresse email (seulement si vous cochez une case)</label><input id="tp-email" type="email" autocomplete="email"></div>':'')+
    '<div class="tp-hp" aria-hidden="true"><label>Site web<input id="tp-site" tabindex="-1" autocomplete="off"></label></div>'+
-   (site?
+   (envoi?
      '<label class="tp-check"><input type="checkbox" id="tp-envoi"> <span>Je souhaite recevoir par email mon résultat et la fiche programme qui me correspond.</span></label>'+
      '<label class="tp-check"><input type="checkbox" id="tp-contact"> <span>J’accepte qu’Atelier MDT me recontacte par email au sujet de ses formations et accompagnements à l’IA. Je peux retirer cet accord à tout moment.</span></label>'
      :'')+
    '<p class="tp-err" id="tp-err" role="alert"></p>'+
    '<div class="tp-nav"><button class="tp-btn s" type="button" id="tp-back">Retour</button><button class="tp-btn" type="submit">Voir mon résultat</button></div>'+
-   (site?'<p class="tp-legal">'+CFG.mentionRGPD+'</p>':'<p class="tp-legal">Vos réponses restent dans votre navigateur : rien n’est envoyé automatiquement. Vous transmettez vous-même votre résultat à l’organisme.</p>')+
+   (site?'<p class="tp-legal">'+(envoi?CFG.mentionRGPD:CFG.mentionSansEnvoi)+'</p>':'<p class="tp-legal">Vos réponses restent dans votre navigateur : rien n’est envoyé automatiquement. Vous transmettez vous-même votre résultat à l’organisme.</p>')+
    '</form></div>';
   root.innerHTML = h;
   document.getElementById('tp-back').addEventListener('click',function(){ idx=visible().length-1; render(); });
   document.getElementById('tp-form').addEventListener('submit', function(e){
     e.preventDefault();
-    var p=val('tp-prenom'), n=val('tp-nom'), m=site?val('tp-email'):'';
+    var p=val('tp-prenom'), n=val('tp-nom'), m=envoi?val('tp-email'):'';
     var err=document.getElementById('tp-err');
     if(!p||!n){ err.textContent='Merci d’indiquer votre prénom et votre nom.'; return; }
-    if(site && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){ err.textContent='Merci d’indiquer une adresse email valide.'; return; }
+    var coche = envoi && (document.getElementById('tp-envoi').checked || document.getElementById('tp-contact').checked);
+    if(coche && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){ err.textContent='Merci d’indiquer une adresse email valide pour recevoir votre résultat ou être recontacté.'; return; }
     var who={prenom:p, nom:n, email:m,
-      envoi: site && document.getElementById('tp-envoi').checked,
-      contact: site && document.getElementById('tp-contact').checked,
+      envoi: envoi && document.getElementById('tp-envoi').checked,
+      contact: envoi && document.getElementById('tp-contact').checked,
       hp: val('tp-site')};
     var r = evaluer();
-    if (site) envoyer(who, r);
+    if (site && (who.envoi || who.contact)) envoyer(who, r);
     renderResult(who, r);
   });
   document.getElementById('tp-prenom').focus({preventScroll:true});
@@ -494,9 +497,8 @@ function renderResult(who, r){
   if (fz.moins.length && r.niveau!=='prerequis') h+='<p><b>Ce que la formation vous fera travailler</b></p><ul>'+fz.moins.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
   if (site){
     h+='<p class="note">'+CFG.noteCatalogue+'</p>';
-    if (who.envoi && CFG.endpoint) h+= r.format
-      ? '<p class="note">Votre résultat et la fiche programme vont vous être envoyés à '+esc(who.email)+'.</p>'
-      : '<p class="note">Votre situation demande une réponse personnelle plutôt qu\u2019un email automatique : je vous écris directement à '+esc(who.email)+'.</p>';
+    if (who.envoi && CFG.endpoint) h+='<p class="note">'+(r.format ? 'Votre résultat et la fiche programme vont vous être envoyés à '+esc(who.email)+'.' : 'Il n’y a pas de fiche programme pour ce profil : je vous réponds moi-même à '+esc(who.email)+'.')+'</p>';
+    if (!who.envoi && !who.contact) h+='<p class="note">'+(CFG.endpoint?'Vous n’avez coché aucune case : rien':'Rien')+' n’a été envoyé ni conservé. Pensez à imprimer ou à enregistrer ce résultat.</p>';
   }
   h+='<div class="tp-recap"><table>'+recap(who, r)+'</table></div>';
   h+='<div class="tp-actions">'+(site?'<a class="tp-btn" href="contact.html">Échanger 30 minutes</a>':'')+
@@ -533,7 +535,7 @@ function envoyer(who, r){
   data.append('situation', libelle(STEPS[0], ans.situation));
   data.append('reponses', JSON.stringify(ans));
   data.append('version', CFG.version);
-  try { fetch(CFG.endpoint, {method:'POST', mode:'no-cors', body:data}); } catch(e) {}
+  try { fetch(CFG.endpoint, {method:'POST', mode:'no-cors', body:data}).catch(function(){}); } catch(e) {}
 }
 
 render();
