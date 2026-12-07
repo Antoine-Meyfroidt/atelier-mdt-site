@@ -494,9 +494,7 @@ function renderResult(who, r){
   if (fz.moins.length && r.niveau!=='prerequis') h+='<p><b>Ce que la formation vous fera travailler</b></p><ul>'+fz.moins.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
   if (site){
     h+='<p class="note">'+CFG.noteCatalogue+'</p>';
-    if (who.envoi && CFG.endpoint) h+= r.format
-      ? '<p class="note">Votre résultat et la fiche programme vont vous être envoyés à '+esc(who.email)+'.</p>'
-      : '<p class="note">Votre situation demande une réponse personnelle plutôt qu\u2019un email automatique : je vous écris directement à '+esc(who.email)+'.</p>';
+    if (who.envoi && CFG.endpoint) h+='<p class="note">Votre résultat et la fiche programme vont vous être envoyés à '+esc(who.email)+'.</p>';
   }
   h+='<div class="tp-recap"><table>'+recap(who, r)+'</table></div>';
   h+='<div class="tp-actions">'+(site?'<a class="tp-btn" href="contact.html">Échanger 30 minutes</a>':'')+
