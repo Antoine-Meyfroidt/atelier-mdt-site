@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test de positionnement IA en 3 minutes — Atelier MDT</title>
+<meta name="description" content="Onze questions, trois minutes : trouvez le niveau de formation à l'IA générative qui vous correspond, Premiers pas ou Approfondi, et la fiche programme adaptée.">
+<link rel="canonical" href="https://atelier-mdt.fr/positionnement.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atelier-mdt.fr/positionnement.html">
+<meta property="og:site_name" content="Atelier MDT">
+<meta property="og:title" content="Test de positionnement IA en 3 minutes — Atelier MDT">
+<meta property="og:description" content="Trouvez le niveau de formation à l'IA générative qui vous correspond.">
+<meta property="og:image" content="https://atelier-mdt.fr/assets/og-atelier-mdt.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#10233F">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(assets/fonts/manrope-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<style>
+:root{--nuit:#10233F;--panneau:#182F52;--ambre:#F5B62E;--sourd:#9FB0C8;--trait:#2A4470;--froid:#E9EEF6}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--nuit);color:var(--froid);font-family:'Manrope',system-ui,-apple-system,sans-serif;line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.in{max-width:900px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:rgba(16,35,63,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 22px}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+nav .brand svg{color:var(--ambre);flex:none}
+nav .brand span{font-size:16px;font-weight:800;letter-spacing:-.025em}
+nav .links{display:flex;align-items:center;gap:20px}
+nav .links a{color:var(--sourd);text-decoration:none;font-size:13.5px;font-weight:600}
+nav .links a:hover,nav .links a.on{color:var(--froid)}
+nav .cta{background:var(--ambre)!important;color:#10233F!important;padding:9px 15px;border-radius:5px;font-weight:800!important}
+@media(max-width:700px){nav .links a:not(.cta){display:none}}
+header.h{padding:60px 0 6px}
+header.h .eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.09em;color:var(--ambre);margin-bottom:12px}
+header.h h1{font-size:clamp(30px,5.4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.06;max-width:22ch}
+header.h .sub{margin-top:15px;font-size:17px;color:var(--sourd);max-width:58ch}
+section{padding:58px 0 0;scroll-margin-top:64px}
+h2.lbl{font-size:11.5px;font-weight:800;letter-spacing:.09em;color:var(--ambre);padding-bottom:10px;border-bottom:1px solid var(--trait);margin-bottom:24px}
+.txt p{font-size:15.5px;max-width:68ch;margin-bottom:12px;color:#E9EEF6}
+.txt p strong{color:#fff}
+.btn{display:inline-block;padding:13px 22px;font-size:15px;font-weight:700;text-decoration:none;border-radius:5px}
+.btn.p{background:var(--ambre);color:#10233F}
+.btn.s{background:transparent;color:var(--froid);border:1px solid var(--trait)}
+.card{background:var(--panneau);border:1px solid var(--trait);border-radius:7px;padding:20px 22px}
+.filet{border-left:3px solid var(--ambre);padding-left:14px;margin:18px 0;font-size:14.5px;color:var(--sourd);max-width:68ch}
+.filet b{color:var(--froid)}
+footer{margin-top:60px;border-top:1px solid var(--trait);padding:24px 0 46px;font-size:12.5px;color:var(--sourd)}
+footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--sourd)}
+.cta{background:var(--ambre);color:#10233F;border-radius:8px;padding:32px 30px;margin-top:56px}
+.cta h2{font-size:clamp(22px,3.4vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.cta p{font-size:15.5px;margin-top:10px;max-width:62ch}
+.cta a{display:inline-block;margin-top:18px;background:#10233F;color:var(--ambre);padding:12px 20px;border-radius:5px;font-weight:800;font-size:15px;text-decoration:none}
+
+/* ── commun à toutes les pages ── */
+.in{max-width:900px!important;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:rgba(16,35,63,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--trait,#2A4470)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 22px}
+nav .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+nav .brand svg{color:var(--ambre,#F5B62E);flex:none}
+nav .brand .wm{font-size:18px;font-weight:800;letter-spacing:-.025em;line-height:1;color:var(--froid,#E9EEF6)}
+nav .brand .wm em{display:block;font-style:normal;font-size:7.5px;font-weight:800;letter-spacing:.09em;color:var(--ambre,#F5B62E);margin-top:4px;white-space:nowrap}
+nav .links{display:flex;align-items:center;gap:22px}
+nav .links a{color:var(--sourd,#9FB0C8);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+nav .links a:hover,nav .links a.on{color:var(--froid,#E9EEF6)}
+nav .links a.btn-nav{background:var(--ambre,#F5B62E);color:#10233F;padding:10px 16px;border-radius:5px;font-weight:800;margin:0;display:inline-block;line-height:1.2}
+@media(max-width:800px){nav .links a:not(.btn-nav){display:none}nav .brand .wm em{display:none}}
+footer{margin-top:60px;border-top:1px solid var(--trait,#2A4470);padding:24px 0 46px;font-size:12.5px;color:var(--sourd,#9FB0C8)}
+footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--sourd,#9FB0C8)}
+.cta-bloc{background:var(--ambre,#F5B62E);color:#10233F;border-radius:8px;padding:32px 30px;margin-top:56px}
+.cta-bloc h2{font-size:clamp(22px,3.4vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.cta-bloc p{font-size:15.5px;margin-top:10px;max-width:62ch;color:#10233F}
+.cta-bloc a{display:inline-block;margin-top:18px;background:#10233F;color:var(--ambre,#F5B62E);padding:12px 20px;border-radius:5px;font-weight:800;font-size:15px;text-decoration:none}
+
+/* ── NAVIGATION UNIFIÉE (bloc final, prioritaire) ── */
+nav .in{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;padding:0 22px!important;min-height:74px!important}
+nav .brand{display:flex!important;align-items:center!important;gap:12px!important;text-decoration:none!important}
+nav .brand svg{color:var(--ambre,#F5B62E)!important;flex:none!important;width:32px!important;height:32px!important}
+nav .brand .wm{font-size:18px!important;font-weight:800!important;letter-spacing:-.025em!important;line-height:1!important;color:var(--froid,#E9EEF6)!important}
+nav .brand .wm em{display:block!important;font-style:normal!important;font-size:7.5px!important;font-weight:800!important;letter-spacing:.09em!important;color:var(--ambre,#F5B62E)!important;margin-top:4px!important;white-space:nowrap!important}
+nav .links{display:flex!important;align-items:center!important;gap:16px!important;height:100%!important}
+@media(min-width:801px) and (max-width:880px){nav .links{gap:11px!important}nav .links a.btn-nav{padding:0 14px!important}}
+nav .links a{display:inline-flex!important;align-items:center!important;height:36px!important;margin:0!important;color:var(--sourd,#9FB0C8)!important;text-decoration:none!important;font-size:14px!important;font-weight:600!important;white-space:nowrap!important;border-bottom:2px solid transparent!important;line-height:1!important;font-size:13.5px!important}
+nav .links a:hover{color:var(--froid,#E9EEF6)!important}
+nav .links a.on{color:var(--froid,#E9EEF6)!important;border-bottom:2px solid var(--ambre,#F5B62E)!important}
+nav .links a.btn-nav{background:var(--ambre,#F5B62E)!important;color:#10233F!important;padding:0 18px!important;border-radius:5px!important;font-weight:800!important;border-bottom:2px solid transparent!important;height:40px!important}
+nav .links a.btn-nav:hover{color:#10233F!important}
+@media(max-width:800px){nav .links a:not(.btn-nav){display:none!important}nav .brand .wm em{display:none!important}nav .in{min-height:62px!important}}
+
+
+/* ══ MENU MOBILE — bloc autonome, aucune dépendance externe ══ */
+nav .burger{display:none}
+@media(max-width:800px){
+  nav .burger{display:flex;flex:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:38px;padding:0 11px;background:transparent;border:1px solid var(--trait,#2A4470);border-radius:5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  nav .burger span{display:block;height:2px;background:var(--froid,#E9EEF6);border-radius:1px;transition:transform .2s ease,opacity .2s ease}
+  nav.ouvert .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  nav.ouvert .burger span:nth-child(2){opacity:0}
+  nav.ouvert .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  nav .in .links{display:none!important;position:absolute;top:100%;left:0;right:0;flex-direction:column!important;align-items:stretch!important;gap:0!important;height:auto!important;background:var(--nuit,#10233F);border-bottom:1px solid var(--trait,#2A4470);padding:4px 22px 20px!important}
+  nav.ouvert .in .links{display:flex!important}
+  nav.ouvert .in .links a{display:flex!important;align-items:center!important;width:100%;height:auto!important;margin:0!important;padding:15px 0!important;font-size:16px!important;font-weight:600!important;color:var(--sourd,#9FB0C8)!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--trait,#2A4470)!important;border-radius:0!important}
+  nav.ouvert .in .links a.on{color:var(--ambre,#F5B62E)!important}
+  nav.ouvert .in .links a.btn-nav{justify-content:center!important;margin-top:16px!important;height:46px!important;padding:0 18px!important;border:0!important;border-radius:5px!important;background:var(--ambre,#F5B62E)!important;color:#10233F!important;font-weight:800!important}
+}
+
+.fam{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.fam{grid-template-columns:1fr}}
+.fam a{display:flex;flex-direction:column;background:var(--panneau);border:1px solid var(--trait);border-radius:7px;padding:22px 24px;text-decoration:none;transition:border-color .15s}
+.fam a:hover{border-color:var(--ambre)}
+.fam a .n{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--ambre);margin-bottom:9px}
+.fam a b{font-size:20px;font-weight:800;letter-spacing:-.015em;line-height:1.2}
+.fam a .d{font-size:14px;color:var(--sourd);margin-top:8px;flex:1;line-height:1.6}
+.fam a .meta{margin-top:14px;padding-top:11px;border-top:1px solid var(--trait);font-size:12.5px;color:#9FB0C8}
+.fam a .meta b{color:var(--ambre);font-size:12.5px;font-weight:800}
+.chapo{margin-top:22px;border-left:2px solid var(--trait);padding-left:16px;font-size:13.8px;color:#9FB0C8;max-width:74ch;line-height:1.6}
+.chapo b{color:var(--sourd)}
+.chapo a{color:var(--ambre);text-decoration:none;font-weight:700}
+.retour{margin-top:22px;font-size:14px}
+.retour a{color:var(--ambre);text-decoration:none;font-weight:700}
+
+.faq{margin-top:18px;display:grid;gap:10px}.faq details{background:var(--panneau);border:1px solid var(--trait);border-radius:7px;padding:0}.faq summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:800;font-size:17px;color:var(--froid);display:flex;justify-content:space-between;gap:14px;align-items:baseline}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:'+';color:var(--ambre);font-weight:800;font-size:20px;line-height:1}.faq details[open] summary::after{content:'–'}.faq details p{margin:0;padding:0 18px 18px;color:var(--sourd);font-size:15.5px;line-height:1.65}.faq details p a{color:var(--ambre)}
+@media(max-width:860px){nav .brand .wm em{display:none!important}}
+.faq details{scroll-margin-top:90px}
+</style>
+
+<style>/* ══ PIED DE PAGE EN QUATRE COLONNES — lot du 01/12/2026 (2), bloc autonome ══ */
+footer .plan-site{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:26px 30px;padding:8px 0 24px;font-size:13.5px;line-height:1.4}
+footer .plan-site .ps-t{margin:0 0 7px;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--ambre,#F5B62E)}
+footer .plan-site ul{list-style:none;margin:0;padding:0}
+footer .plan-site li{margin:0;padding:0;color:var(--sourd,#9FB0C8)}
+footer .plan-site a{display:inline-block;padding:4px 0;color:var(--froid,#E9EEF6);text-decoration:none;overflow-wrap:anywhere}
+footer .plan-site a:hover{color:var(--ambre,#F5B62E);text-decoration:underline}
+footer .plan-site a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outline-offset:2px}
+footer .plan-site a.ps-fort{font-weight:800;color:var(--ambre,#F5B62E)}
+footer .plan-site .ps-lieu{padding:4px 0}
+footer .plan-site .ps-hors a{margin-right:12px}
+footer .plan-site .ps-hors a:last-child{margin-right:0}
+footer .row.ps-bas{padding-top:14px;border-top:1px solid var(--trait,#2A4470);align-items:center}
+footer .row.ps-bas a{display:inline-block;padding:4px 0}
+footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outline-offset:2px}
+@media(max-width:760px){footer .plan-site{grid-template-columns:1fr 1fr;gap:24px 22px}}
+@media(max-width:359px){footer .plan-site{grid-template-columns:1fr}}
+@media print{footer .plan-site{display:block;padding:0 0 4px}footer .plan-site .ps-col{display:none}footer .plan-site .ps-col:last-child{display:block}footer .plan-site .ps-t{display:none}footer .plan-site li{display:inline;margin-right:14px}footer .plan-site a{display:inline;padding:0}footer .plan-site .ps-lieu{padding:0;white-space:nowrap}footer .row.ps-bas{padding-top:8px;border-top:0}footer .row.ps-bas a{padding:0}}
+</style>
+
+<style>
+/* ── test de positionnement (07/12/2026) ── */
+.tp{max-width:720px}
+.tp-card{background:var(--panneau,#182F52);border:1px solid var(--trait,#2A4470);border-radius:8px;padding:28px 26px;margin-top:26px}
+.tp-prog{height:4px;background:var(--trait,#2A4470);border-radius:2px;overflow:hidden;margin-bottom:18px}
+.tp-prog i{display:block;height:100%;width:0;background:var(--ambre,#F5B62E);transition:width .25s ease}
+.tp-step{font-size:11.5px;font-weight:800;letter-spacing:.09em;color:var(--ambre,#F5B62E);margin-bottom:10px}
+.tp-q{font-size:clamp(19px,2.8vw,23px);font-weight:800;letter-spacing:-.015em;line-height:1.25;color:#fff;margin-bottom:6px}
+.tp-help{font-size:14px;color:var(--sourd,#9FB0C8);margin-bottom:16px}
+.tp-opts{display:grid;gap:10px;margin-top:14px;border:0}
+.tp-opts label{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid var(--trait,#2A4470);border-radius:6px;cursor:pointer;font-size:15.5px;line-height:1.45;transition:border-color .12s,background .12s}
+.tp-opts label:hover{border-color:var(--sourd,#9FB0C8)}
+.tp-opts input{margin-top:4px;accent-color:#F5B62E;flex:none;width:17px;height:17px}
+.tp-opts label.on{border-color:var(--ambre,#F5B62E);background:rgba(245,182,46,.08)}
+.tp-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.tp-btn{appearance:none;border:0;cursor:pointer;font-family:inherit;padding:13px 22px;font-size:15px;font-weight:800;border-radius:5px;background:var(--ambre,#F5B62E);color:#10233F}
+.tp-btn[disabled]{opacity:.4;cursor:not-allowed}
+.tp-btn.s{background:transparent;color:var(--froid,#E9EEF6);border:1px solid var(--trait,#2A4470);font-weight:700}
+.tp-field{display:grid;gap:6px;margin-top:14px}
+.tp-field label{font-size:13.5px;font-weight:700;color:var(--froid,#E9EEF6)}
+.tp-field input{font-family:inherit;font-size:16px;padding:12px 13px;border-radius:5px;border:1px solid var(--trait,#2A4470);background:#0C1B32;color:#fff}
+.tp-field input:focus{outline:2px solid var(--ambre,#F5B62E);outline-offset:1px}
+.tp-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.tp-two{grid-template-columns:1fr}}
+.tp-check{display:flex;gap:11px;align-items:flex-start;margin-top:14px;font-size:14.5px;line-height:1.5;cursor:pointer}
+.tp-check input{margin-top:4px;accent-color:#F5B62E;width:17px;height:17px;flex:none}
+.tp-legal{margin-top:16px;font-size:12.5px;color:var(--sourd,#9FB0C8);line-height:1.55}
+.tp-legal a{color:var(--sourd,#9FB0C8)}
+.tp-err{color:#FFB4A8;font-size:13.5px;margin-top:10px;min-height:1em}
+.tp-hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.tp-res .niv{font-size:11.5px;font-weight:800;letter-spacing:.09em;color:var(--ambre,#F5B62E)}
+.tp-res h2{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:#fff;margin:8px 0 12px}
+.tp-res p{font-size:15.5px;margin-bottom:12px;max-width:64ch}
+.tp-res .reco{border:1px solid var(--ambre,#F5B62E);border-radius:7px;padding:18px 20px;margin:18px 0}
+.tp-res .reco b{display:block;color:#fff;font-size:17px;margin-bottom:4px}
+.tp-res .reco a{color:var(--ambre,#F5B62E);font-weight:800}
+.tp-res ul{margin:6px 0 14px 20px;font-size:15px}
+.tp-res ul li{margin-bottom:5px}
+.tp-res .ecart{border-left:3px solid #FFB4A8;padding-left:14px;margin:16px 0;font-size:15px}
+.tp-res .ok{border-left:3px solid #7FD1A4;padding-left:14px;margin:16px 0;font-size:15px}
+.tp-res .note{font-size:13.5px;color:var(--sourd,#9FB0C8)}
+.tp-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.tp-actions a.tp-btn{text-decoration:none;display:inline-block}
+.tp-recap{display:none}
+@media print{
+  nav,footer,.tp-actions,.tp-prog,header.h .sub,.no-print{display:none!important}
+  body{background:#fff!important;color:#10233F!important}
+  .tp-card{border:1px solid #ccc;background:#fff!important}
+  .tp-res h2,.tp-res .reco b,.tp-q{color:#10233F!important}
+  .tp-res .niv{color:#8A6210!important}
+  .tp-recap{display:block;margin-top:18px;font-size:12.5px}
+  .tp-recap table{border-collapse:collapse;width:100%}
+  .tp-recap td{border:1px solid #ccc;padding:5px 7px;vertical-align:top}
+}
+</style>
+
+</head>
+<body>
+<nav><div class="in">
+  <a class="brand" href="index.html"><svg width="32" height="32" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" aria-hidden="true"><path d="M14 8 H6 V56 H14" fill="none"/><path d="M50 8 H58 V56 H50" fill="none"/><path d="M18 44 V22 L32 36 L46 22 V44" stroke-width="4" fill="none"/></svg><span class="wm">Atelier MDT<em>PARCE QUE VOTRE TEMPS EST PRÉCIEUX.</em></span></a>
+  <div class="links" id="nav-liens">
+      <a href="realisations.html">Réalisations</a>
+      <a href="offres.html">Offres</a>
+      <a href="exemples.html">Exemples</a>
+      <a href="rentabilite.html">Rentabilité</a>
+      <a href="qui-suis-je.html">Qui suis-je</a>
+      <a class="btn-nav" href="contact.html">Échanger 30 minutes</a>
+  </div>
+  <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-liens"><span></span><span></span><span></span></button>
+</div></nav>
+<main id="contenu">
+<header class="h"><div class="in tp">
+  <div class="eyebrow">FORMATIONS IA · TEST DE POSITIONNEMENT</div>
+  <h1>Quel niveau de formation à l'IA vous correspond&nbsp;?</h1>
+  <p class="sub">Onze questions, environ trois minutes. Répondez selon ce que vous faites vraiment&nbsp;: il n'y a pas de piège, et «&nbsp;je ne l'ai jamais fait&nbsp;» est une réponse utile.</p>
+</div></header>
+<section style="padding-top:0"><div class="in tp"><div id="tp" aria-live="polite"><noscript><p class="tp-card">Ce test a besoin de JavaScript. Vous pouvez aussi m'écrire à antoine@atelier-mdt.fr.</p></noscript></div>
+<p class="retour no-print"><a href="formations.html">Les programmes de formation →</a> &nbsp;·&nbsp; <a href="index.html">L'accueil</a></p>
+</div></section>
+</main>
+<footer><div class="in">
+  <div class="plan-site" role="navigation" aria-label="Plan du site">
+    <div class="ps-col">
+      <p class="ps-t">OFFRES</p>
+      <ul>
+        <li><a href="offres.html#automatisation">Traitement automatisé des demandes</a></li>
+        <li><a href="offres.html#veille">Veille en abonnement</a></li>
+        <li><a href="offres.html#donnees">Tableaux de bord et études</a></li>
+        <li><a href="offres.html#ia">Accompagnement IA</a></li>
+        <li><a href="offres.html">Tous les prix</a></li>
+        <li><a href="rentabilite.html">Ce que ça rapporte</a></li>
+      </ul>
+    </div>
+    <div class="ps-col">
+      <p class="ps-t">PREUVES</p>
+      <ul>
+        <li><a href="realisations.html">Les huit réalisations</a></li>
+        <li><a href="exemples.html">Les 22 exemples</a></li>
+        <li><a href="exemples.html#demonstrations">Les démonstrations</a></li>
+        <li><a href="index.html#brochure">Les deux brochures</a></li>
+      </ul>
+    </div>
+    <div class="ps-col">
+      <p class="ps-t">ATELIER MDT</p>
+      <ul>
+        <li><a href="qui-suis-je.html">Qui suis-je</a></li>
+        <li><a href="questions.html">Questions fréquentes</a></li>
+        <li><a href="articles.html">Articles</a></li>
+        <li><a href="formations.html">Organismes de formation</a></li>
+      </ul>
+    </div>
+    <div class="ps-col">
+      <p class="ps-t">CONTACT</p>
+      <ul>
+        <li><a class="ps-fort" href="contact.html">Échanger 30 minutes</a></li>
+        <li><a href="mailto:antoine@atelier-mdt.fr">antoine@atelier-mdt.fr</a></li>
+        <li><a href="tel:+33743688097">07 43 68 80 97</a></li>
+        <li class="ps-hors"><a href="https://www.linkedin.com/in/antoine-meyfroidt/" rel="noopener">LinkedIn</a> <a href="https://www.malt.fr/profile/antoinemeyfroidt" rel="noopener">Malt</a> <a href="https://share.google/6U1bBCivJdjeVEOeF" rel="noopener">Fiche Google</a></li>
+        <li class="ps-lieu">Rennes et à distance</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row ps-bas">
+    <span>Atelier MDT · Automatisation · Veille · Tableaux de bord · Accompagnement IA</span>
+    <span><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a></span>
+  </div>
+</div></footer>
+<script>
+/* Menu mobile — autonome, aucune dépendance externe. */
+(function(){
+  var n=document.querySelector('nav');if(!n)return;
+  var b=n.querySelector('.burger'),l=n.querySelector('.links');if(!b||!l)return;
+  function etat(o){
+    n.classList.toggle('ouvert',o);
+    b.setAttribute('aria-expanded',o?'true':'false');
+    b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');
+  }
+  b.addEventListener('click',function(){etat(!n.classList.contains('ouvert'));});
+  l.addEventListener('click',function(e){if(e.target.closest('a'))etat(false);});
+  document.addEventListener('click',function(e){if(n.classList.contains('ouvert')&&!n.contains(e.target))etat(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')etat(false);});
+  window.addEventListener('resize',function(){if(window.innerWidth>800)etat(false);});
+})();
+</script>
+<script>
+window.TP_CONFIG = {
+  mode: 'site',
+  version: '2026-12-07',
+  /* Adresse de réception des réponses (webhook Make) : à renseigner au déploiement, jamais recopiée ailleurs. Vide = rien n'est envoyé. */
+  endpoint: 'https://hook.eu1.make.com/mwgdg6x8tmt1h3zktclmmm48i17qwqiw',
+  base: 'assets/',
+  baseAbsolue: 'https://atelier-mdt.fr/assets/',
+  noteCatalogue: "Ces formations sont proposées par des organismes de formation certifiés : elles ne se réservent pas sur ce site. Pour en parler, ou pour un accompagnement en direct, prenez trente minutes avec moi.",
+  mentionRGPD: "Atelier MDT (Antoine Meyfroidt, entrepreneur individuel) utilise vos coordonnées et vos réponses pour calculer votre résultat et, si vous le demandez, vous l\u2019envoyer. Elles ne servent à vous recontacter que si vous avez coché la case prévue, et ne sont jamais cédées. Conservation : 3 ans après votre dernier échange. Vous pouvez y accéder, les faire rectifier ou supprimer en écrivant à <a href=\"mailto:antoine@atelier-mdt.fr\">antoine@atelier-mdt.fr</a>. <a href=\"mentions-legales.html\">Mentions légales</a>."
+};
+</script>
+
+<script>
+/* Test de positionnement — formations IA générative. Version du 07/12/2026. Aucune dépendance externe. */
+(function(){
+var CFG = window.TP_CONFIG;
+var root = document.getElementById('tp');
+
+var FREQ_ACTIVE = ['semaine','jour'];
+var STEPS = [
+ {id:'situation', q:'Vous êtes…', type:'single', opts:[
+   ['salarie','Salarié'],['dirigeant','Dirigeant ou indépendant'],['demandeur',"Demandeur d'emploi"],['autre','Autre situation']]},
+ {id:'numerique', q:"Sur un ordinateur, naviguer sur internet, envoyer un mail avec une pièce jointe et retrouver un fichier, c'est pour vous…", type:'single', opts:[
+   ['facile','Facile'],['difficulte','Possible, avec un peu de difficulté'],['difficile','Difficile, je le fais rarement ou jamais']]},
+ {id:'frequence', q:"Utilisez-vous un assistant d'IA (Claude, ChatGPT, Gemini, Copilot…) ?", type:'single', opts:[
+   ['jamais','Jamais'],['rarement','Quelques fois en tout'],['mois','Chaque mois'],['semaine','Chaque semaine'],['jour','Chaque jour']]},
+ {id:'anciennete', q:'Depuis combien de temps ?', type:'single', skip:function(a){return a.frequence==='jamais';}, opts:[
+   ['moins1','Moins d’un mois'],['1a6','De 1 à 6 mois'],['plus6','Plus de 6 mois']]},
+ {id:'verifier', q:"Une réponse de l'IA cite un chiffre ou un fait précis que vous voulez réutiliser. Vous…", type:'single', skip:function(a){return a.frequence==='jamais';}, opts:[
+   ['tel','l’utilisez tel quel',0],['doute','le vérifiez s’il vous semble douteux',1],['toujours','le vérifiez systématiquement dans une source fiable',2],['jamais','Je ne l’ai jamais fait',0]]},
+ {id:'corriger', q:'La réponse ne vous convient pas. Vous…', type:'single', skip:function(a){return a.frequence==='jamais';}, opts:[
+   ['nouvelle','reposez la même question dans une nouvelle conversation',0],['precise','dites ce qui ne va pas et demandez une nouvelle version',2],['reecrit','réécrivez toute la question depuis le début',1],['outil','changez d’outil',0],['jamais','Je ne l’ai jamais fait',0]]},
+ {id:'coller', q:"Avant de coller un document ou un mail dans l'IA, vous…", type:'single', skip:function(a){return a.frequence==='jamais';}, opts:[
+   ['tel','le collez tel quel',0],['retire','retirez les noms, coordonnées et informations confidentielles',2],['jamais_principe','ne collez jamais aucun document, par principe',1],['jamais','Je ne l’ai jamais fait',0]]},
+ {id:'recurrent', q:'Pour une tâche qui revient chaque semaine, vous…', type:'single', skip:function(a){return a.frequence==='jamais';}, opts:[
+   ['reecrit','réécrivez votre demande à chaque fois',0],['enregistree','réutilisez une demande que vous avez enregistrée',1],['projet','utilisez un projet ou des instructions personnalisées',2],['jamais','Je ne l’ai jamais fait',0]]},
+ {id:'demande', q:"Quand vous écrivez une demande à l'IA, que précisez-vous en général ?", help:'Plusieurs réponses possibles.', type:'multi', none:'rien', skip:function(a){return a.frequence==='jamais';}, opts:[
+   ['contexte','Le contexte : qui vous êtes, la situation'],['format','Le résultat attendu et sa forme : longueur, liste, tableau'],['ton','Le ton ou le destinataire'],['exemple','Un exemple ou un modèle à suivre'],['contraintes','Des contraintes : ce qu’il faut éviter, les chiffres ou les dates à respecter'],['rien','Rien de particulier : j’écris ma question']]},
+ {id:'fonctions', q:"Parmi ces fonctions, lesquelles utilisez-vous souvent ?", help:'Plusieurs réponses possibles.', type:'multi', none:'aucune', skip:function(a){return a.frequence==='jamais';}, opts:[
+   ['projets','Projets ou instructions personnalisées'],['connecteurs','Connecteurs (messagerie, agenda, documents)'],['skills','Skills'],['artefacts','Artefacts (document, tableau ou page créés à côté de la conversation)'],['taches','Tâches programmées (routines)'],['agents','Agents ou API'],['aucune','Aucune de ces fonctions']]},
+ CFG.mode==='organisme'
+  ? {id:'prevue', q:'Quelle formation est prévue pour vous ?', type:'single', opts:[
+     ['INIT','Initiation, 3 h 30'],['PP1','Premiers pas, 7 h'],['PP2','Premiers pas, 14 h'],['A1','Approfondi, 7 h'],['A2','Approfondi, 14 h'],['nsp','Je ne sais pas']]}
+  : {id:'duree', q:'Combien de temps pourriez-vous consacrer à une formation ?', type:'single', opts:[
+     ['demi','Une demi-journée'],['un','Une journée'],['deux','Deux journées'],['nsp','Je ne sais pas encore']]}
+];
+
+var FORMATS = {
+ INIT:{nom:'Initiation · 3 h 30', titre:"Découvrir l'IA générative", pdf:'programme-ia-generative-initiation-3h30.pdf'},
+ PP1:{nom:'Premiers pas · 7 h', titre:"Utiliser l'IA générative au quotidien", pdf:'programme-ia-generative-premiers-pas-7h.pdf'},
+ PP2:{nom:'Premiers pas · 14 h, deux jours', titre:"Utiliser l'IA générative au quotidien", pdf:'programme-ia-generative-premiers-pas-14h.pdf'},
+ A1:{nom:'Approfondi · 7 h', titre:"Aller plus loin avec l'IA générative", pdf:'programme-ia-generative-approfondi-7h.pdf'},
+ A2:{nom:'Approfondi · 14 h, deux jours', titre:"Aller plus loin avec l'IA générative", pdf:'programme-ia-generative-approfondi-14h.pdf'}
+};
+
+var ans = {}, idx = 0;
+function visible(){ return STEPS.filter(function(s){ return !(s.skip && s.skip(ans)); }); }
+
+function esc(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+
+function render(){
+  var steps = visible();
+  if (idx >= steps.length) return renderGate();
+  var s = steps[idx], cur = ans[s.id];
+  var h = '<div class="tp-card"><div class="tp-prog"><i style="width:'+Math.round(idx/(steps.length+1)*100)+'%"></i></div>'+
+    '<div class="tp-step">QUESTION '+(idx+1)+' SUR '+steps.length+'</div>'+
+    '<h2 class="tp-q" id="tp-q">'+esc(s.q)+'</h2>'+(s.help?'<p class="tp-help">'+esc(s.help)+'</p>':'')+
+    '<fieldset class="tp-opts" aria-labelledby="tp-q">';
+  s.opts.forEach(function(o){
+    var checked = s.type==='multi' ? (cur||[]).indexOf(o[0])>=0 : cur===o[0];
+    h += '<label class="'+(checked?'on':'')+'"><input type="'+(s.type==='multi'?'checkbox':'radio')+'" name="o" value="'+o[0]+'"'+(checked?' checked':'')+'> <span>'+esc(o[1])+'</span></label>';
+  });
+  h += '</fieldset><div class="tp-nav">'+
+    (idx>0?'<button class="tp-btn s" type="button" id="tp-back">Retour</button>':'<span></span>')+
+    '<button class="tp-btn" type="button" id="tp-next"'+(answered(s)?'':' disabled')+'>Suivant</button></div></div>';
+  root.innerHTML = h;
+  root.querySelectorAll('input[name=o]').forEach(function(inp){
+    inp.addEventListener('change', function(){
+      if (s.type==='multi'){
+        var vals=[].slice.call(root.querySelectorAll('input[name=o]:checked')).map(function(x){return x.value;});
+        if (inp.checked && inp.value===s.none) vals=[s.none];
+        else if (inp.checked) vals=vals.filter(function(v){return v!==s.none;});
+        ans[s.id]=vals; render();
+      } else { ans[s.id]=inp.value; idx++; render(); }
+    });
+  });
+  var nx=document.getElementById('tp-next'); if(nx) nx.addEventListener('click',function(){ if(answered(s)){idx++;render();} });
+  var bk=document.getElementById('tp-back'); if(bk) bk.addEventListener('click',function(){ idx--; render(); });
+  var first=root.querySelector('input[name=o]'); if(first && !cur) first.focus({preventScroll:true});
+}
+function answered(s){ var v=ans[s.id]; return s.type==='multi' ? (v&&v.length>0) : !!v; }
+
+function renderGate(){
+  var site = CFG.mode!=='organisme';
+  var h = '<div class="tp-card"><div class="tp-prog"><i style="width:96%"></i></div>'+
+   '<div class="tp-step">DERNIÈRE ÉTAPE</div><h2 class="tp-q">Votre résultat est prêt</h2>'+
+   '<p class="tp-help">'+(site?'Indiquez vos coordonnées pour l’afficher.':'Indiquez votre nom pour l’afficher et le transmettre à votre organisme de formation.')+'</p>'+
+   '<form id="tp-form" novalidate><div class="tp-two">'+
+   '<div class="tp-field"><label for="tp-prenom">Prénom</label><input id="tp-prenom" autocomplete="given-name" required></div>'+
+   '<div class="tp-field"><label for="tp-nom">Nom</label><input id="tp-nom" autocomplete="family-name" required></div></div>'+
+   (site?'<div class="tp-field"><label for="tp-email">Adresse email</label><input id="tp-email" type="email" autocomplete="email" required></div>':'')+
+   '<div class="tp-hp" aria-hidden="true"><label>Site web<input id="tp-site" tabindex="-1" autocomplete="off"></label></div>'+
+   (site?
+     '<label class="tp-check"><input type="checkbox" id="tp-envoi"> <span>Je souhaite recevoir par email mon résultat et la fiche programme qui me correspond.</span></label>'+
+     '<label class="tp-check"><input type="checkbox" id="tp-contact"> <span>J’accepte qu’Atelier MDT me recontacte par email au sujet de ses formations et accompagnements à l’IA. Je peux retirer cet accord à tout moment.</span></label>'
+     :'')+
+   '<p class="tp-err" id="tp-err" role="alert"></p>'+
+   '<div class="tp-nav"><button class="tp-btn s" type="button" id="tp-back">Retour</button><button class="tp-btn" type="submit">Voir mon résultat</button></div>'+
+   (site?'<p class="tp-legal">'+CFG.mentionRGPD+'</p>':'<p class="tp-legal">Vos réponses restent dans votre navigateur : rien n’est envoyé automatiquement. Vous transmettez vous-même votre résultat à l’organisme.</p>')+
+   '</form></div>';
+  root.innerHTML = h;
+  document.getElementById('tp-back').addEventListener('click',function(){ idx=visible().length-1; render(); });
+  document.getElementById('tp-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var p=val('tp-prenom'), n=val('tp-nom'), m=site?val('tp-email'):'';
+    var err=document.getElementById('tp-err');
+    if(!p||!n){ err.textContent='Merci d’indiquer votre prénom et votre nom.'; return; }
+    if(site && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){ err.textContent='Merci d’indiquer une adresse email valide.'; return; }
+    var who={prenom:p, nom:n, email:m,
+      envoi: site && document.getElementById('tp-envoi').checked,
+      contact: site && document.getElementById('tp-contact').checked,
+      hp: val('tp-site')};
+    var r = evaluer();
+    if (site) envoyer(who, r);
+    renderResult(who, r);
+  });
+  document.getElementById('tp-prenom').focus({preventScroll:true});
+}
+function val(id){ var e=document.getElementById(id); return e?e.value.trim():''; }
+
+function evaluer(){
+  var a=ans, r={};
+  var pts=0, detail={};
+  ['verifier','corriger','coller','recurrent'].forEach(function(k){
+    var st=STEPS.filter(function(s){return s.id===k;})[0], o=st.opts.filter(function(x){return x[0]===a[k];})[0];
+    detail[k]= (a.frequence==='jamais'||!o) ? 0 : o[2]; pts+=detail[k];
+  });
+  var d=(a.demande||[]).filter(function(v){return v!=='rien';}).length;
+  detail.demande = d>=3?2:(d===2?1:0); pts+=detail.demande;
+  r.score=pts; r.detail=detail;
+  var f=(a.fonctions||[]).filter(function(v){return v!=='aucune';});
+  var avancees=f.filter(function(v){return ['projets','connecteurs','skills','artefacts','taches'].indexOf(v)>=0;}).length;
+  var actif = FREQ_ACTIVE.indexOf(a.frequence)>=0;
+  var approf = actif && a.anciennete && a.anciennete!=='moins1' && pts>=7 && detail.demande===2;
+  if (a.numerique==='difficile') r.niveau='prerequis';
+  else if (approf && (avancees>=3 || f.indexOf('agents')>=0)) r.niveau='surqualifie';
+  else if (approf) r.niveau='approfondi';
+  else r.niveau='premiers';
+  r.zoneGrise = r.niveau==='premiers' && actif && (pts===5||pts===6);
+  r.difficulte = a.numerique==='difficulte';
+  // format recommandé (version site)
+  var du=a.duree;
+  if (r.niveau==='premiers') r.format = r.difficulte ? 'INIT' : ({demi:'INIT',un:'PP1',deux:'PP2'}[du]||'PP1');
+  else if (r.niveau==='approfondi') r.format = ({deux:'A2'}[du]||'A1');
+  // compatibilité (version organisme)
+  if (a.prevue && a.prevue!=='nsp'){
+    var ppOk=['INIT','PP1','PP2'].indexOf(a.prevue)>=0;
+    r.compatible = (r.niveau==='premiers' && ppOk) || (r.niveau==='approfondi' && !ppOk);
+  }
+  return r;
+}
+
+function forces(){
+  var a=ans, d=evaluer().detail, plus=[], moins=[];
+  if(a.frequence==='jamais'){ return {plus:[], moins:['Vous découvrez l’IA : tout commencera par son fonctionnement et la façon de lui écrire.']}; }
+  (d.verifier===2?plus:moins).push(d.verifier===2?'Vous vérifiez les faits avant de les réutiliser.':'Vérifier systématiquement les chiffres et les faits avant de les réutiliser.');
+  (d.corriger===2?plus:moins).push(d.corriger===2?'Vous corrigez une réponse en précisant ce qui ne va pas.':'Corriger une réponse en disant ce qui ne va pas, plutôt que recommencer.');
+  (d.coller===2?plus:moins).push(d.coller===2?'Vous retirez les informations confidentielles avant de coller un document.':'Savoir ce qu’on retire d’un document avant de le confier à l’IA.');
+  (d.recurrent===2?plus:moins).push(d.recurrent===2?'Vous utilisez des projets ou des instructions pour les tâches qui reviennent.':'Ne plus réécrire les mêmes demandes : projets et instructions.');
+  (d.demande===2?plus:moins).push(d.demande===2?'Vos demandes donnent du contexte, une forme attendue et des contraintes.':'Structurer ses demandes : contexte, forme attendue, ton, exemple, contraintes.');
+  return {plus:plus, moins:moins};
+}
+
+var LIB = {
+  premiers:['NIVEAU CONSEILLÉ','Premiers pas','Vous gagnerez le plus à partir des bases : comprendre comment fonctionne l’IA, ce qu’elle fait bien et mal, et lui écrire des demandes qui donnent un résultat exploitable dès les premiers échanges.'],
+  approfondi:['NIVEAU CONSEILLÉ','Approfondi','Vous avez déjà de bonnes pratiques. La suite, c’est de choisir quoi confier à l’IA, de construire un assistant relié à vos outils et, en deux jours, d\u2019y ajouter des skills et des livrables.'],
+  surqualifie:['VOTRE PROFIL','Au-delà de ces formations','Vous utilisez déjà régulièrement des fonctions avancées. Même le niveau Approfondi risque de vous apporter peu : mieux vaut en parler avant.'],
+  prerequis:['AVANT UNE FORMATION À L’IA','Une prise en main de l’ordinateur d’abord','Ces formations demandent d’être à l’aise avec un navigateur, une messagerie et des fichiers. Une prise en main de l’ordinateur vous sera plus utile dans un premier temps.']
+};
+
+function renderResult(who, r){
+  var site = CFG.mode!=='organisme', L=LIB[r.niveau], fz=forces();
+  var h='<div class="tp-card tp-res"><div class="niv">'+L[0]+'</div><h2>'+esc(L[1])+'</h2>'+
+    '<p>'+esc(who.prenom)+', '+esc(L[2].charAt(0).toLowerCase()+L[2].slice(1))+'</p>';
+  if (site && r.format){
+    var F=FORMATS[r.format];
+    h+='<div class="reco"><b>'+esc(F.titre)+'</b>'+esc(F.nom)+(CFG.base?' · <a href="'+CFG.base+F.pdf+'">voir la fiche programme (PDF)</a>':'')+'</div>';
+    if (r.difficulte) h+='<p class="note">Vous avez indiqué un peu de difficulté avec l’ordinateur : la demi-journée d’initiation est le point de départ le plus confortable.</p>';
+    if (r.niveau==='approfondi' && ans.duree==='demi') h+='<p class="note">Le niveau Approfondi n’existe pas en demi-journée : la journée est le format le plus court.</p>';
+    if (r.zoneGrise) h+='<p class="note">Vous êtes à la limite du niveau Approfondi : un court échange permettra de trancher.</p>';
+  }
+  if (!site){
+    if (r.compatible===true) h+='<p class="ok">Ce niveau correspond à la formation prévue pour vous.</p>';
+    else if (r.compatible===false || r.niveau==='surqualifie' || r.niveau==='prerequis') h+='<p class="ecart">Ce niveau ne correspond pas exactement à la formation prévue. Transmettez ce résultat à votre organisme de formation : il vous proposera la formation la plus adaptée.</p>';
+    else h+='<p class="ok">Transmettez ce résultat à votre organisme de formation : il confirmera la formation la plus adaptée.</p>';
+  }
+  if (fz.plus.length) h+='<p><b>Ce que vous faites déjà bien</b></p><ul>'+fz.plus.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
+  if (fz.moins.length && r.niveau!=='prerequis') h+='<p><b>Ce que la formation vous fera travailler</b></p><ul>'+fz.moins.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
+  if (site){
+    h+='<p class="note">'+CFG.noteCatalogue+'</p>';
+    if (who.envoi && CFG.endpoint) h+='<p class="note">Votre résultat et la fiche programme vont vous être envoyés à '+esc(who.email)+'.</p>';
+  }
+  h+='<div class="tp-recap"><table>'+recap(who, r)+'</table></div>';
+  h+='<div class="tp-actions">'+(site?'<a class="tp-btn" href="contact.html">Échanger 30 minutes</a>':'')+
+     '<button class="tp-btn s" type="button" onclick="window.print()">'+(site?'Imprimer ou enregistrer en PDF':'Enregistrer en PDF pour l’organisme')+'</button>'+
+     '<button class="tp-btn s" type="button" id="tp-again">Recommencer</button></div></div>';
+  root.innerHTML=h;
+  document.getElementById('tp-again').addEventListener('click',function(){ ans={}; idx=0; render(); });
+  root.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function libelle(s, v){
+  if (Array.isArray(v)) return v.map(function(x){ return libelle(s,x); }).join(' ; ');
+  var o=s.opts.filter(function(x){return x[0]===v;})[0]; return o?o[1]:'';
+}
+function recap(who, r){
+  var rows='<tr><td>Participant</td><td>'+esc(who.prenom+' '+who.nom)+'</td></tr><tr><td>Date</td><td>'+new Date().toLocaleDateString('fr-FR')+'</td></tr>'+
+   '<tr><td>Niveau mesuré</td><td>'+esc(LIB[r.niveau][1])+' · score de pratiques '+r.score+' / 10</td></tr>';
+  visible().forEach(function(s){ rows+='<tr><td>'+esc(s.q)+'</td><td>'+esc(libelle(s, ans[s.id]))+'</td></tr>'; });
+  return rows;
+}
+
+function envoyer(who, r){
+  if (!CFG.endpoint || who.hp) return;
+  var data = new URLSearchParams();
+  data.append('date', new Date().toISOString());
+  data.append('prenom', who.prenom); data.append('nom', who.nom); data.append('email', who.email);
+  data.append('envoi_resultat', who.envoi ? 'oui' : 'non');
+  data.append('accord_recontact', who.contact ? 'oui' : 'non');
+  data.append('niveau', LIB[r.niveau][1]);
+  data.append('score', String(r.score));
+  data.append('format', r.format || '');
+  data.append('formation_conseillee', r.format ? FORMATS[r.format].titre + ' · ' + FORMATS[r.format].nom : '');
+  data.append('fiche_programme', r.format && CFG.baseAbsolue ? CFG.baseAbsolue + FORMATS[r.format].pdf : '');
+  data.append('situation', libelle(STEPS[0], ans.situation));
+  data.append('reponses', JSON.stringify(ans));
+  data.append('version', CFG.version);
+  try { fetch(CFG.endpoint, {method:'POST', mode:'no-cors', body:data}); } catch(e) {}
+}
+
+render();
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4ee482cc16a74712b603b71a2d98cfa1"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
