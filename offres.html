@@ -253,6 +253,32 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
 @media(max-width:760px){footer .plan-site{grid-template-columns:1fr 1fr;gap:24px 22px}}
 @media(max-width:359px){footer .plan-site{grid-template-columns:1fr}}
 @media print{footer .plan-site{display:block;padding:0 0 4px}footer .plan-site .ps-col{display:none}footer .plan-site .ps-col:last-child{display:block}footer .plan-site .ps-t{display:none}footer .plan-site li{display:inline;margin-right:14px}footer .plan-site a{display:inline;padding:0}footer .plan-site .ps-lieu{padding:0;white-space:nowrap}footer .row.ps-bas{padding-top:8px;border-top:0}footer .row.ps-bas a{padding:0}}
+
+/* ══ LOT VISUELS — 10/12/2026 · 05 déroulé en frise et rythmes en cases, bloc autonome ══ */
+.etapes{list-style:none;counter-reset:et;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.etapes li{counter-increment:et;position:relative;display:flex;flex-direction:column;gap:5px;min-width:0;padding:46px 12px 0 0}
+.etapes li::before{content:counter(et);position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--nuit);border:2px solid var(--ambre);color:var(--ambre);font-size:15px;font-weight:800;line-height:1}
+.etapes li:first-child::before{background:var(--ambre);color:#10233F}
+.etapes li:not(:last-child)::after{content:"";position:absolute;left:42px;right:-2px;top:16px;height:2px;background:var(--trait)}
+.etapes b{font-size:15px;font-weight:800;line-height:1.3}
+.etapes span{font-size:13px;line-height:1.45;color:var(--sourd)}
+.etapes-delais{margin:14px 0 24px;font-size:13px;color:var(--sourd)}
+@media(max-width:640px){
+  .etapes{grid-template-columns:1fr;gap:16px}
+  .etapes li{min-height:36px;padding:0 0 0 48px;justify-content:center}
+  .etapes li:not(:last-child)::after{left:16px;right:auto;top:38px;bottom:-12px;width:2px;height:auto}
+}
+.ry .sem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.ry .sem i{display:flex;align-items:center;justify-content:center;height:30px;border:1px dashed #4A6591;border-radius:5px;font-style:normal;font-size:11.5px;font-weight:700;line-height:1;color:var(--sourd)}
+.ry .sem i.on{background:var(--ambre);border:1px solid var(--ambre);color:#10233F;font-weight:800}
+
+/* ══ LOT VISUELS — 10/12/2026 · 06 portrait dans le bandeau final, bloc autonome ══ */
+.cta-bloc.avec-portrait{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:26px;align-items:center}
+.cta-bloc.avec-portrait>*{grid-column:2}
+.cta-bloc.avec-portrait>.cta-portrait{grid-column:1;grid-row:1/span 4;display:block;width:112px;height:140px;object-fit:cover;border-radius:8px;margin:0}
+.cta-bloc.avec-portrait>a{justify-self:start}
+.cta-bloc .cta-qui{margin-top:10px;font-size:13.5px}
+@media(max-width:560px){.cta-bloc.avec-portrait{grid-template-columns:1fr}.cta-bloc.avec-portrait>*{grid-column:1}.cta-bloc.avec-portrait>.cta-portrait{grid-row:auto;width:76px;height:95px;margin-bottom:14px}}
 </style>
 </head>
 <body>
@@ -312,17 +338,20 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
     <div class="ry">
       <div class="nom">MENSUELLE</div>
       <div class="prix2">70 €<em> HT/mois</em></div>
+      <div class="sem" aria-hidden="true"><i class="on">S1</i><i>S2</i><i>S3</i><i>S4</i></div>
       <div class="det"><b>1 édition</b> par mois<br>Thème supplémentaire : <b>+35&nbsp;€ HT/mois</b><span class="tarif-apres">Après lancement&nbsp;: <strong>85&nbsp;€ HT/mois</strong> · thème supplémentaire <strong>+40&nbsp;€ HT/mois</strong></span></div>
     </div>
     <div class="ry">
       <div class="nom">TOUTES LES 2 SEMAINES</div>
       <div class="prix2">85 €<em> HT/mois</em></div>
+      <div class="sem" aria-hidden="true"><i class="on">S1</i><i>S2</i><i class="on">S3</i><i>S4</i></div>
       <div class="det"><b>2 éditions</b> par mois<br>Thème supplémentaire : <b>+40&nbsp;€ HT/mois</b><span class="tarif-apres">Après lancement&nbsp;: <strong>100&nbsp;€ HT/mois</strong> · thème supplémentaire <strong>+50&nbsp;€ HT/mois</strong></span></div>
     </div>
     <div class="ry reco">
       <span class="tag">RECOMMANDÉ</span>
       <div class="nom">HEBDOMADAIRE</div>
       <div class="prix2">100 €<em> HT/mois</em></div>
+      <div class="sem" aria-hidden="true"><i class="on">S1</i><i class="on">S2</i><i class="on">S3</i><i class="on">S4</i></div>
       <div class="det"><b>4 éditions</b> par mois<br>Thème supplémentaire : <b>+50&nbsp;€ HT/mois</b><span class="tarif-apres">Après lancement&nbsp;: <strong>120&nbsp;€ HT/mois</strong> · thème supplémentaire <strong>+60&nbsp;€ HT/mois</strong></span></div>
     </div>
   </div>
@@ -424,6 +453,14 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
 
 <section id="deroulement"><div class="in">
   <h2 class="lbl">COMMENT ÇA SE PASSE</h2>
+  <ol class="etapes">
+    <li><b>Premier échange</b><span>30 minutes en visio, gratuit</span></li>
+    <li><b>Devis écrit</b><span>périmètre, prix, délai</span></li>
+    <li><b>Votre accord</b><span>acompte de 30&nbsp;% dès 400&nbsp;€&nbsp;HT</span></li>
+    <li><b>Construction</b><span>un aller-retour inclus</span></li>
+    <li><b>Livraison</b><span>solde par virement à 30&nbsp;jours</span></li>
+  </ol>
+  <p class="etapes-delais">Délais&nbsp;: une automatisation livrée en 3&nbsp;semaines, un tableau de bord en 2 à 3&nbsp;semaines, une première veille sous 2&nbsp;semaines.</p>
   <div class="regles">
     <div class="card"><h3>Un premier échange, gratuit</h3><p>Trente minutes en visio pour comprendre ce qui vous coûte du temps. Si je ne suis pas le bon interlocuteur, je vous le dis à ce moment-là.</p></div>
     <div class="card"><h3>Un devis écrit, toujours</h3><p>Périmètre, prix, délai, ce qui est inclus et ce qui ne l'est pas. Le devis s'accepte par signature électronique, signé «&nbsp;Bon pour accord&nbsp;» ou par email&nbsp;; la mission démarre dès que j'ai votre accord, le règlement de l'acompte ou de la première facture quand il est dû, et vos éléments et accès.</p></div>
@@ -433,9 +470,11 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
   <div class="filet"><b>Report ou annulation d'une séance, d'un atelier ou d'un déploiement&nbsp;:</b> un report demandé plus de sept jours avant la date convenue est sans frais, une fois par prestation, la nouvelle date devant tomber dans les trois mois. Entre sept jours et 48&nbsp;heures avant, la moitié du prix de la séance concernée reste due&nbsp;; à moins de 48&nbsp;heures, ou en cas d'absence non signalée, sa totalité. Les frais de déplacement déjà engagés restent dus. Article 10.2 des <a href="cgv.html#article-10" style="color:var(--ambre)">conditions générales</a>.</div>
   <div class="filet"><b>Ce que je ne fais pas :</b> création graphique, gestion de réseaux sociaux, développement lourd, veille juridique ou réglementaire, réponses à appels d'offres. Si votre besoin est là, je vous le dis au premier échange. · TVA non applicable, article 293 B du CGI · <a href="cgv.html" style="color:var(--ambre)">Conditions générales</a> · <a href="questions.html" style="color:var(--ambre)">Les questions qu'on me pose avant de signer</a></div>
 </div></section>
-<div class="in"><div class="cta-bloc">
+<div class="in"><div class="cta-bloc avec-portrait">
+  <img class="cta-portrait" src="assets/portrait-antoine.webp" alt="Antoine Meyfroidt" width="320" height="400" loading="lazy" decoding="async">
   <h2>On regarde ce que vous perdez ?</h2>
   <p>Trente minutes en visio pour identifier la tâche qui vous coûte le plus de temps. Vous recevez ensuite un devis écrit, et vous décidez. Aucun engagement.</p>
+  <p class="cta-qui"><strong>Antoine Meyfroidt</strong> — Atelier MDT</p>
   <a href="contact.html">Échanger 30 minutes</a>
 </div></div>
 

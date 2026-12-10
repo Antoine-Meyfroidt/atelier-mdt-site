@@ -352,6 +352,121 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
 @media print{footer .plan-site{display:block;padding:0 0 4px}footer .plan-site .ps-col{display:none}footer .plan-site .ps-col:last-child{display:block}footer .plan-site .ps-t{display:none}footer .plan-site li{display:inline;margin-right:14px}footer .plan-site a{display:inline;padding:0}footer .plan-site .ps-lieu{padding:0;white-space:nowrap}footer .row.ps-bas{padding-top:8px;border-top:0}footer .row.ps-bas a{padding:0}}
 #brochure{scroll-margin-top:75px}
 @media(max-width:800px){#brochure{scroll-margin-top:63px}}
+
+/* ══ LOT VISUELS — 10/12/2026, bloc autonome ══ */
+/* 01 · aperçu du livrable et pictogramme dans les cartes des familles */
+.familles a.f{overflow:hidden}
+.familles .n{display:flex;align-items:center;gap:8px}
+.familles .n svg{flex:none}
+.familles .ap{display:flex;flex-direction:column;justify-content:center;gap:9px;height:196px;margin:-24px -24px 4px;padding:16px 22px 18px;background:#0D1D36;border-bottom:1px solid var(--trait)}
+.familles .ap i,.familles .ap em{font-style:normal}
+.familles .ap .ap-t{font-size:10px;font-weight:800;letter-spacing:.1em;line-height:1.4;color:var(--sourd)}
+.ap-flux{position:relative;display:grid;gap:8px}
+.ap-flux::before{content:"";position:absolute;left:5px;top:9px;bottom:9px;width:2px;background:var(--trait)}
+.ap-flux div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;gap:10px;line-height:1.3}
+.ap-flux i{position:relative;width:12px;height:12px;border-radius:50%;background:#0D1D36;border:2px solid var(--sourd)}
+.ap-flux .on i{background:var(--ambre);border-color:var(--ambre)}
+.ap-flux b{font-size:13px;font-weight:700;color:var(--froid)}
+.ap-flux span{font-size:12px;color:var(--sourd);white-space:nowrap}
+.ap-mail{display:grid;gap:7px;max-width:340px;padding:11px 13px;background:#F4F6FA;color:#10233F;border-radius:8px}
+.ap-mail .de{font-size:11px;line-height:1.3;color:#3B4B66}
+.ap-mail b{font-size:13px;font-weight:800;line-height:1.3}
+.ap-mail div{display:flex;align-items:center;gap:8px}
+.ap-mail em{padding:3px 6px;border-radius:3px;background:#10233F;color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.06em;line-height:1.2;white-space:nowrap}
+.ap-mail em.c{background:transparent;color:#10233F;box-shadow:inset 0 0 0 1px #10233F}
+.ap-mail i{display:block;height:7px;border-radius:4px;background:#C3CEDF}
+.ap-tdb{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:end}
+.ap-tdb .kp{display:grid;gap:7px}
+.ap-tdb .kp div{display:grid;gap:3px;padding:7px 9px;background:var(--panneau);border:1px solid var(--trait);border-radius:7px}
+.ap-tdb .kp span{font-size:10.5px;line-height:1.3;color:var(--sourd)}
+.ap-tdb .kp b{font-size:14px;font-weight:800;line-height:1.2;color:var(--ambre)}
+.ap-tdb .kp i{display:block;width:56px;height:8px;margin:4px 0 5px;border-radius:4px;background:#4A6591}
+.ap-tdb .ba{display:flex;align-items:flex-end;gap:6px;height:104px;border-bottom:1px solid #4A6591}
+.ap-tdb .ba i{flex:1;border-radius:2px 2px 0 0;background:#4A6591}
+.ap-tdb .ba i.m{background:var(--ambre)}
+.ap-ia{display:grid;gap:9px;max-width:340px;padding:12px 14px;background:var(--panneau);border:1px solid var(--trait);border-radius:8px}
+.ap-ia b{font-size:13px;font-weight:800;line-height:1.3;color:var(--froid)}
+.ap-ia div{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:8px}
+.ap-ia em{font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--sourd)}
+.ap-ia i{display:block;height:7px;border-radius:4px;background:#4A6591}
+/* 02 · schéma animé d'une demande traitée */
+#flux h2.grand{text-wrap:balance}
+.flux{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;margin-top:26px}
+.flux li{display:flex;flex-direction:column;gap:8px;min-width:0}
+.flux .q{display:flex;align-items:flex-end;min-height:34px;font-size:12.5px;line-height:1.35;color:var(--sourd)}
+.flux .q.fort{font-weight:800;color:var(--ambre)}
+.flux .e{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:88px;padding:10px 12px;background:var(--panneau);border:2px solid var(--trait);border-radius:10px;animation:mdt-pas 8s linear infinite}
+.flux .e b{font-size:14.5px;font-weight:800;line-height:1.25}
+.flux .e span{font-size:12.5px;line-height:1.35;color:var(--sourd)}
+.flux li:not(:last-child) .e::after{content:"";position:absolute;left:calc(100% + 2px);top:50%;width:26px;height:2px;margin-top:-1px;background:var(--trait)}
+.flux li:not(:last-child) .e::before{content:"";position:absolute;left:calc(100% + 2px);top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--ambre);opacity:0;z-index:1;animation:mdt-pt 8s linear infinite}
+.flux li:nth-child(2) .e,.flux li:nth-child(2) .e::before{animation-delay:1.4s}
+.flux li:nth-child(3) .e,.flux li:nth-child(3) .e::before{animation-delay:2.8s}
+.flux li:nth-child(4) .e,.flux li:nth-child(4) .e::before{animation-delay:4.2s}
+.flux li:nth-child(5) .e{animation-delay:5.6s}
+@keyframes mdt-pas{0%,22%,100%{border-color:var(--trait);background:var(--panneau)}3%,16%{border-color:var(--ambre);background:#213D69}}
+@keyframes mdt-pt{0%,13%{opacity:0;transform:translate(0,0)}15%{opacity:1;transform:translate(0,0)}21%{opacity:1;transform:translate(16px,0)}23%,100%{opacity:0;transform:translate(16px,0)}}
+@keyframes mdt-pt-v{0%,13%{opacity:0;transform:translate(0,0)}15%{opacity:1;transform:translate(0,0)}21%{opacity:1;transform:translate(0,8px)}23%,100%{opacity:0;transform:translate(0,8px)}}
+.flux-bilan{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.flux-bilan div{display:grid;gap:4px;padding:16px 20px;background:#0D1D36;border:1px solid var(--trait);border-radius:10px}
+.flux-bilan b{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--ambre)}
+.flux-bilan span{font-size:15.5px;line-height:1.45}
+@media(max-width:760px){
+  .flux{grid-template-columns:1fr;gap:18px}
+  .flux .q{min-height:0}
+  .flux .e{min-height:0;padding:12px 14px}
+  .flux li:not(:last-child) .e::after{left:27px;top:calc(100% + 2px);width:2px;height:16px;margin-top:0}
+  .flux li:not(:last-child) .e::before{left:23px;top:calc(100% + 2px);margin-top:0;animation-name:mdt-pt-v}
+  .flux-bilan{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.flux .e,.flux li:not(:last-child) .e::before{animation:none}}
+@media print{.flux .e,.flux li:not(:last-child) .e::before{animation:none}}
+/* 03 · frise avant / après sur le premier constat */
+.constats.trois{grid-template-columns:repeat(3,minmax(0,1fr))}
+.constats.trois .frise{grid-column:1/-1}
+.fr{display:grid;gap:12px;margin-top:18px}
+.fr i{font-style:normal}
+.fr-j{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fr-j span{padding-left:8px;border-left:1px solid #4A6591;font-size:11.5px;font-weight:800;letter-spacing:.1em;line-height:1.4;color:var(--sourd)}
+.fr-l{display:grid;gap:6px}
+.fr-n{font-size:11.5px;font-weight:800;letter-spacing:.1em;line-height:1.4;color:var(--sourd)}
+.fr-l.avec .fr-n{color:var(--ambre)}
+.fr-p{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.fr-p i{display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:6px 10px;border-radius:8px;font-size:14px;line-height:1.3}
+.fr-p b{font-size:12.5px;font-weight:800}
+.fr-p small{font-size:11px;color:var(--sourd)}
+.fr-p .fa{grid-column:1;border:1px solid var(--sourd)}
+.fr-p .fw{grid-column:2/span 6;border:1px dashed var(--sourd)}
+.fr-p .fz{grid-column:8;border:1px solid var(--sourd)}
+.fr-p .fo{grid-column:2;background:var(--ambre);color:var(--nuit)}
+.fr-p .fo small{color:var(--nuit);font-weight:600}
+.fr-p .fk{grid-column:3/span 6;background:#0D1D36;color:var(--sourd)}
+.fr-b{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.fr-b div{display:grid;gap:2px;padding:14px 18px;border:1px solid var(--trait);border-radius:10px}
+.fr-b .ok{border-color:var(--ambre)}
+.fr-b .t{font-size:11.5px;font-weight:800;letter-spacing:.1em;line-height:1.4;color:var(--sourd)}
+.fr-b .ok .t{color:var(--ambre)}
+.fr-b b{font-size:clamp(24px,3vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.fr-b .ok b{color:var(--ambre)}
+.fr-b span:not(.t){font-size:14px;line-height:1.45;color:var(--sourd)}
+@media(max-width:860px){.constats.trois{grid-template-columns:1fr}}
+@media(max-width:820px){
+  .fr-j{display:none}
+  .fr-p{grid-template-columns:1fr;gap:6px}
+  .fr-p .fa,.fr-p .fw,.fr-p .fz,.fr-p .fo,.fr-p .fk{grid-column:auto}
+  .fr-p i::before{content:attr(data-j);margin-bottom:2px;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--sourd)}
+  .fr-p .fo::before{color:var(--nuit)}
+}
+@media(max-width:560px){.fr-b{grid-template-columns:1fr}}
+/* 04 · vignette de pièce dans les cellules des réalisations */
+.pc .pv{display:block;width:calc(100% + 40px);max-width:none;height:auto;margin:-20px -20px 8px;aspect-ratio:2/1;object-fit:cover;background:#fff;border-bottom:1px solid var(--trait)}
+@media(max-width:560px){.pc .pv{width:calc(100% + 32px);margin:-16px -16px 6px}}
+/* 06 · portrait dans l'appel final */
+.appel{scroll-margin-top:74px}
+@media(max-width:800px){.appel{scroll-margin-top:62px}}
+.appel .in{grid-template-columns:auto minmax(0,1fr) 250px}
+.appel .portrait{display:block;align-self:start;width:124px;height:155px;object-fit:cover;border-radius:8px}
+@media(max-width:760px){.appel .in{grid-template-columns:1fr}.appel .portrait{width:96px;height:120px}}
 </style>
 </head>
 <body>
@@ -509,8 +624,24 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
 <section id="constats" class="bloc">
   <div class="in">
     <h2 class="sur">SOYONS HONNÊTES DEUX MINUTES</h2>
-    <div class="constats">
-      <div class="c"><h3>Un client vous a écrit samedi soir. On est mardi, il attend toujours.</h3><p>Enfin non&nbsp;: il a arrêté d'attendre. Il a réservé ailleurs.</p></div>
+    <div class="constats trois">
+      <div class="c frise"><h3>Un client vous a écrit samedi soir. On est mardi, il attend toujours.</h3><p>Enfin non&nbsp;: il a arrêté d'attendre. Il a réservé ailleurs.</p>
+        <div class="fr" role="img" aria-label="Frise sur quatre jours. Sans automatisation, la demande reçue samedi soir attend sa réponse jusqu'à mardi. Avec, la réponse part le soir même.">
+          <div class="fr-j"><span>SAMEDI</span><span>DIMANCHE</span><span>LUNDI</span><span>MARDI</span></div>
+          <div class="fr-l">
+            <span class="fr-n">SANS AUTOMATISATION</span>
+            <div class="fr-p"><i class="fa" data-j="SAMEDI"><b>Demande</b><small>samedi soir</small></i><i class="fw" data-j="DIMANCHE · LUNDI">Il attend. Puis il réserve ailleurs.</i><i class="fz" data-j="MARDI"><b>Réponse</b><small>trop tard</small></i></div>
+          </div>
+          <div class="fr-l avec">
+            <span class="fr-n">AVEC</span>
+            <div class="fr-p"><i class="fa" data-j="SAMEDI"><b>Demande</b><small>samedi soir</small></i><i class="fo" data-j="SAMEDI"><b>Réponse</b><small>le soir même</small></i><i class="fk" data-j="ENSUITE">Plus rien à faire&nbsp;: la réponse est partie seule.</i></div>
+          </div>
+        </div>
+        <div class="fr-b">
+          <div><span class="t">RÉPONSE SANS AUTOMATISATION</span><b>Mardi</b><span>Le client a arrêté d'attendre.</span></div>
+          <div class="ok"><span class="t">RÉPONSE AVEC</span><b>Samedi soir</b><span>Quelques minutes après la demande, dimanche compris.</span></div>
+        </div>
+      </div>
       <div class="c"><h3>Vous payez des salaires pour faire du copier-coller.</h3><p>Les mêmes messages, dix fois par semaine, tapés à la main par des gens que vous payez pour autre chose.</p></div>
       <div class="c"><h3>Un concurrent a changé ses prix il y a trois semaines.</h3><p>Vous l'apprendrez le jour où un client négocie.</p></div>
       <div class="c"><h3>Vous pilotez au ressenti.</h3><p>Votre logiciel de caisse sait quels jours, quelles offres et quels clients font votre chiffre d'affaires. Vous, non — personne n'a jamais ouvert ces données.</p></div>
@@ -525,25 +656,60 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
     <p class="intro">Ce qui se répète peut tourner sans vous, ce qui bouge sur votre marché peut arriver dans votre boîte mail, vos chiffres peuvent se lire en cinq minutes, et votre équipe peut prendre le virage de l'IA. Tout se construit <strong>chez vous, sur vos comptes, documenté et transmis</strong> — sauf la veille, qui tourne de mon côté et s'arrête quand vous voulez.</p>
     <div class="familles">
       <a class="f" href="exemples-automatisation.html">
-        <span class="n">01 — AUTOMATISATION</span>
+        <div class="ap" aria-hidden="true">
+          <span class="ap-t">APERÇU · EXEMPLE</span>
+          <div class="ap-flux">
+            <div class="on"><i></i><b>Demande reçue</b><span>samedi soir</span></div>
+            <div><i></i><b>Accusé de réception envoyé</b><span>en quelques minutes</span></div>
+            <div><i></i><b>Demande triée</b><span>selon vos règles</span></div>
+            <div><i></i><b>Relance</b><span>si une pièce manque</span></div>
+          </div>
+        </div>
+        <span class="n"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 12a8 8 0 0 1 14-5.3M19 3v4h-4M20 12a8 8 0 0 1-14 5.3M5 21v-4h4"/></svg>01 — AUTOMATISATION</span>
         <h3>Automatiser le traitement d'une demande</h3>
         <p>Une demande arrive par un formulaire, un email ou un fichier, et déclenche une suite d'actions écrites à l'avance&nbsp;: accuser réception, trier, router, relancer tant qu'une pièce manque, s'arrêter quand c'est réglé.</p>
         <span class="px"><strong>dès 500&nbsp;€&nbsp;HT</strong><span>7 exemples →</span></span>
       </a>
       <a class="f" href="exemples-veille.html">
-        <span class="n">02 — VEILLE EN ABONNEMENT</span>
+        <div class="ap" aria-hidden="true">
+          <span class="ap-t">APERÇU · EXEMPLE</span>
+          <div class="ap-mail">
+            <span class="de">De&nbsp;: Veille Atelier MDT</span>
+            <b>Votre veille — lundi, 8&nbsp;h&nbsp;01</b>
+            <div><em>À SURVEILLER</em><i style="width:62%"></i></div>
+            <div><em>À SURVEILLER</em><i style="width:44%"></i></div>
+            <div><em class="c">À RETENIR</em><i style="width:54%"></i></div>
+          </div>
+        </div>
+        <span class="n"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>02 — VEILLE EN ABONNEMENT</span>
         <h3>Garder une longueur d'avance</h3>
         <p>Ce que font vos concurrents, les appels d'offres de votre métier, les tendances de votre secteur, ce que l'IA change dans votre métier&nbsp;: je cherche à votre place, et vous recevez l'essentiel par email, lisible en deux minutes, au rythme que vous choisissez. <b>Rien à installer chez vous.</b></p>
         <span class="px"><strong>150&nbsp;€&nbsp;HT, puis dès 70&nbsp;€&nbsp;HT/mois</strong><span>3 exemples →</span></span>
       </a>
       <a class="f" href="exemples-donnees.html">
-        <span class="n">03 — DONNÉES ET ÉTUDES</span>
+        <div class="ap" aria-hidden="true">
+          <span class="ap-t">APERÇU · DONNÉES FICTIVES</span>
+          <div class="ap-tdb">
+            <div class="kp"><div><span>Meilleur jour</span><b>Samedi</b></div><div><span>Écart sur un an</span><i></i></div></div>
+            <div class="ba"><i style="height:36%"></i><i style="height:44%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:58%"></i><i style="height:70%"></i><i class="m" style="height:100%"></i><i style="height:82%"></i><i style="height:56%"></i><i style="height:48%"></i><i style="height:64%"></i><i style="height:76%"></i></div>
+          </div>
+        </div>
+        <span class="n"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>03 — DONNÉES ET ÉTUDES</span>
         <h3>Rendre vos chiffres lisibles</h3>
         <p>Des exports accumulés pendant des années, réunis en une base comparable, puis des tableaux lisibles par quelqu'un qui n'est pas analyste. Et, avant une décision qui engage, un modèle chiffré aux hypothèses visibles.</p>
         <span class="px"><strong>dès 450&nbsp;€&nbsp;HT</strong><span>6 exemples →</span></span>
       </a>
       <a class="f" href="exemples-ia.html">
-        <span class="n">04 — ACCOMPAGNEMENT À L'IA</span>
+        <div class="ap" aria-hidden="true">
+          <span class="ap-t">APERÇU · EXEMPLE</span>
+          <div class="ap-ia">
+            <b>Assistant «&nbsp;réponses aux demandes&nbsp;»</b>
+            <div><em>RÔLE</em><i style="width:78%"></i></div>
+            <div><em>RÈGLES</em><i style="width:58%"></i></div>
+            <div><em>LIMITES</em><i style="width:68%"></i></div>
+          </div>
+        </div>
+        <span class="n"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 5h16v11H10l-6 4z"/><path d="M12 8v5M9.5 10.5h5"/></svg>04 — ACCOMPAGNEMENT À L'IA</span>
         <h3>Prendre le virage de l'IA</h3>
         <p>Savoir quoi confier à l'IA, dans votre métier et avec vos outils&nbsp;: des assistants configurés avec leurs règles, et un accompagnement construit à partir de votre niveau, évalué par un questionnaire avant de commencer.</p>
         <span class="px"><strong>dès 150&nbsp;€&nbsp;HT</strong><span>6 exemples →</span></span>
@@ -557,20 +723,40 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
   </div>
 </section>
 
+<section id="flux" class="bloc">
+  <div class="in">
+    <p class="sur">CE QUI TOURNE SANS VOUS</p>
+    <h2 class="grand">Une demande arrive. Regardez ce qui se passe.</h2>
+    <p class="intro sourd">Exemple&nbsp;: une demande de devis reçue un samedi soir.</p>
+    <ol class="flux">
+      <li><span class="q fort">samedi soir</span><div class="e"><b>Demande reçue</b><span>formulaire du site</span></div></li>
+      <li><span class="q">quelques minutes plus tard</span><div class="e"><b>Accusé de réception</b><span>envoyé au client</span></div></li>
+      <li><span class="q">au même moment</span><div class="e"><b>Tri</b><span>selon vos règles</span></div></li>
+      <li><span class="q">au même moment</span><div class="e"><b>Classeur à jour</b><span>une ligne par demande</span></div></li>
+      <li><span class="q">les jours suivants</span><div class="e"><b>Relance</b><span>tant qu'une pièce manque</span></div></li>
+    </ol>
+    <div class="flux-bilan">
+      <div><b>CÔTÉ CLIENT</b><span>Une réponse le soir même, pas le lundi matin.</span></div>
+      <div><b>CÔTÉ ENTREPRISE</b><span>Personne n'a eu à lever la tête.</span></div>
+    </div>
+    <a class="suite" href="exemple-automatisation.html">Essayer avec la démonstration →</a>
+  </div>
+</section>
+
 <section id="preuves" class="bloc">
   <div class="in">
     <p class="sur">CE QUI A DÉJÀ ÉTÉ MIS EN PLACE</p>
     <h2 class="grand">Huit réalisations, pièce par pièce</h2>
     <p class="intro sourd">Tout ce qui suit a été mis en place chez <strong>Kampus 137</strong>, parc de loisirs indoor à Crevin près de Rennes — 1&nbsp;500&nbsp;m², environ 55&nbsp;000 visiteurs par an, une équipe de 10 personnes&nbsp;: des systèmes utilisés tous les jours et deux études, pas des maquettes.</p>
     <div class="preuves">
-      <a class="pc" href="realisation-01-anniversaires.html"><span class="k">≈&nbsp;3&nbsp;h</span><span class="u">ESTIMÉES PAR SEMAINE</span><h3>Les demandes d'anniversaire se confirment toutes seules</h3><p>Plus une seule confirmation tapée à la main, le dimanche compris.</p></a>
-      <a class="pc" href="realisation-02-devis-b2b.html"><span class="k">≈&nbsp;2&nbsp;h</span><span class="u">ESTIMÉES PAR SEMAINE</span><h3>Les demandes de devis B2B arrivent qualifiées</h3><p>Le commercial ouvre l'email et sait immédiatement s'il traite en priorité.</p></a>
-      <a class="pc" href="realisation-03-lots.html"><span class="k">1</span><span class="u">MESSAGE PAR DEMANDE VALIDÉE</span><h3>Les demandes de dons ne débordent plus le budget</h3><p>Chaque demande validée reçoit un message, et l'enveloppe se voit avant d'être franchie.</p></a>
-      <a class="pc" href="realisation-04-veille.html"><span class="k">8&nbsp;h&nbsp;01</span><span class="u">CHAQUE LUNDI</span><h3>La veille concurrentielle arrive toute seule</h3><p>La position face à sept concurrents se lit chaque lundi, chiffres à l'appui.</p></a>
-      <a class="pc" href="realisation-05-data.html"><span class="k">39</span><span class="u">EXPORTS FUSIONNÉS ·&nbsp;3&nbsp;ANS</span><h3>Trois ans de ventes sont devenus lisibles</h3><p>De quoi préparer les arbitrages tarifaires.</p></a>
-      <a class="pc" href="realisation-06-ia.html"><span class="k">10</span><span class="u">PROJETS IA EN PLACE</span><h3>Une équipe de terrain outillée en IA</h3><p>Y compris des collègues qui n'auraient jamais adopté l'outil seuls.</p></a>
-      <a class="pc" href="realisation-07-granites.html"><span class="k">1</span><span class="u">NOUVEAU PRODUIT LANCÉ</span><h3>Une étude de rentabilité a lancé un produit</h3><p>Du fournisseur rencontré en salon au produit mis en vente.</p></a>
-      <a class="pc" href="realisation-08-benchmark.html"><span class="k">10</span><span class="u">PRIX RELEVÉS</span><h3>Les tarifs se discutent sur étude de marché</h3><p>Une révision de prix recadrée, remise à la direction.</p></a>
+      <a class="pc" href="realisation-01-anniversaires.html"><img class="pv" src="assets/vignettes/realisation-01.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="k">≈&nbsp;3&nbsp;h</span><span class="u">ESTIMÉES PAR SEMAINE</span><h3>Les demandes d'anniversaire se confirment toutes seules</h3><p>Plus une seule confirmation tapée à la main, le dimanche compris.</p></a>
+      <a class="pc" href="realisation-02-devis-b2b.html"><img class="pv" src="assets/vignettes/realisation-02.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="k">≈&nbsp;2&nbsp;h</span><span class="u">ESTIMÉES PAR SEMAINE</span><h3>Les demandes de devis B2B arrivent qualifiées</h3><p>Le commercial ouvre l'email et sait immédiatement s'il traite en priorité.</p></a>
+      <a class="pc" href="realisation-03-lots.html"><img class="pv" src="assets/vignettes/realisation-03.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="k">1</span><span class="u">MESSAGE PAR DEMANDE VALIDÉE</span><h3>Les demandes de dons ne débordent plus le budget</h3><p>Chaque demande validée reçoit un message, et l'enveloppe se voit avant d'être franchie.</p></a>
+      <a class="pc" href="realisation-04-veille.html"><img class="pv" src="assets/vignettes/realisation-04.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="k">8&nbsp;h&nbsp;01</span><span class="u">CHAQUE LUNDI</span><h3>La veille concurrentielle arrive toute seule</h3><p>La position face à sept concurrents se lit chaque lundi, chiffres à l'appui.</p></a>
+      <a class="pc" href="realisation-05-data.html"><img class="pv" src="assets/vignettes/realisation-05.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="k">39</span><span class="u">EXPORTS FUSIONNÉS ·&nbsp;3&nbsp;ANS</span><h3>Trois ans de ventes sont devenus lisibles</h3><p>De quoi préparer les arbitrages tarifaires.</p></a>
+      <a class="pc" href="realisation-06-ia.html"><img class="pv" src="assets/vignettes/realisation-06.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="k">10</span><span class="u">PROJETS IA EN PLACE</span><h3>Une équipe de terrain outillée en IA</h3><p>Y compris des collègues qui n'auraient jamais adopté l'outil seuls.</p></a>
+      <a class="pc" href="realisation-07-granites.html"><img class="pv" src="assets/vignettes/realisation-07.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="k">1</span><span class="u">NOUVEAU PRODUIT LANCÉ</span><h3>Une étude de rentabilité a lancé un produit</h3><p>Du fournisseur rencontré en salon au produit mis en vente.</p></a>
+      <a class="pc" href="realisation-08-benchmark.html"><img class="pv" src="assets/vignettes/realisation-08.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="k">10</span><span class="u">PRIX RELEVÉS</span><h3>Les tarifs se discutent sur étude de marché</h3><p>Une révision de prix recadrée, remise à la direction.</p></a>
     </div>
     <a class="suite" href="realisations.html">Voir chaque réalisation en détail, pièce par pièce →</a>
   </div>
@@ -655,6 +841,7 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
 
 <section id="contact" class="appel">
   <div class="in">
+    <img class="portrait" src="assets/portrait-antoine.webp" alt="Antoine Meyfroidt" width="320" height="400" loading="lazy" decoding="async">
     <div>
       <h2>On regarde ce que vous perdez&nbsp;?</h2>
       <p>Trente minutes en visio pour identifier la tâche qui vous coûte le plus de temps. Vous recevez ensuite un devis écrit, et vous décidez. Aucun engagement.</p>

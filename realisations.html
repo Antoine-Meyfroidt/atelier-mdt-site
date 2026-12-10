@@ -140,6 +140,22 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
 @media(max-width:800px){.card[id]{scroll-margin-top:79px}}
 /* Téléphone : l'étiquette passe sous le numéro, sans élargir la ligne (le lien « Voir les pièces » reste à sa place). */
 @media(max-width:560px){.card .num .fam-nom{display:block;width:0;white-space:nowrap;margin-top:3px}.card .num .fam-nom::before{content:none}}
+
+/* ══ LOT VISUELS — 10/12/2026 · 04 vignette de pièce par carte, bloc autonome ══ */
+.card.avec-vg{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
+.card .vg{display:grid;gap:7px}
+.card .vg img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#fff;border:1px solid var(--trait);border-radius:5px}
+.card .vg-l{font-size:11.5px;line-height:1.4;color:var(--sourd)}
+@media(max-width:700px){.card.avec-vg{grid-template-columns:1fr;gap:14px}}
+@media print{.card .vg{display:none}.card.avec-vg{display:block}}
+
+/* ══ LOT VISUELS — 10/12/2026 · 06 portrait dans le bandeau final, bloc autonome ══ */
+.cta-bloc.avec-portrait{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:26px;align-items:center}
+.cta-bloc.avec-portrait>*{grid-column:2}
+.cta-bloc.avec-portrait>.cta-portrait{grid-column:1;grid-row:1/span 4;display:block;width:112px;height:140px;object-fit:cover;border-radius:8px;margin:0}
+.cta-bloc.avec-portrait>a{justify-self:start}
+.cta-bloc .cta-qui{margin-top:10px;font-size:13.5px}
+@media(max-width:560px){.cta-bloc.avec-portrait{grid-template-columns:1fr}.cta-bloc.avec-portrait>*{grid-column:1}.cta-bloc.avec-portrait>.cta-portrait{grid-row:auto;width:76px;height:95px;margin-bottom:14px}}
 </style>
 </head>
 <body>
@@ -169,68 +185,94 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
   <h2 class="lbl">LES HUIT RÉALISATIONS</h2>
   <div class="cards">
 
-    <a class="card" id="famille-auto" data-fam="auto" href="realisation-01-anniversaires.html">
+    <a class="card avec-vg" id="famille-auto" data-fam="auto" href="realisation-01-anniversaires.html">
+      <div class="vg"><img src="assets/vignettes/realisation-01.webp" alt="" width="480" height="300" decoding="async"><span class="vg-l">Pièce 2 — l'architecture, en quatre étapes</span></div>
+      <div class="tx">
       <div class="top"><div class="num">RÉALISATION 01 <span class="fam-nom">AUTOMATISATION</span></div><div class="go">Voir les 6 pièces →</div></div>
       <h3>Les demandes d'anniversaire se confirment toutes seules</h3>
       <p>Formulaire du site, tri automatique, confirmation personnalisée envoyée depuis la boîte de l'équipe — même le dimanche, en quelques minutes. Livré avec un document de maintenance de quatre pages.</p>
       <div class="meta"><span><b>≈ 3 h</b> estimées / semaine</span><span><b>Quelques minutes</b> de délai de réponse</span><span>Gravity Forms · Outlook · Power Automate</span></div>
+      </div>
     </a>
 
-    <a class="card" data-fam="auto" href="realisation-02-devis-b2b.html">
+    <a class="card avec-vg" data-fam="auto" href="realisation-02-devis-b2b.html">
+      <div class="vg"><img src="assets/vignettes/realisation-02.webp" alt="" width="480" height="300" decoding="async"><span class="vg-l">Pièce 2 — l'accusé de réception, première partie</span></div>
+      <div class="tx">
       <div class="top"><div class="num">RÉALISATION 02 <span class="fam-nom">AUTOMATISATION</span></div><div class="go">Voir les 3 pièces →</div></div>
       <h3>Les demandes de devis arrivent qualifiées, et le prospect le sait</h3>
       <p>Deux notifications conditionnelles : une pour le commercial, une pour le prospect. L'accusé de réception reconnaît le type de projet et récapitule la demande.</p>
       <div class="meta"><span><b>≈ 2 h</b> estimées / semaine</span><span><b>1</b> accusé par demande</span><span>Gravity Forms · Notifications HTML</span></div>
+      </div>
     </a>
 
-    <a class="card" data-fam="auto" href="realisation-03-lots.html">
+    <a class="card avec-vg" data-fam="auto" href="realisation-03-lots.html">
+      <div class="vg"><img src="assets/vignettes/realisation-03.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="vg-l">Pièce 6 — la jauge budgétaire</span></div>
+      <div class="tx">
       <div class="top"><div class="num">RÉALISATION 03 <span class="fam-nom">AUTOMATISATION</span></div><div class="go">Voir les 8 pièces →</div></div>
       <h3>Les demandes de dons ne débordent plus le budget</h3>
       <p>Trois flux, deux outils, un classeur de pilotage et une jauge mensuelle plafonnée. Chaque demande validée reçoit un message, et le budget reste sous contrôle.</p>
       <div class="meta"><span><b>1</b> message par demande validée</span><span><b>1 / jour</b> exécution automatique</span><span>Make · Power Automate · Excel</span></div>
+      </div>
     </a>
 
-    <a class="card" id="famille-veille" data-fam="veille" href="realisation-04-veille.html">
+    <a class="card avec-vg" id="famille-veille" data-fam="veille" href="realisation-04-veille.html">
+      <div class="vg"><img src="assets/vignettes/realisation-04.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="vg-l">Pièce 1 — le scénario de collecte concurrentielle</span></div>
+      <div class="tx">
       <div class="top"><div class="num">RÉALISATION 04 <span class="fam-nom">VEILLE</span></div><div class="go">Voir les 6 pièces →</div></div>
       <h3>Chaque lundi à 8 h, la veille est déjà faite</h3>
       <p>Sept concurrents, six indicateurs, collecte automatisée sur quatre sources, analyse et envoi. Le rapport ne s'arrête pas aux chiffres : il dit ce qui a bougé.</p>
       <div class="meta"><span><b>11</b> modules dans le scénario</span><span><b>8 h 01</b> chaque lundi</span><span>Make · Apify · Claude · Excel · Outlook</span></div>
+      </div>
     </a>
 
-    <a class="card" id="famille-data" data-fam="data" href="realisation-05-data.html">
+    <a class="card avec-vg" id="famille-data" data-fam="data" href="realisation-05-data.html">
+      <div class="vg"><img src="assets/vignettes/realisation-05.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="vg-l">Pièce 1 — le reporting mensuel, données fictives</span></div>
+      <div class="tx">
       <div class="top"><div class="num">RÉALISATION 05 <span class="fam-nom">TABLEAUX DE BORD ET ÉTUDES</span></div><div class="go">Voir les 4 pièces →</div></div>
       <h3>Trois ans de ventes enfin lisibles</h3>
       <p>Trente-neuf exports mensuels normalisés en une base unique, deux tableaux de bord et un manuel de lecture pour la direction. Ouvrables dans le navigateur.</p>
       <div class="meta"><span><b>39</b> exports fusionnés</span><span><b>3 ans</b> d'historique</span><span>Excel · HTML</span></div>
+      </div>
     </a>
 
-    <a class="card" id="famille-ia" data-fam="ia" href="realisation-06-ia.html">
+    <a class="card avec-vg" id="famille-ia" data-fam="ia" href="realisation-06-ia.html">
+      <div class="vg"><img src="assets/vignettes/realisation-06.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="vg-l">Pièce 3 — l'atelier niveau 1, page de garde</span></div>
+      <div class="tx">
       <div class="top"><div class="num">RÉALISATION 06 <span class="fam-nom">ACCOMPAGNEMENT IA</span></div><div class="go">Voir les 6 pièces →</div></div>
       <h3>Une équipe de terrain outillée en IA</h3>
       <p>Dix projets avec instructions et niveaux d'accès, dont un projet d'accueil, deux ateliers nominatifs, quatre skills écrits. De zéro usage à un dispositif structuré, construit par couches successives.</p>
       <div class="meta"><span><b>10</b> projets IA</span><span><b>2</b> ateliers nominatifs</span><span>Claude · Skills</span></div>
+      </div>
     </a>
 
-    <a class="card" data-fam="data" href="realisation-07-granites.html">
+    <a class="card avec-vg" data-fam="data" href="realisation-07-granites.html">
+      <div class="vg"><img src="assets/vignettes/realisation-07.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="vg-l">Pièce 4 — le point mort</span></div>
+      <div class="tx">
       <div class="top"><div class="num">RÉALISATION 07 <span class="fam-nom">TABLEAUX DE BORD ET ÉTUDES</span></div><div class="go">Voir les 9 pièces →</div></div>
       <h3>Une étude de rentabilité qui a lancé un produit</h3>
       <p>Coût complet reconstitué, point mort en unités vendues, trois scénarios projetés sur douze mois, recommandation explicite. Le produit est en vente.</p>
       <div class="meta"><span><b>1,1</b> vente / jour d'ouverture pour être rentable</span><span><b>3</b> scénarios chiffrés</span><span>Excel · Analyse fournisseur</span></div>
+      </div>
     </a>
 
-    <a class="card" data-fam="data" href="realisation-08-benchmark.html">
+    <a class="card avec-vg" data-fam="data" href="realisation-08-benchmark.html">
+      <div class="vg"><img src="assets/vignettes/realisation-08.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="vg-l">Pièce 2 — l'analyse interactive, version anonymisée</span></div>
+      <div class="tx">
       <div class="top"><div class="num">RÉALISATION 08 <span class="fam-nom">TABLEAUX DE BORD ET ÉTUDES</span></div><div class="go">Voir les 3 pièces →</div></div>
       <h3>Une révision de prix recadrée par les données</h3>
       <p>Relevé des comparables régionaux sur neuf critères, sources publiques notées en fiabilité, des constats qui ont recadré la question de départ.</p>
       <div class="meta"><span><b>3</b> zones de marché</span><span><b>10</b> prix relevés, source et fiabilité notées</span><span>Étude de marché · Excel</span></div>
+      </div>
     </a>
 
   </div>
 </div></section>
 
-<div class="in"><div class="cta-bloc">
+<div class="in"><div class="cta-bloc avec-portrait">
+  <img class="cta-portrait" src="assets/portrait-antoine.webp" alt="Antoine Meyfroidt" width="320" height="400" loading="lazy" decoding="async">
   <h2>Le même travail, chez vous</h2>
   <p>Trente minutes en visio pour identifier la tâche qui vous coûte le plus de temps. Vous recevez ensuite un devis écrit, et vous décidez.</p>
+  <p class="cta-qui"><strong>Antoine Meyfroidt</strong> — Atelier MDT</p>
   <a href="contact.html">Échanger 30 minutes</a>
 </div></div>
 

@@ -294,6 +294,14 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
 @media(max-width:760px){footer .plan-site{grid-template-columns:1fr 1fr;gap:24px 22px}}
 @media(max-width:359px){footer .plan-site{grid-template-columns:1fr}}
 @media print{footer .plan-site{display:block;padding:0 0 4px}footer .plan-site .ps-col{display:none}footer .plan-site .ps-col:last-child{display:block}footer .plan-site .ps-t{display:none}footer .plan-site li{display:inline;margin-right:14px}footer .plan-site a{display:inline;padding:0}footer .plan-site .ps-lieu{padding:0;white-space:nowrap}footer .row.ps-bas{padding-top:8px;border-top:0}footer .row.ps-bas a{padding:0}}
+
+/* ══ LOT VISUELS — 10/12/2026 · 06 portrait dans le bandeau final, bloc autonome ══ */
+.cta-bloc.avec-portrait{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:26px;align-items:center}
+.cta-bloc.avec-portrait>*{grid-column:2}
+.cta-bloc.avec-portrait>.cta-portrait{grid-column:1;grid-row:1/span 4;display:block;width:112px;height:140px;object-fit:cover;border-radius:8px;margin:0}
+.cta-bloc.avec-portrait>a{justify-self:start}
+.cta-bloc .cta-qui{margin-top:10px;font-size:13.5px}
+@media(max-width:560px){.cta-bloc.avec-portrait{grid-template-columns:1fr}.cta-bloc.avec-portrait>*{grid-column:1}.cta-bloc.avec-portrait>.cta-portrait{grid-row:auto;width:76px;height:95px;margin-bottom:14px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://atelier-mdt.fr/"}, {"@type": "ListItem", "position": 2, "name": "Exemples", "item": "https://atelier-mdt.fr/exemples.html"}, {"@type": "ListItem", "position": 3, "name": "Six façons de décider sur des chiffres", "item": "https://atelier-mdt.fr/exemples-donnees.html"}, {"@type": "ListItem", "position": 4, "name": "Exemple : tableau de bord d'un salon de coiffure", "item": "https://atelier-mdt.fr/exemple-tableau-de-bord-coiffure.html"}]}</script>
 </head>
@@ -383,9 +391,11 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
   <p class="retour"><a href="exemples-donnees.html">← Tous les exemples de tableaux de bord et d'études</a></p>
 </div></section>
 
-<div class="in"><div class="cta-bloc">
+<div class="in"><div class="cta-bloc avec-portrait">
+  <img class="cta-portrait" src="assets/portrait-antoine.webp" alt="Antoine Meyfroidt" width="320" height="400" loading="lazy" decoding="async">
   <h2>Et avec vos exports&nbsp;?</h2>
   <p>Trente minutes en visio pour regarder ce que vos logiciels savent exporter, ce que le tableau pourra montrer, et ce qu'il ne pourra pas. Vous recevez ensuite un devis écrit, et vous décidez.</p>
+  <p class="cta-qui"><strong>Antoine Meyfroidt</strong> — Atelier MDT</p>
   <a href="contact.html">Échanger 30 minutes</a>
 </div></div>
 </main>
