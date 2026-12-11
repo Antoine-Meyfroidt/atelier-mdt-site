@@ -389,38 +389,6 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
 .ap-ia div{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:8px}
 .ap-ia em{font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--sourd)}
 .ap-ia i{display:block;height:7px;border-radius:4px;background:#4A6591}
-/* 02 · schéma animé d'une demande traitée */
-#flux h2.grand{text-wrap:balance}
-.flux{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;margin-top:26px}
-.flux li{display:flex;flex-direction:column;gap:8px;min-width:0}
-.flux .q{display:flex;align-items:flex-end;min-height:34px;font-size:12.5px;line-height:1.35;color:var(--sourd)}
-.flux .q.fort{font-weight:800;color:var(--ambre)}
-.flux .e{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:88px;padding:10px 12px;background:var(--panneau);border:2px solid var(--trait);border-radius:10px;animation:mdt-pas 8s linear infinite}
-.flux .e b{font-size:14.5px;font-weight:800;line-height:1.25}
-.flux .e span{font-size:12.5px;line-height:1.35;color:var(--sourd)}
-.flux li:not(:last-child) .e::after{content:"";position:absolute;left:calc(100% + 2px);top:50%;width:26px;height:2px;margin-top:-1px;background:var(--trait)}
-.flux li:not(:last-child) .e::before{content:"";position:absolute;left:calc(100% + 2px);top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--ambre);opacity:0;z-index:1;animation:mdt-pt 8s linear infinite}
-.flux li:nth-child(2) .e,.flux li:nth-child(2) .e::before{animation-delay:1.4s}
-.flux li:nth-child(3) .e,.flux li:nth-child(3) .e::before{animation-delay:2.8s}
-.flux li:nth-child(4) .e,.flux li:nth-child(4) .e::before{animation-delay:4.2s}
-.flux li:nth-child(5) .e{animation-delay:5.6s}
-@keyframes mdt-pas{0%,22%,100%{border-color:var(--trait);background:var(--panneau)}3%,16%{border-color:var(--ambre);background:#213D69}}
-@keyframes mdt-pt{0%,13%{opacity:0;transform:translate(0,0)}15%{opacity:1;transform:translate(0,0)}21%{opacity:1;transform:translate(16px,0)}23%,100%{opacity:0;transform:translate(16px,0)}}
-@keyframes mdt-pt-v{0%,13%{opacity:0;transform:translate(0,0)}15%{opacity:1;transform:translate(0,0)}21%{opacity:1;transform:translate(0,8px)}23%,100%{opacity:0;transform:translate(0,8px)}}
-.flux-bilan{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
-.flux-bilan div{display:grid;gap:4px;padding:16px 20px;background:#0D1D36;border:1px solid var(--trait);border-radius:10px}
-.flux-bilan b{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--ambre)}
-.flux-bilan span{font-size:15.5px;line-height:1.45}
-@media(max-width:760px){
-  .flux{grid-template-columns:1fr;gap:18px}
-  .flux .q{min-height:0}
-  .flux .e{min-height:0;padding:12px 14px}
-  .flux li:not(:last-child) .e::after{left:27px;top:calc(100% + 2px);width:2px;height:16px;margin-top:0}
-  .flux li:not(:last-child) .e::before{left:23px;top:calc(100% + 2px);margin-top:0;animation-name:mdt-pt-v}
-  .flux-bilan{grid-template-columns:1fr}
-}
-@media(prefers-reduced-motion:reduce){.flux .e,.flux li:not(:last-child) .e::before{animation:none}}
-@media print{.flux .e,.flux li:not(:last-child) .e::before{animation:none}}
 /* 03 · frise avant / après sur le premier constat */
 .constats.trois{grid-template-columns:repeat(3,minmax(0,1fr))}
 .constats.trois .frise{grid-column:1/-1}
@@ -626,7 +594,7 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
     <h2 class="sur">SOYONS HONNÊTES DEUX MINUTES</h2>
     <div class="constats trois">
       <div class="c frise"><h3>Un client vous a écrit samedi soir. On est mardi, il attend toujours.</h3><p>Enfin non&nbsp;: il a arrêté d'attendre. Il a réservé ailleurs.</p>
-        <div class="fr" role="img" aria-label="Frise sur quatre jours. Sans automatisation, la demande reçue samedi soir attend sa réponse jusqu'à mardi. Avec, la réponse part le soir même.">
+        <div class="fr" role="img" aria-label="Frise sur quatre jours. Sans automatisation, la demande reçue samedi soir attend sa réponse jusqu'à mardi. Avec, l'accusé de réception part le soir même.">
           <div class="fr-j"><span>SAMEDI</span><span>DIMANCHE</span><span>LUNDI</span><span>MARDI</span></div>
           <div class="fr-l">
             <span class="fr-n">SANS AUTOMATISATION</span>
@@ -634,12 +602,12 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
           </div>
           <div class="fr-l avec">
             <span class="fr-n">AVEC</span>
-            <div class="fr-p"><i class="fa" data-j="SAMEDI"><b>Demande</b><small>samedi soir</small></i><i class="fo" data-j="SAMEDI"><b>Réponse</b><small>le soir même</small></i><i class="fk" data-j="ENSUITE">Plus rien à faire&nbsp;: la réponse est partie seule.</i></div>
+            <div class="fr-p"><i class="fa" data-j="SAMEDI"><b>Demande</b><small>samedi soir</small></i><i class="fo" data-j="SAMEDI"><b>Accusé de réception</b><small>le soir même</small></i><i class="fk" data-j="ENSUITE">Rien à faire ce soir-là&nbsp;: l'accusé de réception est parti seul.</i></div>
           </div>
         </div>
         <div class="fr-b">
-          <div><span class="t">RÉPONSE SANS AUTOMATISATION</span><b>Mardi</b><span>Le client a arrêté d'attendre.</span></div>
-          <div class="ok"><span class="t">RÉPONSE AVEC</span><b>Samedi soir</b><span>Quelques minutes après la demande, dimanche compris.</span></div>
+          <div><span class="t">PREMIER MESSAGE SANS AUTOMATISATION</span><b>Mardi</b><span>Le client a arrêté d'attendre.</span></div>
+          <div class="ok"><span class="t">PREMIER MESSAGE AVEC</span><b>Samedi soir</b><span>Un accusé de réception, quelques minutes après la demande, dimanche compris.</span></div>
         </div>
       </div>
       <div class="c"><h3>Vous payez des salaires pour faire du copier-coller.</h3><p>Les mêmes messages, dix fois par semaine, tapés à la main par des gens que vous payez pour autre chose.</p></div>
@@ -723,26 +691,6 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
   </div>
 </section>
 
-<section id="flux" class="bloc">
-  <div class="in">
-    <p class="sur">CE QUI TOURNE SANS VOUS</p>
-    <h2 class="grand">Une demande arrive. Regardez ce qui se passe.</h2>
-    <p class="intro sourd">Exemple&nbsp;: une demande de devis reçue un samedi soir.</p>
-    <ol class="flux">
-      <li><span class="q fort">samedi soir</span><div class="e"><b>Demande reçue</b><span>formulaire du site</span></div></li>
-      <li><span class="q">quelques minutes plus tard</span><div class="e"><b>Accusé de réception</b><span>envoyé au client</span></div></li>
-      <li><span class="q">au même moment</span><div class="e"><b>Tri</b><span>selon vos règles</span></div></li>
-      <li><span class="q">au même moment</span><div class="e"><b>Classeur à jour</b><span>une ligne par demande</span></div></li>
-      <li><span class="q">les jours suivants</span><div class="e"><b>Relance</b><span>tant qu'une pièce manque</span></div></li>
-    </ol>
-    <div class="flux-bilan">
-      <div><b>CÔTÉ CLIENT</b><span>Une réponse le soir même, pas le lundi matin.</span></div>
-      <div><b>CÔTÉ ENTREPRISE</b><span>Personne n'a eu à lever la tête.</span></div>
-    </div>
-    <a class="suite" href="exemple-automatisation.html">Essayer avec la démonstration →</a>
-  </div>
-</section>
-
 <section id="preuves" class="bloc">
   <div class="in">
     <p class="sur">CE QUI A DÉJÀ ÉTÉ MIS EN PLACE</p>
@@ -809,13 +757,14 @@ footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outlin
     <div class="t-tete">
       <div>
         <h2 class="sur">POUR ALLER PLUS LOIN</h2>
-        <p>Six articles tirés des réalisations, et les questions qu'on me pose avant de signer.</p>
+        <p>Sept articles tirés des réalisations, et les questions qu'on me pose avant de signer.</p>
       </div>
     </div>
     <div class="ress">
       <div class="ress-col">
         <h3>Articles</h3>
         <ul>
+          <li><a href="article-relancer-devis-non-signes.html">Les devis non signés se relancent seuls&nbsp;: comment, et quand s'arrêter</a></li>
           <li><a href="article-ecrire-une-consigne-ia.html">Écrire une consigne IA qui marche&nbsp;: la méthode</a></li>
           <li><a href="article-veille-tendances-secteur.html">Les tendances de votre secteur, sans vous y noyer</a></li>
           <li><a href="article-cout-taches-repetitives.html">Combien vous coûtent vos tâches répétitives&nbsp;? Le calcul en 5 minutes</a></li>
