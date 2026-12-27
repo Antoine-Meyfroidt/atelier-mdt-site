@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ventes et marges d&#x27;un point de restauration — Atelier MDT</title>
+<meta name="description" content="Une année de tickets de caisse rapprochée des prix d&#x27;achat des fournisseurs : analyse des ventes, marge par produit, comparatif de fournisseurs. Pièces en version de démonstration.">
+<link rel="canonical" href="https://atelier-mdt.fr/realisation-10-restauration.html">
+<meta name="theme-color" content="#10233F">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atelier-mdt.fr/realisation-10-restauration.html">
+<meta property="og:site_name" content="Atelier MDT">
+<meta property="og:title" content="Ventes et marges d&#x27;un point de restauration — Atelier MDT">
+<meta property="og:description" content="Une année de tickets de caisse rapprochée des prix d&#x27;achat des fournisseurs : analyse des ventes, marge par produit, comparatif de fournisseurs. Pièces en version de démonstration.">
+<meta property="og:image" content="https://atelier-mdt.fr/assets/og-atelier-mdt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Atelier MDT — Parce que votre temps est précieux.">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(assets/fonts/manrope-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<style>
+:root{--nuit:#10233F;--panneau:#182F52;--ambre:#F5B62E;--sourd:#9FB0C8;--trait:#2A4470;--froid:#E9EEF6}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--nuit);color:var(--froid);font-family:'Manrope',system-ui,-apple-system,sans-serif;line-height:1.6;font-size:16px}
+a{color:inherit}
+.in{max-width:940px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:rgba(16,35,63,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 22px}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+nav .brand svg{color:var(--ambre);flex:none}
+nav .brand span{font-size:15.5px;font-weight:800;letter-spacing:-.025em}
+nav .back{color:var(--sourd);text-decoration:none;font-size:13.5px;font-weight:600}
+nav .back:hover{color:var(--froid)}
+header{padding:52px 0 0}
+header .eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.09em;color:var(--ambre);margin-bottom:12px}
+header h1{font-size:clamp(28px,5vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.08;max-width:24ch}
+header .lede{margin-top:15px;font-size:17px;color:var(--sourd);max-width:60ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--trait);border:1px solid var(--trait);border-radius:6px;overflow:hidden;margin-top:30px}
+.kpis div{background:var(--panneau);padding:15px 15px}
+.kpis b{display:block;font-size:23px;font-weight:800;color:var(--ambre);line-height:1}
+.kpis span{display:block;font-size:11px;color:var(--sourd);margin-top:4px;line-height:1.4}
+section{padding:52px 0 0}
+h2.lbl{font-size:11.5px;font-weight:800;letter-spacing:.09em;color:var(--ambre);padding-bottom:10px;border-bottom:1px solid var(--trait);margin-bottom:22px}
+.txt p{font-size:15.5px;max-width:70ch;margin-bottom:12px}
+.txt p strong{color:#fff}
+.chain{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+.chain div{background:var(--panneau);border:1px solid var(--trait);border-radius:5px;padding:9px 13px;font-size:13px;font-weight:600}
+.chain div span{color:var(--ambre);font-weight:800;margin-right:7px}
+.piece{margin-top:26px;background:var(--panneau);border:1px solid var(--trait);border-radius:7px;overflow:hidden}
+.piece .cap{padding:15px 19px;border-bottom:1px solid var(--trait)}
+.piece .cap .n{font-size:10.5px;font-weight:800;letter-spacing:.07em;color:var(--ambre)}
+.piece .cap h3{font-size:17.5px;font-weight:800;margin:4px 0 6px;letter-spacing:-.01em}
+.piece .cap p{font-size:13.8px;color:var(--sourd);max-width:76ch}
+.piece .cap p em{color:var(--froid);font-style:normal;font-weight:600}
+.piece figure{background:var(--nuit);padding:16px}
+.piece img{display:block;max-width:100%;height:auto;border-radius:4px;border:1px solid var(--trait)}
+.piece .dl{padding:13px 19px;border-top:1px solid var(--trait);font-size:13px}
+.piece .dl a{color:var(--ambre);font-weight:700;text-decoration:none}
+.piece .dl a:hover{text-decoration:underline}
+.piece .dl span{color:#9FB0C8}
+.note{margin-top:26px;border:1px solid var(--ambre);border-radius:6px;padding:16px 19px;font-size:14.5px}
+.note b{color:var(--ambre)}
+footer{margin-top:56px;border-top:1px solid var(--trait);padding:22px 0 46px;font-size:12.5px;color:var(--sourd)}
+footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cta{background:var(--ambre);color:#10233F;border-radius:8px;padding:28px 28px;margin-top:44px}
+.cta h2{font-size:23px;font-weight:800;letter-spacing:-.02em}
+.cta p{font-size:15px;margin-top:9px;max-width:62ch}
+.cta a{display:inline-block;margin-top:16px;background:#10233F;color:var(--ambre);padding:11px 19px;border-radius:5px;font-weight:800;font-size:14.5px;text-decoration:none}
+
+/* ── commun à toutes les pages ── */
+.in{max-width:900px!important;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:rgba(16,35,63,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--trait,#2A4470)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 22px}
+nav .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+nav .brand svg{color:var(--ambre,#F5B62E);flex:none}
+nav .brand .wm{font-size:18px;font-weight:800;letter-spacing:-.025em;line-height:1;color:var(--froid,#E9EEF6)}
+nav .brand .wm em{display:block;font-style:normal;font-size:7.5px;font-weight:800;letter-spacing:.09em;color:var(--ambre,#F5B62E);margin-top:4px;white-space:nowrap}
+nav .links{display:flex;align-items:center;gap:22px}
+nav .links a{color:var(--sourd,#9FB0C8);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+nav .links a:hover,nav .links a.on{color:var(--froid,#E9EEF6)}
+nav .links a.btn-nav{background:var(--ambre,#F5B62E);color:#10233F;padding:10px 16px;border-radius:5px;font-weight:800;margin:0;display:inline-block;line-height:1.2}
+@media(max-width:800px){nav .links a:not(.btn-nav){display:none}nav .brand .wm em{display:none}}
+footer{margin-top:60px;border-top:1px solid var(--trait,#2A4470);padding:24px 0 46px;font-size:12.5px;color:var(--sourd,#9FB0C8)}
+footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--sourd,#9FB0C8)}
+.cta-bloc{background:var(--ambre,#F5B62E);color:#10233F;border-radius:8px;padding:32px 30px;margin-top:56px}
+.cta-bloc h2{font-size:clamp(22px,3.4vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.cta-bloc p{font-size:15.5px;margin-top:10px;max-width:62ch;color:#10233F}
+.cta-bloc a{display:inline-block;margin-top:18px;background:#10233F;color:var(--ambre,#F5B62E);padding:12px 20px;border-radius:5px;font-weight:800;font-size:15px;text-decoration:none}
+
+/* ── NAVIGATION UNIFIÉE (bloc final, prioritaire) ── */
+nav .in{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;padding:0 22px!important;min-height:74px!important}
+nav .brand{display:flex!important;align-items:center!important;gap:12px!important;text-decoration:none!important}
+nav .brand svg{color:var(--ambre,#F5B62E)!important;flex:none!important;width:32px!important;height:32px!important}
+nav .brand .wm{font-size:18px!important;font-weight:800!important;letter-spacing:-.025em!important;line-height:1!important;color:var(--froid,#E9EEF6)!important}
+nav .brand .wm em{display:block!important;font-style:normal!important;font-size:7.5px!important;font-weight:800!important;letter-spacing:.09em!important;color:var(--ambre,#F5B62E)!important;margin-top:4px!important;white-space:nowrap!important}
+nav .links{display:flex!important;align-items:center!important;gap:16px!important;height:100%!important}
+@media(min-width:801px) and (max-width:880px){nav .links{gap:11px!important}nav .links a.btn-nav{padding:0 14px!important}}
+nav .links a{display:inline-flex!important;align-items:center!important;height:36px!important;margin:0!important;color:var(--sourd,#9FB0C8)!important;text-decoration:none!important;font-size:14px!important;font-weight:600!important;white-space:nowrap!important;border-bottom:2px solid transparent!important;line-height:1!important;font-size:13.5px!important}
+nav .links a:hover{color:var(--froid,#E9EEF6)!important}
+nav .links a.on{color:var(--froid,#E9EEF6)!important;border-bottom:2px solid var(--ambre,#F5B62E)!important}
+nav .links a.btn-nav{background:var(--ambre,#F5B62E)!important;color:#10233F!important;padding:0 18px!important;border-radius:5px!important;font-weight:800!important;border-bottom:2px solid transparent!important;height:40px!important}
+nav .links a.btn-nav:hover{color:#10233F!important}
+@media(max-width:800px){nav .links a:not(.btn-nav){display:none!important}nav .brand .wm em{display:none!important}nav .in{min-height:62px!important}}
+
+
+/* ══ MENU MOBILE — bloc autonome, aucune dépendance externe ══ */
+nav .burger{display:none}
+@media(max-width:800px){
+  nav .burger{display:flex;flex:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:38px;padding:0 11px;background:transparent;border:1px solid var(--trait,#2A4470);border-radius:5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  nav .burger span{display:block;height:2px;background:var(--froid,#E9EEF6);border-radius:1px;transition:transform .2s ease,opacity .2s ease}
+  nav.ouvert .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  nav.ouvert .burger span:nth-child(2){opacity:0}
+  nav.ouvert .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  nav .in .links{display:none!important;position:absolute;top:100%;left:0;right:0;flex-direction:column!important;align-items:stretch!important;gap:0!important;height:auto!important;background:var(--nuit,#10233F);border-bottom:1px solid var(--trait,#2A4470);padding:4px 22px 20px!important}
+  nav.ouvert .in .links{display:flex!important}
+  nav.ouvert .in .links a{display:flex!important;align-items:center!important;width:100%;height:auto!important;margin:0!important;padding:15px 0!important;font-size:16px!important;font-weight:600!important;color:var(--sourd,#9FB0C8)!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--trait,#2A4470)!important;border-radius:0!important}
+  nav.ouvert .in .links a.on{color:var(--ambre,#F5B62E)!important}
+  nav.ouvert .in .links a.btn-nav{justify-content:center!important;margin-top:16px!important;height:46px!important;padding:0 18px!important;border:0!important;border-radius:5px!important;background:var(--ambre,#F5B62E)!important;color:#10233F!important;font-weight:800!important}
+}
+@media(max-width:860px){nav .brand .wm em{display:none!important}}
+
+/* ══ PIED DE PAGE EN QUATRE COLONNES — lot du 01/12/2026 (2), bloc autonome ══ */
+footer .plan-site{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:26px 30px;padding:8px 0 24px;font-size:13.5px;line-height:1.4}
+footer .plan-site .ps-t{margin:0 0 7px;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--ambre,#F5B62E)}
+footer .plan-site ul{list-style:none;margin:0;padding:0}
+footer .plan-site li{margin:0;padding:0;color:var(--sourd,#9FB0C8)}
+footer .plan-site a{display:inline-block;padding:4px 0;color:var(--froid,#E9EEF6);text-decoration:none;overflow-wrap:anywhere}
+footer .plan-site a:hover{color:var(--ambre,#F5B62E);text-decoration:underline}
+footer .plan-site a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outline-offset:2px}
+footer .plan-site a.ps-fort{font-weight:800;color:var(--ambre,#F5B62E)}
+footer .plan-site .ps-lieu{padding:4px 0}
+footer .plan-site .ps-hors a{margin-right:12px}
+footer .plan-site .ps-hors a:last-child{margin-right:0}
+footer .row.ps-bas{padding-top:14px;border-top:1px solid var(--trait,#2A4470);align-items:center}
+footer .row.ps-bas a{display:inline-block;padding:4px 0}
+footer .row.ps-bas a:focus-visible{outline:2px solid var(--ambre,#F5B62E);outline-offset:2px}
+@media(max-width:760px){footer .plan-site{grid-template-columns:1fr 1fr;gap:24px 22px}}
+@media(max-width:359px){footer .plan-site{grid-template-columns:1fr}}
+@media print{footer .plan-site{display:block;padding:0 0 4px}footer .plan-site .ps-col{display:none}footer .plan-site .ps-col:last-child{display:block}footer .plan-site .ps-t{display:none}footer .plan-site li{display:inline;margin-right:14px}footer .plan-site a{display:inline;padding:0}footer .plan-site .ps-lieu{padding:0;white-space:nowrap}footer .row.ps-bas{padding-top:8px;border-top:0}footer .row.ps-bas a{padding:0}}
+
+/* ══ LOT VISUELS — 10/12/2026 · 06 portrait dans le bandeau final, bloc autonome ══ */
+.cta-bloc.avec-portrait{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:26px;align-items:center}
+.cta-bloc.avec-portrait>*{grid-column:2}
+.cta-bloc.avec-portrait>.cta-portrait{grid-column:1;grid-row:1/span 4;display:block;width:112px;height:140px;object-fit:cover;border-radius:8px;margin:0}
+.cta-bloc.avec-portrait>a{justify-self:start}
+.cta-bloc .cta-qui{margin-top:10px;font-size:13.5px}
+@media(max-width:560px){.cta-bloc.avec-portrait{grid-template-columns:1fr}.cta-bloc.avec-portrait>*{grid-column:1}.cta-bloc.avec-portrait>.cta-portrait{grid-row:auto;width:76px;height:95px;margin-bottom:14px}}
+</style>
+<style>
+/* ══ LOT RÉALISATIONS — 18/12/2026 · pièces en HTML (flux expliqués, tableaux, graphiques), bloc autonome ══ */
+.piece .rx-corps{background:var(--nuit,#10233F);padding:16px}
+.piece .rx-corps+.rx-corps{padding-top:0}
+.rx-flux{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:22px;align-items:start}
+.rx-flux.rx-etroit{grid-template-columns:auto minmax(0,1fr)}
+.rx-flux figure{padding:0!important;background:none!important;margin:0}
+.rx-flux img,.rx-cap img{background:#fff}
+.rx-etapes{list-style:none;margin:0;padding:0;counter-reset:rx}
+.rx-etapes li{counter-increment:rx;display:grid;grid-template-columns:26px minmax(0,1fr);gap:11px;padding:9px 0;border-bottom:1px solid var(--trait,#2A4470);font-size:14px;line-height:1.5;color:var(--froid,#E9EEF6)}
+.rx-etapes li:last-child{border-bottom:0}
+.rx-etapes li::before{content:counter(rx);width:26px;height:26px;border-radius:50%;background:var(--ambre,#F5B62E);color:#10233F;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.rx-leg{margin-top:10px;font-size:12.5px;color:var(--sourd,#9FB0C8);line-height:1.5}
+.rx-leg a{color:var(--ambre,#F5B62E);font-weight:700;text-decoration:none;white-space:nowrap}
+.rx-leg a:hover{text-decoration:underline}
+.rx-blanc{background:#fff;color:#1b2740;border-radius:6px;padding:14px 16px;overflow-x:auto}
+.rx-blanc h4{font-size:15px;font-weight:800;color:#191919;margin:0}
+.rx-blanc .rx-st{font-size:12.5px;color:#5c6a85;margin:2px 0 10px}
+.rx-blanc svg{display:block;width:100%;height:auto}
+.rx-blanc svg text{font-family:'Manrope',system-ui,-apple-system,sans-serif}
+.rx-g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.rx-g2.rx-large{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.rx-t{border-collapse:collapse;width:100%;min-width:600px;font-size:12.5px;color:#1b2740}
+.rx-t th{background:#10233F;color:#fff;text-align:left;font-weight:700;padding:7px 9px;font-size:11.5px;white-space:nowrap}
+.rx-t td{padding:7px 9px;border-bottom:1px solid #e3e8f1;white-space:nowrap}
+.rx-t td.rx-w{white-space:normal;min-width:150px}
+.rx-t .rx-d{text-align:right}.rx-t .rx-m{text-align:center}
+.rx-t td.rx-calc{background:#eef2f8;color:#42506b}
+.rx-t td.rx-saisie{background:#FFF7E0;color:#0b2a8a;font-weight:700}
+.rx-t tr.rx-tot td{background:#eef2f8;font-weight:800}
+.rx-t tr.rx-sous td{font-weight:700}
+.rx-b{display:inline-block;padding:3px 9px;border-radius:999px;font-weight:700;font-size:12px}
+.rx-b.u{background:#F8C9C4;color:#7a1d14}.rx-b.r{background:#FBE3B0;color:#6b4700}.rx-b.s{background:#CFE0F7;color:#143a70}.rx-b.c{background:#D9D9D9;color:#3a3a3a}
+.rx-t td.rx-jaune{background:#FFE699}.rx-t td.rx-vert{background:#C6E0B4}.rx-t td.rx-rouge{background:#F4B6B0}.rx-t td.rx-orange{background:#F8CBAD}
+.rx-lgd{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#5c6a85;margin:0 0 6px}
+.rx-lgd i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.rx-tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.rx-tuiles div{background:var(--panneau,#182F52);border:1px solid var(--trait,#2A4470);border-radius:6px;padding:11px 13px}
+.rx-tuiles small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--sourd,#9FB0C8)}
+.rx-tuiles b{display:block;font-size:20px;font-weight:800;color:var(--froid,#E9EEF6);margin-top:3px;line-height:1.15}
+.rx-tuiles span{display:block;font-size:12px;color:var(--sourd,#9FB0C8);margin-top:2px}
+.rx-lecture{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rx-lecture div{background:var(--panneau,#182F52);border:1px solid var(--trait,#2A4470);border-radius:6px;padding:12px 14px;font-size:14px;line-height:1.5}
+.rx-lecture b{display:block;color:var(--ambre,#F5B62E);font-size:11px;letter-spacing:.06em;margin-bottom:4px}
+.rx-demo{display:inline-block;margin-top:12px;padding:5px 11px;border:1px solid var(--ambre,#F5B62E);border-radius:5px;color:var(--ambre,#F5B62E);font-size:12.5px;font-weight:700;line-height:1.45}
+.rx-alerte{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:14px;background:var(--panneau,#182F52);border:1px solid var(--trait,#2A4470);border-radius:6px;padding:13px 15px;margin-bottom:10px;align-items:start}
+.rx-alerte:last-child{margin-bottom:0}
+.rx-alerte .rx-objet{background:#fff;color:#1b2740;border-radius:5px;padding:9px 11px;font-size:13.5px;font-weight:700;line-height:1.4}
+.rx-alerte small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--ambre,#F5B62E);margin-bottom:2px}
+.rx-alerte .rx-objet small{color:#5c6a85;font-weight:600;letter-spacing:0}
+.rx-alerte p{font-size:14px;line-height:1.5;color:var(--froid,#E9EEF6);margin:0}
+.rx-mails{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.rx-mail{background:#fff;color:#1b2740;border-radius:6px;overflow:hidden}
+.rx-mail .rx-tete{padding:11px 15px;background:#eef2f8;font-size:12.5px;line-height:1.55;color:#42506b}
+.rx-mail .rx-tete b{color:#1b2740}
+.rx-mail .rx-msg{padding:15px 16px 17px;font-size:14px;line-height:1.55}
+.rx-mail .rx-msg p{margin:0 0 10px}.rx-mail .rx-msg p:last-child{margin-bottom:0}
+.rx-mail .rx-recap{background:#f4f6fa;border-radius:6px;padding:9px 13px;margin:0 0 10px;font-size:13.5px}
+.rx-mail ol{list-style:none;margin:0 0 10px;padding:0;counter-reset:rm}
+.rx-mail ol li{counter-increment:rm;display:grid;grid-template-columns:24px minmax(0,1fr);gap:9px;margin:7px 0}
+.rx-mail ol li::before{content:counter(rm);width:24px;height:24px;border-radius:50%;background:#10233F;color:#fff;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.rx-mail .rx-bouton{display:inline-block;padding:8px 15px;border-radius:6px;background:#10233F;color:#fff;font-weight:700;font-size:13px}
+.rx-qui{font-size:11px;font-weight:800;letter-spacing:.07em;color:var(--ambre,#F5B62E);margin:0 0 4px}
+.rx-quoi{font-size:13.5px;color:var(--sourd,#9FB0C8);margin:0 0 9px;line-height:1.45}
+.rx-docs{list-style:none;margin:0;padding:0}
+.rx-docs li{padding:10px 0;border-bottom:1px solid var(--trait,#2A4470);font-size:14px;line-height:1.5;color:var(--sourd,#9FB0C8)}
+.rx-docs li:last-child{border-bottom:0}
+.rx-docs a{color:var(--ambre,#F5B62E);font-weight:700;text-decoration:none}
+.rx-docs a:hover{text-decoration:underline}
+.rx-cote{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:22px;align-items:start}
+.rx-cote figure{padding:0!important;background:none!important;margin:0}
+.rx-carte{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.rx-puce{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid #c2c2c2;font-size:12px;color:#5c6a85;margin:0 6px 6px 0}
+.rx-puce.on{background:#10233F;color:#fff;border-color:#10233F}
+.rx-cle{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#191919;margin:3px 0}
+.rx-cle i{width:18px;height:12px;border-radius:2px;display:inline-block}
+@media(max-width:720px){.rx-flux,.rx-g2,.rx-g2.rx-large,.rx-lecture,.rx-alerte,.rx-mails,.rx-cote,.rx-carte{grid-template-columns:minmax(0,1fr)}.piece .rx-corps{padding:12px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://atelier-mdt.fr/"}, {"@type": "ListItem", "position": 2, "name": "Réalisations", "item": "https://atelier-mdt.fr/realisations.html"}, {"@type": "ListItem", "position": 3, "name": "Ce que chaque produit rapporte, enfin chiffré", "item": "https://atelier-mdt.fr/realisation-10-restauration.html"}]}</script>
+<style>
+/* ══ LOT RENFORT — 24/12/2026 · bloc « en bref », fiche technique, métiers, à lire ensuite (préfixe fx-) ══ */
+.fx-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--trait,#2A4470);border:1px solid var(--trait,#2A4470);border-radius:6px;overflow:hidden;margin:0 0 38px}
+.fx-b>div{background:#182F52;padding:18px 20px 20px}.fx-b b{display:block;color:var(--ambre,#F5B62E);font-size:13px;font-weight:800;margin-bottom:7px}
+.fx-b p{margin:0!important;font-size:15.5px!important;line-height:1.5;color:#e9eef6}
+.fx-t{margin:0 0 8px;border-top:1px solid var(--trait,#2A4470)}.fx-t>div{display:grid;grid-template-columns:210px minmax(0,1fr);gap:4px 24px;padding:12px 0;border-bottom:1px solid var(--trait,#2A4470)}
+.fx-t dt{font-weight:700;font-size:15px}.fx-t dd{margin:0;font-size:15px;line-height:1.55;color:var(--sourd,#9fb0c8);max-width:64ch}
+.fx-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.fx-m>div{border:1px solid var(--trait,#2A4470);border-radius:6px;padding:16px 18px}
+.fx-m b{display:block;font-size:15.5px;margin-bottom:5px}.fx-m p{margin:0!important;font-size:14.5px!important;line-height:1.5;color:var(--sourd,#9fb0c8)}
+.fx-l{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 0;font-size:15px}.fx-l a{color:var(--ambre,#F5B62E);font-weight:700;text-decoration:none}.fx-l a:hover{text-decoration:underline}
+@media(max-width:760px){.fx-b,.fx-m{grid-template-columns:minmax(0,1fr)}.fx-t>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+/* ══ LOT ÉTUDES — 24/12/2026 · tableaux de bord de démonstration manipulables, bloc autonome (préfixe et-) ══ */
+.et{background:#fff;color:#1b2740;border-radius:6px;padding:18px 18px 16px}
+.et h4{font-size:16px;font-weight:800;margin:0;color:#14213a;letter-spacing:-.01em}
+.et .et-s{font-size:13px;color:#56627a;margin:3px 0 14px;line-height:1.45}
+.et-ch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.et-ch button{font:600 13px/1.2 'Manrope',system-ui,sans-serif;color:#33405a;background:#fff;border:1px solid #b9c3d4;border-radius:5px;padding:8px 12px;cursor:pointer}
+.et-ch button:hover{border-color:#10233F;color:#10233F}
+.et-ch button[aria-pressed=true]{background:#10233F;border-color:#10233F;color:#fff}
+.et-ch button:focus-visible,.et .t:focus-visible{outline:3px solid #F5B62E;outline-offset:2px}
+.et-b{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:6px 12px;align-items:center;font-size:13.5px}
+.et-b .l{font-weight:600;line-height:1.25}.et-b .v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.et-b .p{position:relative;height:22px;background:#eef2f8;border-radius:3px;overflow:hidden}
+.et-b .p i{position:absolute;inset:0 auto 0 0;background:#257de0;border-radius:3px;transition:width .35s ease}
+.et-b .p i.fort{background:#e0861a}
+.et-trio .p{height:auto;background:none;display:grid;gap:3px;overflow:visible}
+.et-trio .p i{position:static;display:block;height:9px}
+.et-trio .p i:nth-child(1){background:#bcd3ef}.et-trio .p i:nth-child(2){background:#7fb0ea}.et-trio .p i:nth-child(3){background:#1b64be}
+.et-lg{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:12.5px;color:#56627a;margin:0 0 12px}.et-lg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.et-dit{margin:16px 0 0;padding:11px 14px;background:#fff6df;border-radius:5px;font-size:14px;line-height:1.5;color:#3a2a00}
+.et-dit b{color:#3a2a00}
+.et-h{display:grid;gap:3px;font-size:12px}
+.et-h span{display:flex;align-items:center;justify-content:center;min-height:32px;border-radius:3px;font-weight:700;font-variant-numeric:tabular-nums}
+.et-h .c{color:#56627a;font-weight:600;min-height:20px}.et-h .r{justify-content:flex-start;font-weight:600;font-size:13px;line-height:1.2;padding-right:6px}
+.et-r{overflow-x:auto}
+.et-t{border-collapse:collapse;width:100%;font-size:13.5px}
+.et-t th{text-align:left;font-size:12px;font-weight:700;color:#56627a;padding:6px 8px;border-bottom:2px solid #10233F;white-space:nowrap}
+.et-t td{padding:9px 8px;border-bottom:1px solid #e3e8f1;vertical-align:top}
+.et-t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.et-t td.a{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.et-t small{display:block;color:#56627a;font-size:12px}
+.et-t .et-m{display:none}
+@media(max-width:600px){#et14g .et-m{display:inline-block;margin-top:5px}#et14g th:nth-child(2),#et14g td:nth-child(2),#et14g th:nth-child(3),#et14g td:nth-child(3),#et14g th:last-child,#et14g td:last-child{display:none}#et14g th{white-space:normal}}
+.et-e{display:inline-block;padding:3px 8px;border-radius:4px;font-size:12px;font-weight:700;white-space:nowrap}
+.et-e.f{background:#d8ecd9;color:#1d4d23}.et-e.n{background:#d6e6fa;color:#123f78}.et-e.r{background:#fbdcc4;color:#6e2f05}
+.et-carte{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+.et-carte svg{display:block;width:100%;height:auto}.et-carte .t{cursor:pointer}
+.et-carte .t polygon{stroke:#fff;stroke-width:2;transition:fill .25s}.et-carte .t:hover polygon,.et-carte .t[aria-pressed=true] polygon{stroke:#10233F;stroke-width:3}
+.et-fi{border:1px solid #d3dbe8;border-radius:5px;padding:14px 16px;font-size:13.5px}
+.et-fi strong{display:block;font-size:17px;font-weight:800;margin-bottom:8px}
+.et-fi dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0}.et-fi dt{color:#56627a}.et-fi dd{margin:0;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.et-ec{display:flex;gap:2px;margin-top:14px}.et-ec i{flex:1;height:10px}.et-ec i:first-child{border-radius:3px 0 0 3px}.et-ec i:last-child{border-radius:0 3px 3px 0}
+.et-el{display:flex;justify-content:space-between;font-size:12px;color:#56627a;margin-top:4px}
+.et-po{display:grid;grid-template-columns:150px minmax(0,1fr) 86px;gap:7px 12px;align-items:center;font-size:13.5px}
+.et-po .l{font-weight:600}.et-po .p{position:relative;height:24px}.et-po .p::before{content:"";position:absolute;left:var(--z);top:-4px;bottom:-4px;width:1px;background:#9aa7bd}
+.et-po .p i{position:absolute;top:0;bottom:0;border-radius:3px}.et-po .v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.et-q{border-left:3px solid var(--ambre,#F5B62E);padding:2px 0 2px 18px;margin:0 0 20px}
+.et-q p{font-size:clamp(19px,2.6vw,23px)!important;font-weight:700;line-height:1.35;letter-spacing:-.015em;margin:0!important;color:#fff;max-width:34em!important;text-wrap:balance}
+@media(max-width:720px){.et{padding:14px 12px}.et-carte{grid-template-columns:minmax(0,1fr)}.et-b,.et-po{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px}.et-b .p,.et-po .p{grid-column:1/-1;grid-row:auto;order:3;margin-bottom:9px}.et-b>*,.et-po>*{order:unset}.et-b .l,.et-po .l{grid-column:1}.et-h{font-size:10.5px;gap:2px}.et-h span{min-height:28px}.et-h .r{font-size:11.5px}}
+@media(max-width:720px){.et-b,.et-po{display:block}.et-b .ln,.et-po .ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin-bottom:12px}.et-b .ln .p,.et-po .ln .p{grid-column:1/-1;grid-row:2;margin:0}}
+@media(min-width:721px){.et-b .ln,.et-po .ln{display:contents}}
+@media(max-width:600px){.et-p thead{display:none}.et-p,.et-p tbody{display:block}.et-p tr{display:block;padding:12px 0;border-bottom:1px solid #e3e8f1}.et-p td{display:grid;grid-template-columns:minmax(88px,36%) minmax(0,1fr);gap:2px 14px;padding:3px 0;border:0;text-align:right}.et-p td::before{content:attr(data-l);color:#56627a;font-size:12.5px;text-align:left}.et-p td small{grid-column:2}.et-p td:first-child{display:block;text-align:left;font-size:14.5px;padding-bottom:5px}.et-p td:first-child::before{content:none}}
+@media(prefers-reduced-motion:reduce){.et *{transition:none!important}}
+</style>
+<style>
+/* ══ LOT ESSAIS — 24/12/2026 · sommaire, essais manipulables, projet type, questions (préfixe en-) ══ */
+main [id]{scroll-margin-top:92px}
+.en-s{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
+.en-s a{font-size:14px;font-weight:700;color:#fff;text-decoration:none;border:1px solid var(--trait,#2A4470);border-radius:6px;padding:10px 14px;line-height:1.2}
+.en-s a:first-child{background:var(--ambre,#F5B62E);border-color:var(--ambre,#F5B62E);color:#10233F}.en-s a:hover{border-color:var(--ambre,#F5B62E)}
+.en-s a:focus-visible,.en-q summary:focus-visible{outline:3px solid var(--ambre,#F5B62E);outline-offset:2px}
+.en-r{display:grid;gap:14px;margin:0 0 18px}.en-r label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14px;font-weight:600}
+.en-r output{font-weight:800;font-variant-numeric:tabular-nums}.en-r input{grid-column:1/-1;width:100%;accent-color:#10233F;height:30px;margin:0}
+.en-r input:focus-visible{outline:3px solid #F5B62E;outline-offset:2px;border-radius:4px}
+.en-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.en-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.en-c{border:1px solid #d3dbe8;border-radius:5px;padding:14px 16px;font-size:14px;line-height:1.5}.en-c b{display:block;font-size:13px;color:#56627a;margin-bottom:4px}
+.en-c strong{display:block;font-size:clamp(20px,3vw,26px);font-weight:800;line-height:1.15;letter-spacing:-.02em;color:#14213a;font-variant-numeric:tabular-nums}.en-c span{display:block;margin-top:5px;color:#56627a;font-size:13px}
+.en-c.ok{background:#e9f4ea;border-color:#b7d9ba}.en-c.non{background:#fdeee2;border-color:#f0c6a4}
+.en-l{list-style:none;margin:0 0 16px;padding:0}.en-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:10px 0;border-bottom:1px solid #e3e8f1;font-size:14px}.en-l small{display:block;color:#56627a;font-size:12.5px}.en-l .et-ch{margin:0;flex-wrap:nowrap}
+.en-j{position:relative;height:30px;background:#e9edf4;border-radius:4px;overflow:hidden}.en-j i{position:absolute;inset:0 auto 0 0;background:#257de0;transition:width .3s}.en-j i.haut{background:#e0861a}.en-j i.plein{background:#b3420f}
+.en-jl{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;font-weight:700;margin:0 0 6px}
+.en-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:0 0 14px;font-size:12.5px;line-height:1.3}.en-f span{border-top:5px solid #d3dbe8;padding:7px 4px 0 0;color:#56627a}.en-f span.fait{border-color:#257de0;color:#1b2740}.en-f span.ici{border-color:#e0861a;color:#1b2740;font-weight:800}
+.en-o{list-style:none;counter-reset:e;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.en-o li{counter-increment:e;border-top:3px solid var(--ambre,#F5B62E);padding-top:14px}.en-o b{display:block;font-size:16px;margin-bottom:6px}.en-o p{margin:0 0 8px!important;font-size:14.5px!important;line-height:1.5;color:#dfe7f2}
+.en-o em{display:block;font-style:normal;font-size:13.5px;line-height:1.45;color:var(--sourd,#9fb0c8)}
+.en-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--trait,#2A4470);border:1px solid var(--trait,#2A4470);border-radius:6px;overflow:hidden;margin:28px 0 0}
+.en-k>div{background:#182F52;padding:18px 20px}.en-k b{display:block;font-size:13px;color:var(--sourd,#9fb0c8);margin-bottom:6px}.en-k strong{display:block;font-size:19px;font-weight:800;line-height:1.25}.en-k p{margin:6px 0 0!important;font-size:14.5px!important;line-height:1.5;color:#dfe7f2}.en-k a{color:var(--ambre,#F5B62E)}
+.en-q{border-top:1px solid var(--trait,#2A4470);max-width:820px}.en-q details{border-bottom:1px solid var(--trait,#2A4470)}
+.en-q summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;padding:16px 0;font-size:16.5px;font-weight:700;line-height:1.35}.en-q summary::-webkit-details-marker{display:none}
+.en-q summary::after{content:"+";color:var(--ambre,#F5B62E);font-size:22px;line-height:1;flex:none}.en-q details[open] summary::after{content:"\2212"}.en-q p{margin:0 0 18px!important;font-size:15.5px!important;line-height:1.6;color:#dfe7f2;max-width:64ch}
+#en4l{font-size:14px}#en4g{max-width:600px}.en-k a{white-space:nowrap}
+@media(max-width:640px){#en4g text{font-size:18px}}
+@media(max-width:900px){.en-o{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.en-2,.en-3,.en-k,.en-o{grid-template-columns:minmax(0,1fr)}.en-l li{grid-template-columns:minmax(0,1fr)}.en-f{font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){.en-j i{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="brand" href="index.html"><svg width="32" height="32" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" aria-hidden="true"><path d="M14 8 H6 V56 H14" fill="none"/><path d="M50 8 H58 V56 H50" fill="none"/><path d="M18 44 V22 L32 36 L46 22 V44" stroke-width="4" fill="none"/></svg><span class="wm">Atelier MDT<em>PARCE QUE VOTRE TEMPS EST PRÉCIEUX.</em></span></a>
+  <div class="links" id="nav-liens">
+      <a href="realisations.html" class="on">Réalisations</a>
+      <a href="offres.html">Offres</a>
+      <a href="exemples.html">Exemples</a>
+      <a href="rentabilite.html">Rentabilité</a>
+      <a href="qui-suis-je.html">Qui suis-je</a>
+      <a class="btn-nav" href="contact.html">Échanger 30 minutes</a>
+  </div>
+  <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-liens"><span></span><span></span><span></span></button>
+</div></nav>
+<main id="contenu">
+<header><div class="in"><p style="font-size:12.5px;color:var(--sourd);margin-bottom:18px"><a href="realisations.html" style="color:var(--sourd);text-decoration:none">← Toutes les réalisations</a></p>
+  <div class="eyebrow">RÉALISATION 10 · ANALYSE DES VENTES ET DES MARGES</div>
+  <h1>Ce que chaque produit rapporte, enfin chiffré</h1>
+  <p class="lede">Le point de restauration d'un parc de loisirs vend des boissons et du snack sans savoir ce que chaque produit rapporte. Une année de tickets de caisse, rapprochée des prix d'achat relevés chez les fournisseurs, donne une analyse des ventes, une marge par produit et un comparatif de fournisseurs : de quoi revoir une carte sur des faits.</p>
+  <div class="kpis"><div><b>1 an</b><span>de tickets de caisse, produit par produit</span></div><div><b>2</b><span>sources rapprochées : la caisse et les fournisseurs</span></div><div><b>3</b><span>livrables : analyse, classeur, passation</span></div><div><b>Déc. 2026</b><span>étude réalisée en</span></div></div>
+  <div class="en-s" role="navigation" aria-label="Sur cette page"><a href="#essayer">Essayer</a><a href="#pieces">Les pièces</a><a href="#chez-vous">Prix et délai</a><a href="#questions">Questions</a></div>
+</div></header>
+
+<section><div class="in">
+  <div class="fx-b"><div><b>Avant</b><p>On savait ce qui se vendait, pas ce que chaque produit rapportait.</p></div><div><b>Ce qui a été fait</b><p>Une année de tickets est rapprochée des prix d'achat, ramenés à l'unité vendue.</p></div><div><b>Ce que ça change</b><p>Chaque produit a sa marge. La carte peut se revoir sur des faits.</p></div></div>
+  <h2 class="lbl">LE CONTEXTE</h2>
+  <div class="txt"><p>Le logiciel de caisse sait ce qui se vend. Les fournisseurs savent ce que ça coûte. Les deux ne se parlent pas : le prix d'achat est sur un site marchand, au carton ou au kilo ; le prix de vente est sur un ticket, à l'unité.</p><p>Le travail a consisté à <strong>ramener chaque coût à l'unité vendue</strong> — le carton divisé par le nombre de portions —, puis à le poser en face des ventes de l'année. La marge se lit alors par produit et par famille.</p><p>L'analyse regarde ensuite les ventes sous quatre angles : le volume contre la valeur, la concentration de la carte, les jours et les heures, la saison. Elle se termine par une lecture en trois colonnes, pour décider.</p><p><strong>Toutes les pièces de cette fiche sont des versions de démonstration.</strong> Produits, quantités, prix, coûts, fournisseurs et conclusions y sont fictifs : la structure et les calculs sont ceux du travail remis, pas ses résultats.</p></div>
+  <h2 class="lbl" style="margin-top:34px">LA DÉMARCHE</h2>
+  <div class="chain"><div><span>1</span>Ventes par produit, exportées du logiciel de caisse</div><div><span>2</span>Prix d&#x27;achat relevés sur les sites des fournisseurs</div><div><span>3</span>Coût ramené à l&#x27;unité vendue</div><div><span>4</span>Marge par produit et par famille</div><div><span>5</span>Comparatif entre fournisseurs</div><div><span>6</span>Analyse et lecture pour décider</div><div><span>7</span>Passation écrite du relevé</div></div>
+  
+</div></section>
+
+<section id="essayer"><div class="in">
+  <h2 class="lbl">À ESSAYER</h2>
+  <div class="piece"><div class="cap"><h3>Et si on changeait le prix ?</h3><p>Choisissez un produit, bougez le prix, puis imaginez que les clients en achètent moins. La marge répond.</p></div>
+  <div class="rx-corps"><div class="et"><h4>Ce que le produit rapporte en un an</h4><p class="et-s">Prix HT, marge sur achats. Démonstration : produits, quantités et coûts fictifs, ceux du classeur à télécharger plus bas.</p><div class="et-ch" id="en10c" role="group" aria-label="Produit"></div><div class="en-r"><label for="en10p">Changement de prix<output id="en10po"></output><input type="range" id="en10p" min="-0.5" max="0.5" step="0.05" value="0.2"></label><label for="en10q">Changement des ventes<output id="en10qo"></output><input type="range" id="en10q" min="-30" max="30" step="1" value="-5"></label></div><div class="et-b" id="en10b"></div><p class="et-dit" id="en10d" aria-live="polite"></p></div></div></div>
+</div></section>
+
+<section><div class="in">
+  <h2 class="lbl" id="pieces">LES PIÈCES</h2>
+  <div class="piece">
+  <div class="cap"><div class="n">PIÈCE 1</div><h3>Le volume n'est pas la valeur</h3><p>Première lecture : la part de chaque famille dans les articles vendus, face à sa part dans le chiffre d'affaires. Une famille peut remplir la caisse de tickets sans la remplir d'euros. <em>Version de démonstration, toutes les valeurs sont fictives.</em></p></div>
+  <div class="rx-corps"><div class="rx-tuiles"><div><small>CA HT BOISSONS ET SNACK</small><b>38 389 €</b></div><div><small>ARTICLES VENDUS</small><b>16 190</b></div><div><small>PRIX MOYEN HT PAR ARTICLE</small><b>2,37 €</b></div><div><small>TAUX DE MARGE SUR ACHATS</small><b>80,3 %</b><span>produits dont le coût est relevé</span></div></div><div class="rx-blanc"><h4>Part de chaque famille</h4><p class="rx-st">Dans les articles vendus et dans le CA HT, sur un an</p><div class="rx-lgd"><span><i style="background:#257de0"></i>Part des articles vendus</span><span><i style="background:#f47230"></i>Part du CA HT</span></div><svg role="img" aria-label="Part des articles vendus et part du CA HT, par famille de produits" viewBox="0 0 760 226"><text x="0.0" y="27.0" font-size="12" fill="#191919" text-anchor="start" font-weight="500">Boissons chaudes</text><path d="M170,6 h325.0 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-325.0 z" fill="#257de0"/><text x="505.0" y="17.0" font-size="11" fill="#191919" text-anchor="start" font-weight="500">25,6 %</text><path d="M170,22 h270.7 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-270.7 z" fill="#f47230"/><text x="450.7" y="33.0" font-size="11" fill="#191919" text-anchor="start" font-weight="500">21,4 %</text><text x="0.0" y="71.0" font-size="12" fill="#191919" text-anchor="start" font-weight="500">Boissons sans alcool</text><path d="M170,50 h487.5 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-487.5 z" fill="#257de0"/><text x="667.5" y="61.0" font-size="11" fill="#191919" text-anchor="start" font-weight="500">38,3 %</text><path d="M170,66 h343.6 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-343.6 z" fill="#f47230"/><text x="523.6" y="77.0" font-size="11" fill="#191919" text-anchor="start" font-weight="500">27,1 %</text><text x="0.0" y="115.0" font-size="12" fill="#191919" text-anchor="start" font-weight="500">Boissons alcoolisées</text><path d="M170,94 h43.6 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-43.6 z" fill="#257de0"/><text x="223.6" y="105.0" font-size="11" fill="#191919" text-anchor="start" font-weight="500">3,7 %</text><path d="M170,110 h62.8 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-62.8 z" fill="#f47230"/><text x="242.8" y="121.0" font-size="11" fill="#191919" text-anchor="start" font-weight="500">5,2 %</text><text x="0.0" y="159.0" font-size="12" fill="#191919" text-anchor="start" font-weight="500">Snack salé</text><path d="M170,138 h227.5 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-227.5 z" fill="#257de0"/><text x="407.5" y="149.0" font-size="11" fill="#191919" text-anchor="start" font-weight="500">18,0 %</text><path d="M170,154 h371.1 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-371.1 z" fill="#f47230"/><text x="551.1" y="165.0" font-size="11" fill="#191919" text-anchor="start" font-weight="500">29,2 %</text><text x="0.0" y="203.0" font-size="12" fill="#191919" text-anchor="start" font-weight="500">Snack sucré</text><path d="M170,182 h179.9 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-179.9 z" fill="#257de0"/><text x="359.9" y="193.0" font-size="11" fill="#191919" text-anchor="start" font-weight="500">14,3 %</text><path d="M170,198 h215.3 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-215.3 z" fill="#f47230"/><text x="395.3" y="209.0" font-size="11" fill="#191919" text-anchor="start" font-weight="500">17,1 %</text><line x1="170" y1="0" x2="170" y2="226" stroke="#c2c2c2"/></svg></div></div>
+</div><div class="piece">
+  <div class="cap"><div class="n">PIÈCE 2</div><h3>Cinq produits font plus de la moitié du chiffre</h3><p>La courbe de concentration : les produits rangés du plus vendu au moins vendu, et la part cumulée du chiffre d'affaires. Elle dit <em>quels produits protéger</em>, et lesquels peuvent sortir de la carte sans que la caisse le sente.</p></div>
+  <div class="rx-corps"><div class="rx-blanc"><h4>Concentration de la carte</h4><p class="rx-st">Part cumulée du CA HT, du produit le plus vendu (rang 1) au moins vendu (rang 16)</p><svg role="img" aria-label="Part cumulée du CA HT selon le rang du produit : cinq produits sur seize font 51 % du CA" viewBox="0 0 760 300"><line x1="38" y1="206.0" x2="744" y2="206.0" stroke="#e7e7e7"/><text x="32.0" y="210.0" font-size="11" fill="#666666" text-anchor="end" font-weight="500">25 %</text><line x1="38" y1="142.0" x2="744" y2="142.0" stroke="#e7e7e7"/><text x="32.0" y="146.0" font-size="11" fill="#666666" text-anchor="end" font-weight="500">50 %</text><line x1="38" y1="78.0" x2="744" y2="78.0" stroke="#e7e7e7"/><text x="32.0" y="82.0" font-size="11" fill="#666666" text-anchor="end" font-weight="500">75 %</text><line x1="38" y1="14.0" x2="744" y2="14.0" stroke="#e7e7e7"/><text x="32.0" y="18.0" font-size="11" fill="#666666" text-anchor="end" font-weight="500">100 %</text><polyline fill="none" stroke="#257de0" stroke-width="2" points="38.0,238.2 85.1,208.1 132.1,180.5 179.2,159.3 226.3,140.5 273.3,123.0 320.4,106.1 367.5,89.8 414.5,76.1 461.6,62.8 508.7,50.7 555.7,41.6 602.8,32.5 649.9,24.9 696.9,18.9 744.0,14.0"/><circle cx="38.0" cy="238.2" r="3" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="85.1" cy="208.1" r="3" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="132.1" cy="180.5" r="3" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="179.2" cy="159.3" r="3" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="226.3" cy="140.5" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="273.3" cy="123.0" r="3" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="320.4" cy="106.1" r="3" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="367.5" cy="89.8" r="3" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="414.5" cy="76.1" r="3" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="461.6" cy="62.8" r="3" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="508.7" cy="50.7" r="3" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="555.7" cy="41.6" r="3" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="602.8" cy="32.5" r="3" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="649.9" cy="24.9" r="3" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="696.9" cy="18.9" r="3" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="744.0" cy="14.0" r="3" fill="#257de0" stroke="#fff" stroke-width="2"/><text x="238.3" y="156.5" font-size="12" fill="#191919" text-anchor="start" font-weight="700">5 produits sur 16 : 51 % du CA</text><text x="38.0" y="292.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">1</text><text x="179.2" y="292.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">4</text><text x="367.5" y="292.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">8</text><text x="555.7" y="292.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">12</text><text x="744.0" y="292.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">16</text><line x1="38" y1="270" x2="744" y2="270" stroke="#c2c2c2"/></svg></div><p class="rx-demo">Données fictives.</p></div>
+</div><div class="piece">
+  <div class="cap"><div class="n">PIÈCE 3</div><h3>Les heures qui comptent</h3><p>Les articles vendus par heure d'ouverture et par jour de la semaine. C'est la pièce qui sert à l'organisation : <em>quand renforcer le service, quand tester une offre</em> aux heures creuses.</p></div>
+  <div class="rx-corps"><div class="rx-blanc"><h4>Articles vendus par heure d'ouverture</h4><p class="rx-st">Moyenne par jour de la semaine</p><svg role="img" aria-label="Articles vendus par heure, du mercredi au dimanche : pointe le samedi et le dimanche entre 15 h et 17 h" viewBox="0 0 760 250"><text x="0.0" y="30.0" font-size="12" fill="#191919" text-anchor="start" font-weight="500">Mer.</text><rect x="45.0" y="9" width="69.0" height="32" rx="3" fill="#cce3fd"/><rect x="116.0" y="9" width="69.0" height="32" rx="3" fill="#9dc8f7"/><rect x="187.0" y="9" width="69.0" height="32" rx="3" fill="#6aabf1"/><rect x="258.0" y="9" width="69.0" height="32" rx="3" fill="#6aabf1"/><rect x="329.0" y="9" width="69.0" height="32" rx="3" fill="#6aabf1"/><rect x="400.0" y="9" width="69.0" height="32" rx="3" fill="#338ced"/><rect x="471.0" y="9" width="69.0" height="32" rx="3" fill="#338ced"/><rect x="542.0" y="9" width="69.0" height="32" rx="3" fill="#338ced"/><rect x="613.0" y="9" width="69.0" height="32" rx="3" fill="#6aabf1"/><rect x="684.0" y="9" width="69.0" height="32" rx="3" fill="#9dc8f7"/><text x="0.0" y="64.0" font-size="12" fill="#191919" text-anchor="start" font-weight="500">Jeu.</text><rect x="45.0" y="43" width="69.0" height="32" rx="3" fill="#cce3fd"/><rect x="116.0" y="43" width="69.0" height="32" rx="3" fill="#cce3fd"/><rect x="187.0" y="43" width="69.0" height="32" rx="3" fill="#9dc8f7"/><rect x="258.0" y="43" width="69.0" height="32" rx="3" fill="#9dc8f7"/><rect x="329.0" y="43" width="69.0" height="32" rx="3" fill="#9dc8f7"/><rect x="400.0" y="43" width="69.0" height="32" rx="3" fill="#9dc8f7"/><rect x="471.0" y="43" width="69.0" height="32" rx="3" fill="#6aabf1"/><rect x="542.0" y="43" width="69.0" height="32" rx="3" fill="#6aabf1"/><rect x="613.0" y="43" width="69.0" height="32" rx="3" fill="#9dc8f7"/><rect x="684.0" y="43" width="69.0" height="32" rx="3" fill="#cce3fd"/><text x="0.0" y="98.0" font-size="12" fill="#191919" text-anchor="start" font-weight="500">Ven.</text><rect x="45.0" y="77" width="69.0" height="32" rx="3" fill="#cce3fd"/><rect x="116.0" y="77" width="69.0" height="32" rx="3" fill="#cce3fd"/><rect x="187.0" y="77" width="69.0" height="32" rx="3" fill="#9dc8f7"/><rect x="258.0" y="77" width="69.0" height="32" rx="3" fill="#9dc8f7"/><rect x="329.0" y="77" width="69.0" height="32" rx="3" fill="#9dc8f7"/><rect x="400.0" y="77" width="69.0" height="32" rx="3" fill="#6aabf1"/><rect x="471.0" y="77" width="69.0" height="32" rx="3" fill="#6aabf1"/><rect x="542.0" y="77" width="69.0" height="32" rx="3" fill="#6aabf1"/><rect x="613.0" y="77" width="69.0" height="32" rx="3" fill="#9dc8f7"/><rect x="684.0" y="77" width="69.0" height="32" rx="3" fill="#cce3fd"/><text x="0.0" y="132.0" font-size="12" fill="#191919" text-anchor="start" font-weight="500">Sam.</text><rect x="45.0" y="111" width="69.0" height="32" rx="3" fill="#cce3fd"/><rect x="116.0" y="111" width="69.0" height="32" rx="3" fill="#9dc8f7"/><rect x="187.0" y="111" width="69.0" height="32" rx="3" fill="#338ced"/><rect x="258.0" y="111" width="69.0" height="32" rx="3" fill="#6aabf1"/><rect x="329.0" y="111" width="69.0" height="32" rx="3" fill="#338ced"/><rect x="400.0" y="111" width="69.0" height="32" rx="3" fill="#1b64be"/><rect x="471.0" y="111" width="69.0" height="32" rx="3" fill="#0e3d7e"/><text x="505.5" y="132.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">62</text><rect x="542.0" y="111" width="69.0" height="32" rx="3" fill="#0e3d7e"/><text x="576.5" y="132.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">53</text><rect x="613.0" y="111" width="69.0" height="32" rx="3" fill="#338ced"/><rect x="684.0" y="111" width="69.0" height="32" rx="3" fill="#9dc8f7"/><text x="0.0" y="166.0" font-size="12" fill="#191919" text-anchor="start" font-weight="500">Dim.</text><rect x="45.0" y="145" width="69.0" height="32" rx="3" fill="#cce3fd"/><rect x="116.0" y="145" width="69.0" height="32" rx="3" fill="#9dc8f7"/><rect x="187.0" y="145" width="69.0" height="32" rx="3" fill="#6aabf1"/><rect x="258.0" y="145" width="69.0" height="32" rx="3" fill="#6aabf1"/><rect x="329.0" y="145" width="69.0" height="32" rx="3" fill="#6aabf1"/><rect x="400.0" y="145" width="69.0" height="32" rx="3" fill="#1b64be"/><rect x="471.0" y="145" width="69.0" height="32" rx="3" fill="#0e3d7e"/><text x="505.5" y="166.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">54</text><rect x="542.0" y="145" width="69.0" height="32" rx="3" fill="#1b64be"/><text x="576.5" y="166.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">52</text><rect x="613.0" y="145" width="69.0" height="32" rx="3" fill="#6aabf1"/><rect x="684.0" y="145" width="69.0" height="32" rx="3" fill="#9dc8f7"/><text x="79.5" y="194.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">10 h</text><text x="150.5" y="194.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">11 h</text><text x="221.5" y="194.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">12 h</text><text x="292.5" y="194.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">13 h</text><text x="363.5" y="194.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">14 h</text><text x="434.5" y="194.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">15 h</text><text x="505.5" y="194.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">16 h</text><text x="576.5" y="194.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">17 h</text><text x="647.5" y="194.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">18 h</text><text x="718.5" y="194.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">19 h</text><text x="44.0" y="218.0" font-size="11" fill="#666666" text-anchor="start" font-weight="500">moins</text><rect x="86" y="208" width="20" height="12" rx="2" fill="#cce3fd"/><rect x="108" y="208" width="20" height="12" rx="2" fill="#9dc8f7"/><rect x="130" y="208" width="20" height="12" rx="2" fill="#6aabf1"/><rect x="152" y="208" width="20" height="12" rx="2" fill="#338ced"/><rect x="174" y="208" width="20" height="12" rx="2" fill="#1b64be"/><rect x="196" y="208" width="20" height="12" rx="2" fill="#0e3d7e"/><text x="224.0" y="218.0" font-size="11" fill="#666666" text-anchor="start" font-weight="500">plus d&#x27;articles vendus à l&#x27;heure</text></svg></div><p class="rx-demo">Données fictives.</p></div>
+</div><div class="piece">
+  <div class="cap"><div class="n">PIÈCE 4</div><h3>Le chaud tient l'hiver, le frais l'été</h3><p>Les boissons vendues mois par mois, en deux courbes. La saison explique une partie de ce qu'on prend pour une tendance, et elle règle les commandes.</p></div>
+  <div class="rx-corps"><div class="rx-blanc"><h4>Boissons vendues par mois</h4><svg role="img" aria-label="Boissons chaudes et boissons fraîches vendues par mois : les chaudes dominent en hiver, les fraîches en été" viewBox="0 0 760 260"><line x1="40" y1="178.5" x2="632" y2="178.5" stroke="#e7e7e7"/><text x="34.0" y="182.5" font-size="11" fill="#666666" text-anchor="end" font-weight="500">200</text><line x1="40" y1="123.0" x2="632" y2="123.0" stroke="#e7e7e7"/><text x="34.0" y="127.0" font-size="11" fill="#666666" text-anchor="end" font-weight="500">400</text><line x1="40" y1="67.5" x2="632" y2="67.5" stroke="#e7e7e7"/><text x="34.0" y="71.5" font-size="11" fill="#666666" text-anchor="end" font-weight="500">600</text><line x1="40" y1="12.0" x2="632" y2="12.0" stroke="#e7e7e7"/><text x="34.0" y="16.0" font-size="11" fill="#666666" text-anchor="end" font-weight="500">800</text><polyline fill="none" stroke="#257de0" stroke-width="2" points="40.0,89.7 93.8,103.6 147.6,114.7 201.5,134.1 255.3,150.8 309.1,175.7 362.9,184.1 416.7,181.3 470.5,156.3 524.4,123.0 578.2,100.8 632.0,86.9"/><circle cx="632.0" cy="86.9" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/><text x="642.0" y="90.9" font-size="12" fill="#191919" text-anchor="start" font-weight="600">Boissons chaudes</text><polyline fill="none" stroke="#f47230" stroke-width="2" points="40.0,161.8 93.8,164.6 147.6,150.8 201.5,128.6 255.3,103.6 309.1,67.5 362.9,34.2 416.7,39.8 470.5,89.7 524.4,128.6 578.2,150.8 632.0,159.1"/><circle cx="632.0" cy="159.1" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/><text x="642.0" y="163.1" font-size="12" fill="#191919" text-anchor="start" font-weight="600">Boissons fraîches</text><text x="40.0" y="252.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">J</text><text x="93.8" y="252.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">F</text><text x="147.6" y="252.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">M</text><text x="201.5" y="252.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">A</text><text x="255.3" y="252.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">M</text><text x="309.1" y="252.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">J</text><text x="362.9" y="252.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">J</text><text x="416.7" y="252.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">A</text><text x="470.5" y="252.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">S</text><text x="524.4" y="252.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">O</text><text x="578.2" y="252.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">N</text><text x="632.0" y="252.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="500">D</text><line x1="40" y1="234" x2="632" y2="234" stroke="#c2c2c2"/></svg></div><p class="rx-demo">Données fictives.</p></div>
+</div><div class="piece">
+  <div class="cap"><div class="n">PIÈCE 5</div><h3>La lecture, en trois colonnes</h3><p>Une analyse se termine par ce qu'on peut en faire. La synthèse tient en trois colonnes, chaque ligne renvoyant à un chiffre. <em>Les conclusions ci-dessous sont celles du jeu de démonstration</em>, pas celles de l'entreprise.</p></div>
+  <div class="rx-corps"><div class="rx-lecture"><div><b>CE QUI FONCTIONNE</b>Le snack fait 46 % du CA avec 32 % des articles. Cinq produits portent plus de la moitié du chiffre.</div><div><b>CE QUI FONCTIONNE MOINS</b>Les boissons sans alcool font 38 % des articles pour 27 % du CA. Le thé n'a pas de coût relevé : sa marge est inconnue.</div><div><b>À TESTER</b>Gaufre et frites chez l'autre fournisseur : 151&nbsp;€ d'écart sur l'année, à vérifier à qualité égale. Une offre snack et boisson aux heures creuses.</div></div></div>
+</div><div class="piece">
+  <div class="cap"><div class="n">PIÈCE 6</div><h3>La marge par produit</h3><p>Les ventes viennent du logiciel de caisse, les coûts des sites des fournisseurs, ramenés à l'unité vendue. Cases jaunes : ce qui se saisit. Cases grises : ce qui se calcule. <em>Un produit sans coût relevé reste « non chiffré »</em> et n'entre pas dans le taux de marge : mieux vaut un trou visible qu'un chiffre inventé.</p></div>
+  <div class="rx-corps"><div class="rx-blanc"><table class="rx-t"><tr><th>Produit</th><th class="rx-d">Qté vendue</th><th class="rx-d">CA HT</th><th class="rx-d">Part du CA</th><th class="rx-d">Coût unitaire HT</th><th class="rx-d">Marge brute HT</th><th class="rx-d">Taux de marge</th></tr><tr><td><b>Café</b></td><td class="rx-saisie rx-d">1 750</td><td class="rx-saisie rx-d">2 625,00 €</td><td class="rx-calc rx-d">6,8 %</td><td class="rx-calc rx-d">0,220 €</td><td class="rx-calc rx-d">2 240,00 €</td><td class="rx-calc rx-d">85,3 %</td></tr><tr><td><b>Chocolat chaud</b></td><td class="rx-saisie rx-d">900</td><td class="rx-saisie rx-d">2 043,00 €</td><td class="rx-calc rx-d">5,3 %</td><td class="rx-calc rx-d">0,350 €</td><td class="rx-calc rx-d">1 728,00 €</td><td class="rx-calc rx-d">84,6 %</td></tr><tr><td><b>Thé</b></td><td class="rx-saisie rx-d">350</td><td class="rx-saisie rx-d">731,50 €</td><td class="rx-calc rx-d">1,9 %</td><td class="rx-calc rx-d">non chiffré</td><td class="rx-calc rx-d"></td><td class="rx-calc rx-d"></td></tr><tr><td><b>Cappuccino</b></td><td class="rx-saisie rx-d">1 150</td><td class="rx-saisie rx-d">2 817,50 €</td><td class="rx-calc rx-d">7,3 %</td><td class="rx-calc rx-d">0,400 €</td><td class="rx-calc rx-d">2 357,50 €</td><td class="rx-calc rx-d">83,7 %</td></tr><tr><td><b>Eau 50 cl</b></td><td class="rx-saisie rx-d">1 800</td><td class="rx-saisie rx-d">2 448,00 €</td><td class="rx-calc rx-d">6,4 %</td><td class="rx-calc rx-d">0,220 €</td><td class="rx-calc rx-d">2 052,00 €</td><td class="rx-calc rx-d">83,8 %</td></tr><tr><td><b>Soda en canette</b></td><td class="rx-saisie rx-d">2 100</td><td class="rx-saisie rx-d">4 767,00 €</td><td class="rx-calc rx-d">12,4 %</td><td class="rx-calc rx-d">0,500 €</td><td class="rx-calc rx-d">3 717,00 €</td><td class="rx-calc rx-d">78,0 %</td></tr><tr><td><b>Jus de fruits</b></td><td class="rx-saisie rx-d">800</td><td class="rx-saisie rx-d">1 816,00 €</td><td class="rx-calc rx-d">4,7 %</td><td class="rx-calc rx-d">0,600 €</td><td class="rx-calc rx-d">1 336,00 €</td><td class="rx-calc rx-d">73,6 %</td></tr><tr><td><b>Sirop à l&#x27;eau</b></td><td class="rx-saisie rx-d">1 500</td><td class="rx-saisie rx-d">1 365,00 €</td><td class="rx-calc rx-d">3,6 %</td><td class="rx-calc rx-d">0,100 €</td><td class="rx-calc rx-d">1 215,00 €</td><td class="rx-calc rx-d">89,0 %</td></tr><tr><td><b>Bière pression 25 cl</b></td><td class="rx-saisie rx-d">600</td><td class="rx-saisie rx-d">1 998,00 €</td><td class="rx-calc rx-d">5,2 %</td><td class="rx-calc rx-d">0,800 €</td><td class="rx-calc rx-d">1 518,00 €</td><td class="rx-calc rx-d">76,0 %</td></tr><tr><td><b>Frites</b></td><td class="rx-saisie rx-d">1 300</td><td class="rx-saisie rx-d">4 134,00 €</td><td class="rx-calc rx-d">10,8 %</td><td class="rx-calc rx-d">0,450 €</td><td class="rx-calc rx-d">3 549,00 €</td><td class="rx-calc rx-d">85,8 %</td></tr><tr><td><b>Nuggets</b></td><td class="rx-saisie rx-d">700</td><td class="rx-saisie rx-d">3 185,00 €</td><td class="rx-calc rx-d">8,3 %</td><td class="rx-calc rx-d">1,200 €</td><td class="rx-calc rx-d">2 345,00 €</td><td class="rx-calc rx-d">73,6 %</td></tr><tr><td><b>Croque-monsieur</b></td><td class="rx-saisie rx-d">620</td><td class="rx-saisie rx-d">2 535,80 €</td><td class="rx-calc rx-d">6,6 %</td><td class="rx-calc rx-d">0,950 €</td><td class="rx-calc rx-d">1 946,80 €</td><td class="rx-calc rx-d">76,8 %</td></tr><tr><td><b>Sandwich</b></td><td class="rx-saisie rx-d">300</td><td class="rx-saisie rx-d">1 365,00 €</td><td class="rx-calc rx-d">3,6 %</td><td class="rx-calc rx-d">1,500 €</td><td class="rx-calc rx-d">915,00 €</td><td class="rx-calc rx-d">67,0 %</td></tr><tr><td><b>Gaufre</b></td><td class="rx-saisie rx-d">1 420</td><td class="rx-saisie rx-d">4 515,60 €</td><td class="rx-calc rx-d">11,8 %</td><td class="rx-calc rx-d">0,550 €</td><td class="rx-calc rx-d">3 734,60 €</td><td class="rx-calc rx-d">82,7 %</td></tr><tr><td><b>Cookie</b></td><td class="rx-saisie rx-d">500</td><td class="rx-saisie rx-d">1 135,00 €</td><td class="rx-calc rx-d">3,0 %</td><td class="rx-calc rx-d">0,550 €</td><td class="rx-calc rx-d">860,00 €</td><td class="rx-calc rx-d">75,8 %</td></tr><tr><td><b>Donut</b></td><td class="rx-saisie rx-d">400</td><td class="rx-saisie rx-d">908,00 €</td><td class="rx-calc rx-d">2,4 %</td><td class="rx-calc rx-d">0,500 €</td><td class="rx-calc rx-d">708,00 €</td><td class="rx-calc rx-d">78,0 %</td></tr><tr class="rx-tot"><td>Total</td><td class="rx-d">16 190</td><td class="rx-d">38 389,40 €</td><td></td><td></td><td class="rx-d">30 221,90 €</td><td class="rx-d">80,3 %</td></tr></table></div><p class="rx-demo">Marge brute sur achats : ni la main-d'œuvre, ni l'énergie, ni les pertes. Produits, quantités, prix et coûts fictifs.</p></div>
+</div><div class="piece">
+  <div class="cap"><div class="n">PIÈCE 7</div><h3>Ce que pèse un changement de fournisseur</h3><p>Quand un même produit s'achète chez deux fournisseurs, l'écart de prix à l'unité ne dit rien seul. <em>Multiplié par les quantités vendues, il devient une somme sur l'année</em>, que l'on met en face de la qualité et des contraintes de commande.</p></div>
+  <div class="rx-corps"><div class="rx-blanc"><table class="rx-t" style="min-width:600px"><tr><th>Acheté chez deux fournisseurs</th><th class="rx-d">Fournisseur B</th><th class="rx-d">Fournisseur C</th><th class="rx-d">Écart C − B</th><th class="rx-d">Qté vendue</th><th class="rx-d">Écart × quantités</th></tr><tr><td><b>Gaufre</b> <span style="color:#5c6a85">(pièce)</span></td><td class="rx-calc rx-d">0,550 €</td><td class="rx-saisie rx-d">0,480 €</td><td class="rx-calc rx-d">−0,070 €</td><td class="rx-calc rx-d">1 420</td><td class="rx-calc rx-d"><b>−99 €</b></td></tr><tr><td><b>Frites</b> <span style="color:#5c6a85">(portion)</span></td><td class="rx-calc rx-d">0,450 €</td><td class="rx-saisie rx-d">0,410 €</td><td class="rx-calc rx-d">−0,040 €</td><td class="rx-calc rx-d">1 300</td><td class="rx-calc rx-d"><b>−52 €</b></td></tr><tr><td><b>Nuggets</b> <span style="color:#5c6a85">(portion)</span></td><td class="rx-calc rx-d">1,200 €</td><td class="rx-saisie rx-d">1,260 €</td><td class="rx-calc rx-d">+0,060 €</td><td class="rx-calc rx-d">700</td><td class="rx-calc rx-d"><b>+42 €</b></td></tr><tr class="rx-tot"><td>Sur une année de ventes</td><td></td><td></td><td></td><td></td><td class="rx-d">−109 €</td></tr></table></div><p class="rx-demo">Fournisseurs anonymisés, prix et quantités fictifs.</p></div>
+</div><div class="piece">
+  <div class="cap"><div class="n">PIÈCE 8</div><h3>Le classeur complet, en version de démonstration</h3><p>Six onglets : un lisez-moi, la synthèse par famille, les ventes par produit, les coûts d'achat lot par lot, le comparatif de fournisseurs, la méthode et ses limites. Formules comprises : changer un prix d'achat change la marge.</p></div>
+  <div class="dl"><a href="assets/documents/demo-reporting-boissons-et-snack.xlsx" download>Télécharger le classeur de démonstration</a> <span>— demo-reporting-boissons-et-snack.xlsx</span></div>
+</div>
+  <div class="note"><b>Le préalable à cette étude.</b> Elle suppose que le logiciel de caisse exporte les ventes par produit, et que les prix d'achat soient accessibles, sur le site du fournisseur ou sur ses factures. Les deux se vérifient pendant les trente minutes d'échange. Une étude ponctuelle se fait sur devis, chiffré avant de commencer.</div><div class="note"><b>Ce qui a été remplacé.</b> Tout : les produits, les quantités, les prix de vente, les coûts d'achat, les noms des fournisseurs, les heures de vente et les conclusions. Aucun chiffre de l'entreprise ne figure sur cette page.</div>
+</div></section>
+
+<section id="chez-vous"><div class="in">
+  <h2 class="lbl">UN PROJET COMME CELUI-CI, CHEZ VOUS</h2>
+  <ol class="en-o"><li><b>On écrit la question</b><p>Trente minutes en visio, gratuites. Une étude répond à une question, pas à dix.</p><em>De votre côté : vous dites quelle décision vous attend.</em></li><li><b>Vous recevez un devis écrit</b><p>Ce que l'étude couvre, ce qu'elle ne couvre pas, le prix et le délai.</p><em>De votre côté : vous acceptez, ou pas. Rien n'est engagé avant.</em></li><li><b>Je calcule et je vérifie</b><p>Chaque source est notée, chaque hypothèse est écrite.</p><em>De votre côté : vous fournissez vos exports ou vos factures.</em></li><li><b>Vous avez une réponse</b><p>Une conclusion claire, les limites, et le fichier pour refaire le calcul.</p><em>De votre côté : vous demandez une série de retouches : elle est comprise.</em></li></ol>
+  <div class="en-k"><div><b>Prix</b><strong>dès 450&nbsp;€ HT</strong><p>Prix fixé au devis, selon le périmètre. <a href="offres.html#donnees">Voir l'offre</a></p></div><div><b>Délai</b><strong>2 à 3 semaines</strong><p>À partir de votre accord et de vos données.</p></div><div><b>Ce qui vous reste</b><strong>Des outils à vous</strong><p>L'analyse, la marge par produit et le classeur qui se recalcule.</p></div></div>
+</div></section>
+
+<section id="questions"><div class="in">
+  <h2 class="lbl">VOUS VOUS DEMANDEZ PEUT-ÊTRE</h2>
+  <div class="en-q"><details open><summary>Et si je ne connais pas tous mes coûts ?</summary><p>Le produit reste marqué « non chiffré ». Il compte dans les ventes, pas dans la marge. Rien n'est deviné.</p></details><details><summary>Cette marge, c'est ce qui me reste ?</summary><p>Non. C'est la vente moins l'achat. Les salaires, l'énergie et les pertes n'y sont pas, et l'étude l'écrit.</p></details><details><summary>Et quand un fournisseur change ses prix ?</summary><p>On change une case jaune du classeur. La marge de chaque produit se recalcule.</p></details></div>
+</div></section>
+
+<section><div class="in">
+  <h2 class="lbl">DANS UN AUTRE MÉTIER, ÇA DONNERAIT</h2>
+  <div class="fx-m"><div><b>Un food truck</b><p>La marge de chaque plat, sauce et emballage compris.</p></div><div><b>Un bar</b><p>Ce que rapporte un fût, une fois les pertes comptées.</p></div><div><b>Une épicerie</b><p>Le même produit chez deux fournisseurs, au bon calibre.</p></div></div>
+  <p class="fx-l"><span>À lire ensuite :</span> <a href="realisation-07-granites.html">L'étude de rentabilité</a> <a href="realisation-05-data.html">Trois ans de ventes lisibles</a> <a href="exemples-donnees.html">Les exemples de tableaux de bord</a></p>
+</div></section>
+
+<div class="in"><div class="cta-bloc avec-portrait">
+  <img class="cta-portrait" src="assets/portrait-antoine.webp" alt="Antoine Meyfroidt" width="320" height="400" loading="lazy" decoding="async">
+  <h2>Le même travail, chez vous</h2>
+  <p>Trente minutes en visio pour identifier la tâche qui vous coûte le plus de temps. Vous recevez ensuite un devis écrit, et vous décidez.</p>
+  <p class="cta-qui"><strong>Antoine Meyfroidt</strong> — Atelier MDT</p>
+  <a href="contact.html">Échanger 30 minutes</a>
+</div></div>
+</main>
+<footer><div class="in">
+  <div class="plan-site" role="navigation" aria-label="Plan du site">
+    <div class="ps-col">
+      <p class="ps-t">OFFRES</p>
+      <ul>
+        <li><a href="offres.html#automatisation">Traitement automatisé des demandes</a></li>
+        <li><a href="offres.html#veille">Veille en abonnement</a></li>
+        <li><a href="offres.html#donnees">Tableaux de bord et études</a></li>
+        <li><a href="offres.html#ia">Accompagnement IA</a></li>
+        <li><a href="offres.html">Tous les prix</a></li>
+        <li><a href="rentabilite.html">Ce que ça rapporte</a></li>
+      </ul>
+    </div>
+    <div class="ps-col">
+      <p class="ps-t">PREUVES</p>
+      <ul>
+        <li><a href="realisations.html">Les quatorze réalisations</a></li>
+        <li><a href="exemples.html">Les 22 exemples</a></li>
+        <li><a href="exemples.html#demonstrations">Les démonstrations</a></li>
+        <li><a href="index.html#brochure">Les deux brochures</a></li>
+      </ul>
+    </div>
+    <div class="ps-col">
+      <p class="ps-t">ATELIER MDT</p>
+      <ul>
+        <li><a href="qui-suis-je.html">Qui suis-je</a></li>
+        <li><a href="questions.html">Questions fréquentes</a></li>
+        <li><a href="articles.html">Articles</a></li>
+        <li><a href="formations.html">Organismes de formation</a></li>
+      </ul>
+    </div>
+    <div class="ps-col">
+      <p class="ps-t">CONTACT</p>
+      <ul>
+        <li><a class="ps-fort" href="contact.html">Échanger 30 minutes</a></li>
+        <li><a href="mailto:antoine@atelier-mdt.fr">antoine@atelier-mdt.fr</a></li>
+        <li><a href="tel:+33743688097">07 43 68 80 97</a></li>
+        <li class="ps-hors"><a href="https://www.linkedin.com/in/antoine-meyfroidt/" rel="noopener">LinkedIn</a> <a href="https://www.malt.fr/profile/antoinemeyfroidt" rel="noopener">Malt</a> <a href="https://share.google/6U1bBCivJdjeVEOeF" rel="noopener">Fiche Google</a></li>
+        <li class="ps-lieu">Rennes et à distance</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row ps-bas">
+    <span>Atelier MDT · Automatisation · Veille · Tableaux de bord · Accompagnement IA</span>
+    <span><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a></span>
+  </div>
+</div></footer>
+<script>
+/* Menu mobile — autonome, aucune dépendance externe. */
+(function(){
+  var n=document.querySelector('nav');if(!n)return;
+  var b=n.querySelector('.burger'),l=n.querySelector('.links');if(!b||!l)return;
+  function etat(o){
+    n.classList.toggle('ouvert',o);
+    b.setAttribute('aria-expanded',o?'true':'false');
+    b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');
+  }
+  b.addEventListener('click',function(){etat(!n.classList.contains('ouvert'));});
+  l.addEventListener('click',function(e){if(e.target.closest('a'))etat(false);});
+  document.addEventListener('click',function(e){if(n.classList.contains('ouvert')&&!n.contains(e.target))etat(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')etat(false);});
+  window.addEventListener('resize',function(){if(window.innerWidth>800)etat(false);});
+})();
+</script>
+<script>
+/* La famille suit le visiteur — page de la famille « tableaux de bord et études » : les entrées Réalisations, Offres, Exemples
+   et Rentabilité du menu mènent à cette famille. Autonome : aucune dépendance externe, aucun stockage dans le navigateur. */
+(function(){
+  var C={'realisations.html':'realisations.html#famille-data','offres.html':'offres.html#donnees','exemples.html':'exemples-donnees.html','rentabilite.html':'rentabilite.html#data'};
+  var n=document.querySelector('body > nav')||document.querySelector('nav');if(!n)return;
+  [].forEach.call(n.querySelectorAll('.links a'),function(a){var c=C[a.getAttribute('href')||''];if(c)a.setAttribute('href',c);});
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4ee482cc16a74712b603b71a2d98cfa1"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+/* Essai de la fiche — autonome, données fictives. */
+(function(){
+var F=function(v){return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')},EU=function(v){return F(v)+'\u00a0€'},$=function(i){return document.getElementById(i)};
+var BL=['#e3eefb','#bcd6f5','#86b5ee','#4a90e2','#1b64be','#0e3d7e'];
+function pas(v,m){return Math.min(5,Math.floor(6*v/(m*1.0001)))}
+function choix(id,noms,fn){var z=$(id);noms.forEach(function(n,i){var b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',i===0);b.addEventListener('click',function(){[].forEach.call(z.children,function(c){c.setAttribute('aria-pressed',c===b)});fn(i)});z.appendChild(b)});fn(0)}
+function barres(id,rows,fmt,fort){var m=Math.max.apply(null,rows.map(function(r){return r[1]}));$(id).innerHTML=rows.map(function(r,i){return '<div class="ln"><span class="l">'+r[0]+'</span><span class="p"><i'+(i===fort?' class="fort"':'')+' style="width:'+(100*r[1]/m)+'%"></i></span><span class="v">'+fmt(r[1])+'</span></div>'}).join('')}
+function sur(ids,fn){ids.forEach(function(i){$(i).addEventListener('input',fn)});fn()}
+function V(v,d){return v.toFixed(d===undefined?2:d).replace('.',',')}
+function sg(v){return v<0?'\u2212':'+'}
+var P=[["Café", 1750, 1.5, 0.22], ["Soda en canette", 2100, 2.27, 0.5], ["Frites", 1300, 3.18, 0.45], ["Sandwich", 300, 4.55, 1.5], ["Gaufre", 1420, 3.18, 0.55]],K=0;
+function calc(){var x=P[K],dp=+$('en10p').value,dq=+$('en10q').value,m0=x[1]*(x[2]-x[3]),pr=x[2]+dp,m1=x[1]*(1+dq/100)*(pr-x[3]);$('en10po').textContent=(Math.abs(dp)<.001?'':sg(dp))+V(Math.abs(dp))+' €';$('en10qo').textContent=(dq?sg(dq):'')+Math.abs(dq)+' %';
+barres('en10b',[['Aujourd\'hui, à '+V(x[2])+' €',m0],['Demain, à '+V(pr)+' €',m1]],EU,1);var e=Math.round(m1)-Math.round(m0),s='<b>À lire ainsi :</b> '+(e===0?'la marge ne bouge pas.':'la marge '+(e>0?'gagne ':'perd ')+EU(Math.abs(e))+' sur l\'année.');
+var b=100*((x[2]-x[3])/(pr-x[3])-1);if(dp>.001)s+=' À ce prix, on peut perdre jusqu\'à '+Math.floor(-b)+' % des ventes avant d\'y perdre.';else if(dp<-.001)s+=' À ce prix, il faudrait vendre '+Math.ceil(b)+' % de plus pour s\'y retrouver.';$('en10d').innerHTML=s}
+choix('en10c',P.map(function(p){return p[0]}),function(k){K=k;calc()});sur(['en10p','en10q'],calc);})();
+</script>
+</body>
+</html>

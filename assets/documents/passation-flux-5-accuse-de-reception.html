@@ -1,0 +1,270 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fiche passation - Flux 5 accusé de réception (25 11 2026) — version anonymisée</title><style>body{margin:0;background:#f4f6fa;color:#1b2740;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:940px;margin:0 auto;padding:36px 28px 60px;background:#fff}
+h1{font-size:28px;line-height:1.2;margin:0 0 14px}h2{font-size:20px;margin:34px 0 10px;padding-top:14px;border-top:1px solid #dde3ee}h3{font-size:16.5px;margin:22px 0 8px}
+blockquote{margin:14px 0;padding:12px 16px;background:#fff7e0;border-left:4px solid #f5b62e;font-size:14.5px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}th,td{border:1px solid #d5dcea;padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef2f8}
+code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:13px;word-break:break-word}footer{max-width:940px;margin:0 auto;padding:14px 28px 40px;font-size:12.5px;color:#5c6a85}</style></head><body><main><h1>Fiche passation - Flux 5 accusé de réception (25 11 2026) — version anonymisée</h1>
+<blockquote>
+<p><strong>Version anonymisée pour diffusion.</strong> Adresses e-mail, liens, identifiants techniques, noms de collègues et de demandeurs ont été retirés ou remplacés par leur rôle ; le nom de l'éditeur du logiciel de caisse a été retiré. Les sections d'état, d'historique et de reste à faire, qui citent des demandes réelles, ont été retirées. Le reste est le document remis à l'équipe.</p>
+</blockquote>
+<p>25/11/2026, mise à jour le 26/11/2026 · Antoine M. (rédigée avec Claude) · Version vérifiée : « Export - Flux 5 accusé de réception (26 11 2026).zip », dans ce dossier · Emplacement : 03 — Vendre B2B › 07 Pilotage commercial › Maintenance flux devis (fiches et exports des flux 1 à 5) · Remplace « Fiche passation - Flux accusé réception devis (19 11 2026).md » (archivée dans 90 — Archives › Suivi des devis — anciennes versions (2026-11)) · Version en ligne du 19/11 (non tenue à jour, cette fiche fait foi) : [lien]</p>
+<h2>À quoi sert ce flux</h2>
+<p>Toute personne qui envoie une demande de devis sur kampus137.fr reçoit, en quelques minutes, un mail « Votre demande de devis pour [groupe] est bien reçue », envoyé depuis la boîte partagée des devis. Un seul flux couvre les cinq formulaires ; il remplace les accusés BDE et ALSH, et ajoute ceux des Associations, des EVJF/EVG et des événements particuliers. Il passe ensuite « Accusé envoyé » à Oui dans le classeur de suivi.</p>
+<p>Objectif : rassurer le client (moins d'appels « vous avez bien reçu ma demande ? ») et lui faire identifier notre adresse dès le premier mail.</p>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nom du flux</td>
+<td><strong>Devis — accusé de réception (flux 5)</strong> (renommé le 25/11/2026 ; ancien nom : « Accusé réception devis (tous formulaires) »)</td>
+</tr>
+<tr>
+<td>Où</td>
+<td>[lien] environnement « KAMPUS 137 (default) », compte d'Antoine M.</td>
+</tr>
+<tr>
+<td>Propriétaire</td>
+<td>Antoine M. ; copropriétaires le directeur général, le chargé d'affaires, le responsable d'exploitation</td>
+</tr>
+<tr>
+<td>Formulaires couverts</td>
+<td>ALSH (n° 4), Événement particulier (n° 5), BDE (n° 11), Associations &amp; Clubs (n° 12), EVJF/EVG (n° 13)</td>
+</tr>
+<tr>
+<td>Hors périmètre</td>
+<td>Team Building Rennes : sa notification [ÉTIQUETTE] arrive dans le même dossier (pour le flux 2), mais ce flux l'exclut, car le client TBR a déjà son accusé Gravity Forms ; anniversaires (flux à part sur la boîte des anniversaires)</td>
+</tr>
+<tr>
+<td>Mail d'échec</td>
+<td>« Échec du flux 5 — accusé de réception » à [adresse d'un responsable], [adresse d'un responsable] et [adresse d'un responsable], avec l'objet du mail concerné et le lien vers l'exécution</td>
+</tr>
+<tr>
+<td>En service depuis</td>
+<td>19/11/2026</td>
+</tr>
+</tbody>
+</table>
+<p>Pourquoi « flux 5 » : il a été construit après les flux 1 à 4 du suivi des devis ; il travaille en parallèle du flux 2, sur le même dossier.</p>
+<h2>Comment ça marche</h2>
+<ol>
+<li>Le client envoie un formulaire de kampus137.fr (ou de teambuilding-rennes.fr).</li>
+<li>Gravity Forms envoie deux mails à la boîte partagée des devis : la notification « Devis XXX | … », lue par l'équipe (Boîte de réception), et le mail technique [ÉTIQUETTE].</li>
+<li>La règle Outlook « Ranger [ÉTIQUETTE] » range ce dernier dans le dossier [ÉTIQUETTE].</li>
+<li>Deux flux écoutent ce dossier : le flux 2 (ligne dans Suivi_Devis_K137.xlsx, avec Accusé envoyé = Non) et ce flux 5 (accusé au client, puis Accusé envoyé = Oui).</li>
+<li>Pour une demande Team Building Rennes, seul le flux 2 agit : Accusé envoyé reste à Non. C'est normal.</li>
+</ol>
+<p>Si Excel plante, l'accusé part quand même : l'envoi a lieu avant la mise à jour du classeur. Le mail d'échec part alors aussi.</p>
+<h2>Le flux, action par action</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Action (nom dans Power Automate)</th>
+<th>Réglage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>When a new email arrives in a shared mailbox (V2)</td>
+<td>Boîte la boîte partagée des devis, dossier [ÉTIQUETTE] (vérifié chaque minute)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Condition (deux lignes, liées par And)</td>
+<td>L'objet commence par « [ÉTIQUETTE]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Html to text</td>
+<td>Content = Body du déclencheur</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Compose Email</td>
+<td>Lit la ligne <code>email=</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Compose Prenom</td>
+<td>Premier mot de la ligne <code>contact=</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Compose Groupe</td>
+<td>Lit <code>structure=</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Compose Formule</td>
+<td>Lit <code>formule=</code> ; vide → « À définir ensemble »</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Compose Date</td>
+<td>Lit <code>date_evenement=</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Compose Participants</td>
+<td><code>adultes=</code> + « adultes », puis « · X enfants » si <code>enfants=</code> n'est ni vide ni 0</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Compose Type</td>
+<td>Lit <code>type=</code> : <code>trim(first(split(split(body('Html_to_text'),'type=')[1],decodeUriComponent('%0A'))))</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Compose Etape2</td>
+<td>Phrase de l'étape 2 selon le type (voir ci-dessous)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Send an email from a shared mailbox (V2)</td>
+<td>Depuis la boîte partagée des devis ; To = Email ; Subject = « Votre demande de devis pour [Groupe] est bien reçue » ; Body = mail HTML aux couleurs Kampus ; Reply To = la boîte partagée des devis</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Delay</td>
+<td>3 minutes : laisse au flux 2 le temps de créer la ligne</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Compose ref</td>
+<td>Lit la ligne <code>id=</code> (numéro d'entrée Gravity Forms). Nom en minuscules dans le flux</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Update a row (Excel Online Business)</td>
+<td>Suivi_Devis_K137.xlsx, table tblDevis ; Key Column = Ref_site ; Key Value = ref ; Accusé envoyé = Oui</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Mail_echec (Send an email V2, hors de la Condition)</td>
+<td>Run after sur Condition : <em>Has failed</em>, <em>Has timed out</em>. Objet « Échec du flux 5 — accusé de réception » ; corps : « Vérifier dans les Éléments envoyés de la boîte partagée des devis si l'accusé est parti ; sinon répondre à la main. Passer Accusé envoyé à Oui », « Mail concerné : » suivi de l'objet du mail [ÉTIQUETTE], lien vers l'exécution</td>
+</tr>
+</tbody>
+</table>
+<p>Le mail affiche : Merci [prénom], un récapitulatif (groupe, formule, date souhaitée, participants), trois étapes, le bouton « Découvrir le lieu ». Aucun délai chiffré : « dans les meilleurs délais ».</p>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Texte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Votre devis</td>
+<td>« On étudie date, effectif et activités, puis on vous envoie un devis par mail. »</td>
+</tr>
+<tr>
+<td>2. Validation, type ALSH / Scolaire, Association / Club ou Collectivité</td>
+<td>« Vous nous retournez le devis signé et nous bloquons votre date. »</td>
+</tr>
+<tr>
+<td>2. Validation, tous les autres types (BDE, EVC, Événement privé, Autre…)</td>
+<td>« Dès votre accord, nous réservons votre créneau. La date est définitivement bloquée à réception de l'acompte. »</td>
+</tr>
+<tr>
+<td>3. Effectifs</td>
+<td>« À nous confirmer avant la date convenue. » (aligné sur l'alerte J-10 du classeur)</td>
+</tr>
+</tbody>
+</table>
+<p>Même règle que les relances du flux 4 : devis signé pour les ALSH, associations et collectivités ; accord puis acompte pour les autres. Un type mal orthographié dans la notification reçoit la phrase « acompte ».</p>
+<h2>Ce qu'il ne faut jamais modifier</h2>
+<ol>
+<li>L'objet des notifications [ÉTIQUETTE] : [format retiré pour diffusion].</li>
+<li>Les noms et l'ordre des lignes du bloc de données : [noms et format des champs retirés pour diffusion]</li>
+<li>La règle Outlook de la boîte partagée des devis et le nom du dossier [ÉTIQUETTE] (le flux 2 écoute le même dossier).</li>
+<li>Les noms des Compose (Email, Prenom, Groupe, Formule, Date, Participants, Type, Etape2, ref).</li>
+<li>Les libellés de la liste dans Etape2 (ALSH / Scolaire, Association / Club, Collectivité) : ils doivent rester identiques à ceux de l'onglet Paramètres du classeur.</li>
+<li>Le classeur : nom et emplacement de Suivi_Devis_K137.xlsx, table tblDevis, colonnes Ref_site et Accusé envoyé.</li>
+<li>Les accusés « client » de Gravity Forms restent désactivés sur kampus137.fr et les anciens flux « Accusé réception devis BDE » et « Accusé réception devis ALSH » restent éteints, sinon le client reçoit deux mails. Sur teambuilding-rennes.fr, c'est l'inverse : l'accusé Gravity Forms reste actif et ce flux ne répond pas.</li>
+<li>Mail_echec et son Run after.</li>
+</ol>
+<p>Les notifications internes « Devis BDE | … », « Devis ALSH | … », « Devis Association | … », « Devis EVC | … » restent en place pour l'équipe ; elles ne déclenchent aucun accusé.</p>
+<h2>Modifier le mail ou ajouter un formulaire</h2>
+<p>Changer le texte : flux → Edit → Send an email from a shared mailbox (V2) → Body en mode code <code>&lt;/&gt;</code> → ne modifier que les mots, jamais les <code>@{outputs('…')}</code> → Save → test depuis un formulaire. La phrase de l'étape 2 se modifie dans le Compose Etape2, pas dans le Body (garder les deux apostrophes de « l''acompte » dans l'expression).</p>
+<p>Ajouter un formulaire : copier la notification [ÉTIQUETTE] d'un formulaire existant, garder l'objet et les noms de lignes, refaire chaque balise avec l'icône <code>{..}</code>, mettre une valeur <code>type=</code> présente dans l'onglet Paramètres du classeur (Team building / Séminaire, Soirée d'entreprise, CSE / Arbre de Noël, Collectivité, ALSH / Scolaire, BDE, Association / Club, Événement privé, EVC, Autre). Rien à faire dans Power Automate, sauf si le nouveau type doit recevoir la phrase « devis signé » : l'ajouter alors à la liste du Compose Etape2. Tester.</p>
+<h2>En cas de problème</h2>
+<p>Premier réflexe : ouvrir le lien du mail « Échec du flux 5 », ou My flows → Devis — accusé de réception (flux 5) → Run history (28 jours).</p>
+<table>
+<thead>
+<tr>
+<th>Ce qu'on voit</th>
+<th>Cause probable</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aucune exécution</td>
+<td>Mail [ÉTIQUETTE] hors du dossier [ÉTIQUETTE], ou flux éteint</td>
+<td>Chercher le mail (indésirables, Boîte de réception) ; vérifier la règle Outlook ; rallumer le flux</td>
+</tr>
+<tr>
+<td>Condition en False</td>
+<td>L'objet ne commence pas par « [ÉTIQUETTE]</td>
+<td>», ou c'est une demande TBR (normal)</td>
+</tr>
+<tr>
+<td>Mail d'échec, échec sur un Compose (dont Type)</td>
+<td>Une ligne du bloc renommée ou supprimée : l'accusé n'est pas parti</td>
+<td>Répondre à la main ; remettre la ligne dans la notification [ÉTIQUETTE]</td>
+</tr>
+<tr>
+<td>Mail d'échec, échec à l'envoi</td>
+<td>Connexion Outlook expirée ou droits perdus sur la boîte partagée des devis</td>
+<td>Répondre à la main ; Change connection ; faire vérifier « Accès total » + « Envoyer en tant que »</td>
+</tr>
+<tr>
+<td>Mail d'échec, échec sur Update a row</td>
+<td>Ligne pas encore créée par le flux 2, Ref_site différent, classeur renommé ou déplacé. L'accusé est parti</td>
+<td>Vérifier l'exécution du flux 2, puis mettre Accusé envoyé à Oui à la main</td>
+</tr>
+<tr>
+<td>Accusé envoyé à Non sur une ligne TBR</td>
+<td>Normal : demande exclue de ce flux</td>
+<td>Rien</td>
+</tr>
+<tr>
+<td>Un ALSH, une association ou une collectivité reçoit la phrase « acompte »</td>
+<td>Valeur <code>type=</code> différente du libellé exact</td>
+<td>Corriger la notification [ÉTIQUETTE] (type exact)</td>
+</tr>
+<tr>
+<td>« Merci ! » sans prénom</td>
+<td>Ligne <code>contact=</code> vide</td>
+<td>Vérifier la balise Nom de la notification [ÉTIQUETTE]</td>
+</tr>
+<tr>
+<td>« Formule : À définir ensemble »</td>
+<td>Normal pour l'ALSH et l'événement particulier</td>
+<td>Rien</td>
+</tr>
+<tr>
+<td>Le client reçoit deux mails</td>
+<td>Ancien flux BDE ou ALSH rallumé, accusé Gravity Forms réactivé sur kampus137.fr, ou objet TBR modifié</td>
+<td>L'éteindre ; ou remettre <code>[ÉTIQUETTE] \| TBR</code> en début d'objet de la notification TBR</td>
+</tr>
+</tbody>
+</table>
+<p>Une demande sans accusé n'est pas perdue : elle est dans la boîte partagée des devis et dans Gravity Forms → Entrées. Répondre à la main si besoin.</p>
+<h2>Accès et propriétaires</h2>
+<p>Copropriétaires depuis le 19/11/2026 : le directeur général, le chargé d'affaires, le responsable d'exploitation. Ils voient le flux dans My flows → Shared with me, peuvent le modifier, l'éteindre et lire l'historique. Le flux envoie et écrit avec les connexions Outlook et Excel d'Antoine M. tant qu'elles restent valides. Ajouter ou retirer : page du flux → Owners → Edit.</p>
+<p>Si Antoine M. quitte Kampus 137 (avant son départ) :</p>
+<ol>
+<li>L'administrateur Microsoft 365 donne au remplaçant « Accès total » et « Envoyer en tant que » sur la boîte partagée des devis.</li>
+<li>Le remplaçant ouvre le flux → Edit → Change connection sur le déclencheur, l'envoi, Update a row et Mail_echec.</li>
+<li>Save, puis test. Même opération sur les autres flux du compte d'Antoine M. (flux 1 à 4, anniversaires).</li>
+</ol>
+<p>Alternative durable : un compte Microsoft 365 dédié aux automatisations (licence supplémentaire, achat à valider par les associés, coût à vérifier).</p>
+<p>Sauvegarde : exporter le flux après chaque modification et le déposer dans ce dossier sous le nom « Export - Flux 5 accusé de réception (jj mm aaaa).zip » ; l'ancien export va dans 90 — Archives.</p></main><footer>Document de passation remis à l'équipe, version anonymisée pour diffusion. Réalisation : Antoine Meyfroidt.</footer></body></html>

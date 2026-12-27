@@ -1,0 +1,389 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fiche passation - Flux 4 brouillons relance R1 (25 11 2026) — version anonymisée</title><style>body{margin:0;background:#f4f6fa;color:#1b2740;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:940px;margin:0 auto;padding:36px 28px 60px;background:#fff}
+h1{font-size:28px;line-height:1.2;margin:0 0 14px}h2{font-size:20px;margin:34px 0 10px;padding-top:14px;border-top:1px solid #dde3ee}h3{font-size:16.5px;margin:22px 0 8px}
+blockquote{margin:14px 0;padding:12px 16px;background:#fff7e0;border-left:4px solid #f5b62e;font-size:14.5px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}th,td{border:1px solid #d5dcea;padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef2f8}
+code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:13px;word-break:break-word}footer{max-width:940px;margin:0 auto;padding:14px 28px 40px;font-size:12.5px;color:#5c6a85}</style></head><body><main><h1>Fiche passation - Flux 4 brouillons relance R1 (25 11 2026) — version anonymisée</h1>
+<blockquote>
+<p><strong>Version anonymisée pour diffusion.</strong> Adresses e-mail, liens, identifiants techniques, noms de collègues et de demandeurs ont été retirés ou remplacés par leur rôle ; le nom de l'éditeur du logiciel de caisse a été retiré. Les sections d'état, d'historique et de reste à faire, qui citent des demandes réelles, ont été retirées. Le reste est le document remis à l'équipe.</p>
+</blockquote>
+<p>25/11/2026, mise à jour le 26/11/2026 (après-midi) · Antoine M. (rédigée avec Claude) · Textes des relances : [lien] · Version vérifiée : « Export - Flux 4 brouillons relance R1 (26 11 2026).zip », dans ce dossier (identique à l'export du 25/11 18 h 37) · Emplacement : 03 — Vendre B2B › 07 Pilotage commercial › Maintenance flux devis (fiches et exports des flux 1 à 5)</p>
+<p>Chaque matin à 9 h 15, le flux prépare dans la boîte partagée des devis › Brouillons la relance des devis restés sans réponse depuis 7 jours (alerte R1), avec le texte adapté à la famille du client. Il n'envoie jamais rien : une personne relit, clique sur Envoyer et met le classeur à jour.</p>
+<h2>À quoi sert le flux et où il vit</h2>
+<p>Objectif : qu'aucun devis à J+7 ne reste sans relance, sans rédiger chaque mail à la main. La relance demande où en est la réflexion du client ; elle ne propose aucune concession.</p>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nom du flux</td>
+<td>Devis — brouillons relance R1 (flux 4)</td>
+</tr>
+<tr>
+<td>Où</td>
+<td>[lien] environnement « KAMPUS 137 (default) », compte d'Antoine M., interface en anglais</td>
+</tr>
+<tr>
+<td>Déclencheur</td>
+<td>Tous les jours à 9 h 15, heure de Paris (Romance Standard Time)</td>
+</tr>
+<tr>
+<td>Connecteurs</td>
+<td>Excel Online (Business), Office 365 Outlook (Send an HTTP request, Send an email V2)</td>
+</tr>
+<tr>
+<td>Classeur</td>
+<td>Wiki › 03 — Vendre B2B › 07 Pilotage commercial › Suivi_Devis_K137.xlsx : tables tblDevis (lecture), tblModeles (lecture), tblHistorique (lecture et écriture)</td>
+</tr>
+<tr>
+<td>Sortie</td>
+<td>Un brouillon par devis dans la boîte partagée des devis › Brouillons, expéditeur la boîte partagée des devis</td>
+</tr>
+<tr>
+<td>Textes des relances</td>
+<td>Onglet Modeles_Mails (8 modèles R1)</td>
+</tr>
+<tr>
+<td>Interrupteur</td>
+<td>Colonne Actif de Modeles_Mails : aucun brouillon tant que le modèle est à Non</td>
+</tr>
+</tbody>
+</table>
+<h2>Comment ça marche</h2>
+<ol>
+<li>Le flux 3 (Devis — le logiciel de caisse vers classeur) passe une ligne en « Devis envoyé » avec le N° de devis et la Date envoi devis.</li>
+<li>Sept jours plus tard, la formule du classeur affiche l'alerte « Relance 1 » (code R1) si le client n'a pas répondu.</li>
+<li>À 9 h 15, le flux lit tblDevis et garde les lignes qui remplissent toutes ces conditions : Code alerte = R1, Statut = Devis envoyé, Date réponse client vide, Email et N° de devis remplis, événement non passé (ou sans date).</li>
+<li>Il écarte les devis déjà traités : ceux dont le N° de devis figure dans tblHistorique avec un code R1 et le résultat « Brouillon créé ».</li>
+<li>Pour chaque devis restant, il choisit le modèle dont la colonne Types contient le Type de la ligne ; à défaut, le modèle générique R1.</li>
+<li>Si ce modèle est à Actif = Oui, il remplit les variables, ajoute le bouton vers la page de l'offre et crée le brouillon dans la boîte partagée des devis. Sinon, il ne fait rien pour ce devis.</li>
+<li>Il trace le résultat dans tblHistorique : « Brouillon créé », ou « Échec » avec le début du message d'erreur.</li>
+<li>Si le bloc Traitement échoue, un mail « Échec du flux 4 — brouillons relance R1 » part à [adresse d'un responsable], [adresse d'un responsable] et [adresse d'un responsable] (adresses vérifiées dans l'annuaire Microsoft 365 le 25/11) avec le lien vers l'exécution.</li>
+</ol>
+<p>Le flux ne modifie jamais tblDevis : ni le Statut, ni Nb relances. L'alerte R1 reste donc affichée dans le récap de 9 h 30 tant que la ligne n'a pas été mise à jour à la main.</p>
+<table>
+<thead>
+<tr>
+<th>Famille</th>
+<th>Modèle</th>
+<th>Types du classeur</th>
+<th>Marque</th>
+<th>Confirmation de la date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entreprises</td>
+<td>R1_ENT</td>
+<td>Team building / Séminaire, Soirée d'entreprise, CSE / Arbre de Noël</td>
+<td>Team Building Rennes</td>
+<td>Accord = créneau réservé ; acompte = date bloquée</td>
+</tr>
+<tr>
+<td>Collectivités</td>
+<td>R1_COLL</td>
+<td>Collectivité</td>
+<td>Team Building Rennes</td>
+<td>Devis signé</td>
+</tr>
+<tr>
+<td>ALSH / Scolaire</td>
+<td>R1_ALSH</td>
+<td>ALSH / Scolaire</td>
+<td>Kampus 137</td>
+<td>Devis signé</td>
+</tr>
+<tr>
+<td>BDE</td>
+<td>R1_BDE</td>
+<td>BDE</td>
+<td>Kampus 137</td>
+<td>Accord = créneau réservé ; acompte = date bloquée</td>
+</tr>
+<tr>
+<td>Associations</td>
+<td>R1_ASSO</td>
+<td>Association / Club</td>
+<td>Kampus 137</td>
+<td>Devis signé</td>
+</tr>
+<tr>
+<td>EVC</td>
+<td>R1_EVC</td>
+<td>EVC</td>
+<td>Kampus 137</td>
+<td>Accord = créneau réservé ; acompte = date bloquée</td>
+</tr>
+<tr>
+<td>Événement privé</td>
+<td>R1_PRIV</td>
+<td>Événement privé</td>
+<td>Kampus 137</td>
+<td>Accord = créneau réservé ; acompte = date bloquée</td>
+</tr>
+<tr>
+<td>Générique</td>
+<td>R1</td>
+<td>Autre, ou type vide</td>
+<td>Kampus 137</td>
+<td>Accord = créneau réservé ; acompte = date bloquée</td>
+</tr>
+</tbody>
+</table>
+<p>Phrase des modèles « acompte » (depuis le 26/11/2026) : « Dès votre accord, nous réservons votre créneau. La date est définitivement bloquée à réception de l'acompte. » Modèles « devis signé » : « Pour confirmer la date, il suffit de nous retourner le devis signé. D'ici là, la date n'est pas bloquée. » Le flux 5 (accusé de réception) emploie la même règle.</p>
+<h2>Ce que fait l'équipe chaque matin</h2>
+<p>Le récap de 9 h 30 (flux 1) liste les lignes en « Relance 1 » ; leur brouillon est déjà prêt.</p>
+<ol>
+<li>Ouvrir la boîte partagée des devis › Brouillons.</li>
+<li>Pour chaque relance : vérifier le destinataire, le prénom, la date et la signature. Corriger si besoin.</li>
+<li>Cliquer sur Envoyer. Le mail part de la boîte partagée des devis.</li>
+<li>Dans le classeur, onglet Devis, sur la ligne du devis : Statut = Relancé, Nb relances = 1, Date dernière relance = date du jour. L'alerte R1 disparaît le lendemain.</li>
+<li>Si la relance ne doit pas partir (client déjà en contact, devis à refaire) : supprimer le brouillon et noter la raison dans Commentaires.</li>
+</ol>
+<p>Un brouillon non envoyé n'est pas recréé le lendemain : le flux le considère comme traité. S'il a été supprimé par erreur, supprimer sa ligne dans Historique : il sera recréé au passage suivant.</p>
+<h2>Activer, couper, modifier un texte</h2>
+<p>Tout se règle dans l'onglet Modeles_Mails du classeur, sans ouvrir Power Automate.</p>
+<ul>
+<li><strong>Activer une famille</strong> : Actif = Oui sur sa ligne (Oui avec majuscule, sans espace). Effet au passage suivant de 9 h 15.</li>
+<li><strong>Couper une famille</strong> : Actif = Non. Ses devis ne reçoivent rien, pas même le générique.</li>
+<li><strong>Couper tout</strong> : Actif = Non partout, ou éteindre le flux (My flows › … › Turn off).</li>
+<li><strong>Modifier un texte</strong> : colonnes Objet et Corps. Garder les variables telles quelles ({Salutation}, {Structure}, {DateEnvoi}, {NumDevis}, {DateEtEffectif}, {Signataire}, {Bouton}) et l'espace qui précède {DateEtEffectif}. Retours à la ligne avec Alt + Entrée.</li>
+<li><strong>Changer le lien ou le texte du bouton</strong> : colonnes Lien et Bouton.</li>
+<li><strong>Nouveau type dans la liste Type</strong> : l'ajouter dans la colonne Types d'un modèle existant, séparé par « ; », avec exactement le libellé de Paramètres. Sinon, il reçoit le générique R1.</li>
+</ul>
+<p>Chaque changement de texte ou d'activation est validé par le responsable d'exploitation avant d'être enregistré. R2, ACOMPTE et J10 sont d'anciens modèles : le flux ne les lit pas. Leur colonne Actif n'a aucun effet.</p>
+<h2>Le flux action par action</h2>
+<p>Version vérifiée : export du 25/11/2026, 18 h 37. Les noms internes (avec « _ ») sont appelés par les expressions : ne pas les renommer.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Action</th>
+<th>Nom</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Recurrence</td>
+<td>Recurrence</td>
+<td>Tous les jours, 9 h 15, Romance Standard Time</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Scope</td>
+<td>Traitement</td>
+<td>Regroupe tout ; son échec déclenche Mail_echec</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Compose</td>
+<td>Aujourdhui</td>
+<td>Date du jour à Paris, format aaaa-mm-jj</td>
+</tr>
+<tr>
+<td>4</td>
+<td>List rows present in a table</td>
+<td>Lire_devis, Lire_modeles, Lire_historique</td>
+<td>tblDevis, tblModeles, tblHistorique ; ISO 8601 ; pagination 5000</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Filter array</td>
+<td>Lignes_R1</td>
+<td>Code alerte R1, Devis envoyé, pas de réponse, Email et N° de devis remplis, événement non passé (dates jj/mm/aaaa ou ISO)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Filter array + Select</td>
+<td>Historique_R1, Deja_traites</td>
+<td>N° de devis déjà traités (code R1…, résultat « Brouillon créé »)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Filter array</td>
+<td>A_traiter</td>
+<td>Lignes_R1 moins les déjà traités</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Apply to each</td>
+<td>Pour_chaque_devis</td>
+<td>Une itération par devis, concurrence 1</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Compose + Filter array</td>
+<td>Type, Modele_famille, Modele_generique, Modele</td>
+<td>Choix du modèle (colonne Types, sinon R1)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Condition</td>
+<td>Modele_actif</td>
+<td>Actif = « Oui » ; branche False vide</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Compose</td>
+<td>TBR, Salutation, DateEnvoi_brut, DateEnvoi, DateEvt_brut, DateEvt, Effectif, DateEtEffectif, Signataire, Structure</td>
+<td>Variables avec valeurs de repli</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Compose</td>
+<td>Objet, Corps_texte, Bouton, Corps_html, Message</td>
+<td>Objet, texte, bouton orange #eb600a, HTML, requête JSON</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Send an HTTP request (Office 365 Outlook)</td>
+<td>Creer_brouillon</td>
+<td>POST [lien]</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Add a row into a table</td>
+<td>Trace_ok</td>
+<td>Si Creer_brouillon réussit : ligne « Brouillon créé » dans tblHistorique</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Add a row into a table</td>
+<td>Trace_echec</td>
+<td>Si Creer_brouillon échoue : ligne « Échec » + 250 premiers caractères de l'erreur</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Send an email (V2)</td>
+<td>Mail_echec</td>
+<td>Hors du bloc ; si Traitement échoue ou expire ; lien vers l'exécution</td>
+</tr>
+</tbody>
+</table>
+<p>Valeurs de repli : sans Contact, « Bonjour, » ; sans date d'événement, la mention de date disparaît ; sans effectif, seule la date reste ; Responsable vide ou « À attribuer », « L'équipe Kampus 137 » ou « L'équipe Team Building Rennes » ; sans Structure, « votre événement ».</p>
+<p>Dans tblHistorique, la colonne ID contient le N° de devis, pas l'ID du classeur : l'ID est vide sur les lignes créées par le flux 3 (cas E), le N° de devis est toujours rempli.</p>
+<h2>Règles à ne pas casser</h2>
+<ol>
+<li>Ne pas renommer, déplacer ni supprimer Suivi_Devis_K137.xlsx. Nouvelle version : SharePoint › Charger › Remplacer, après avoir vérifié qu'aucune ligne n'a été ajoutée par un flux depuis le téléchargement.</li>
+<li>Ne pas renommer les tables tblDevis, tblModeles, tblHistorique.</li>
+<li>Ne pas renommer les colonnes lues : Code alerte, Statut, Date réponse client, Email, N° de devis, Date événement, Date envoi devis, Type, Contact, Effectif, Responsable, Structure (tblDevis) ; Code, Actif, Objet, Corps, Types, Lien, Bouton (tblModeles) ; toutes les colonnes de tblHistorique.</li>
+<li>Ne pas renommer les codes de modèles (R1, R1_ENT…) : R1_ENT et R1_COLL déclenchent la signature Team Building Rennes, R1 est le modèle de repli.</li>
+<li>Ne pas renommer le libellé « Relance 1 » ni le code R1 dans Paramètres, ni le statut « Devis envoyé ».</li>
+<li>Ne pas modifier ni vider à la main l'onglet Historique : c'est la mémoire anti-doublon. Seule exception : supprimer la ligne d'un brouillon effacé par erreur.</li>
+<li>Ne pas renommer les actions du flux.</li>
+<li>Ne pas passer le flux en envoi direct sans décision écrite d'Antoine M. et du responsable d'exploitation</li>
+<li>Toute modification du flux est notée dans l'historique de cette fiche, et un nouvel export est déposé dans ce dossier sous le nom « Export - Flux 4 brouillons relance R1 (jj mm aaaa).zip » (l'ancien va dans 90 — Archives).</li>
+</ol>
+<h2>Dépannage</h2>
+<p>Premier réflexe : Power Automate › My flows › Devis — brouillons relance R1 (flux 4) › Run history (28 jours), ouvrir l'exécution et lire l'action en rouge.</p>
+<table>
+<thead>
+<tr>
+<th>Ce qu'on voit</th>
+<th>Cause probable</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aucun brouillon, exécution verte</td>
+<td>Aucun devis en R1 ce jour-là, ou modèle à Actif = Non</td>
+<td>Normal ; sinon vérifier Actif (« Oui » exact)</td>
+</tr>
+<tr>
+<td>Un devis en R1 sans brouillon</td>
+<td>Statut autre que Devis envoyé, Date réponse client remplie, Email ou N° de devis vide, événement passé, ou déjà dans Historique</td>
+<td>Corriger la ligne du classeur ; ou relancer à la main</td>
+</tr>
+<tr>
+<td>Le générique part au lieu du modèle de la famille</td>
+<td>Type de la ligne absent de la colonne Types (faute ou nouveau type)</td>
+<td>Ajouter le libellé exact dans Types</td>
+</tr>
+<tr>
+<td>Ligne « Échec » dans Historique</td>
+<td>Connexion Outlook expirée, droits perdus sur la boîte partagée des devis, adresse client invalide</td>
+<td>Lire Détail erreur ; Change connection ; faire vérifier « Accès total » sur la boîte partagée des devis. Le flux retente le lendemain</td>
+</tr>
+<tr>
+<td>Mail « Échec du flux 4 »</td>
+<td>Classeur renommé ou déplacé, table renommée, connexion Excel expirée, date illisible dans une ligne</td>
+<td>Ouvrir le lien du mail, corriger, Resubmit</td>
+</tr>
+<tr>
+<td>Brouillon avec « Bonjour, » sans prénom</td>
+<td>Colonne Contact vide</td>
+<td>Normal ; compléter avant envoi</td>
+</tr>
+<tr>
+<td>Brouillon signé « L'équipe Kampus 137 »</td>
+<td>Responsable vide ou « À attribuer »</td>
+<td>Renseigner le Responsable, ou corriger la signature avant envoi</td>
+</tr>
+<tr>
+<td>Une variable apparaît en clair ({Bouton}…)</td>
+<td>Variable mal écrite dans Modeles_Mails</td>
+<td>Corriger l'orthographe exacte dans le Corps</td>
+</tr>
+<tr>
+<td>Deux brouillons pour le même devis</td>
+<td>Historique n'a pas pu être écrit après la création (classeur verrouillé)</td>
+<td>Supprimer le doublon ; vérifier la ligne dans Historique</td>
+</tr>
+<tr>
+<td>Le brouillon arrive à 10 h 15</td>
+<td>Fuseau horaire perdu dans Recurrence</td>
+<td>Remettre Romance Standard Time, 9 h 15</td>
+</tr>
+<tr>
+<td>Le bouton semble absent</td>
+<td>Brouillon lu avec un outil (connecteur, aperçu texte) qui n'affiche pas les styles</td>
+<td>Vérifier dans Outlook ; affichage correct constaté le 26/11</td>
+</tr>
+</tbody>
+</table>
+<h2>Accès et propriétaires</h2>
+<p>Propriétaire : Antoine M. Copropriétaires à ajouter : le responsable d'exploitation, le directeur général, le chargé d'affaires (page du flux › Owners › Edit). Le flux tourne avec les connexions Excel et Outlook d'Antoine M. : avant la désactivation de son compte, un copropriétaire ouvre Lire_devis, Lire_modeles, Lire_historique, Creer_brouillon, Trace_ok, Trace_echec et Mail_echec, fait Change connection avec son compte (accès total à la boîte partagée des devis et au wiki), enregistre et teste. Option à décider : un compte dédié aux automatisations (licence Microsoft 365 supplémentaire, coût à valider par les associés).</p>
+<h2>Les flux du suivi des devis</h2>
+<table>
+<thead>
+<tr>
+<th>Flux</th>
+<th>Nom dans Power Automate (renommés le 25/11/2026)</th>
+<th>Fiche (ce dossier)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Devis — récap du matin (flux 1)</td>
+<td>Fiche passation - Flux 1 récap du matin (25 11 2026).md</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Devis — nouvelle demande vers classeur (flux 2)</td>
+<td>Fiche passation - Flux 2 nouvelle demande vers classeur (25 11 2026).md</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Devis — le logiciel de caisse vers classeur (flux 3)</td>
+<td>Fiche passation - Flux 3 devis le logiciel de caisse vers classeur (25 11 2026).md</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Devis — brouillons relance R1 (flux 4)</td>
+<td>Cette fiche</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Devis — accusé de réception (flux 5)</td>
+<td>Fiche passation - Flux 5 accusé de réception (25 11 2026).md</td>
+</tr>
+</tbody>
+</table></main><footer>Document de passation remis à l'équipe, version anonymisée pour diffusion. Réalisation : Antoine Meyfroidt.</footer></body></html>

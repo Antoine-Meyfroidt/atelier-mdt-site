@@ -1,0 +1,118 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Organisation Claude Kampus 137 — quoi copier, où — version anonymisée</title><style>body{margin:0;background:#f4f6fa;color:#1b2740;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:940px;margin:0 auto;padding:36px 28px 60px;background:#fff}
+h1{font-size:28px;line-height:1.2;margin:0 0 14px}h2{font-size:20px;margin:34px 0 10px;padding-top:14px;border-top:1px solid #dde3ee}h3{font-size:16.5px;margin:22px 0 8px}
+blockquote{margin:14px 0;padding:12px 16px;background:#fff7e0;border-left:4px solid #f5b62e;font-size:14.5px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}th,td{border:1px solid #d5dcea;padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef2f8}
+code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:13px;word-break:break-word}footer{max-width:940px;margin:0 auto;padding:14px 28px 40px;font-size:12.5px;color:#5c6a85}</style></head><body><main><h1>Organisation Claude Kampus 137 — quoi copier, où — version anonymisée</h1>
+<blockquote>
+<p><strong>Version anonymisée pour diffusion.</strong> Noms de collègues remplacés par leur rôle ou par une lettre. Le reste est le document remis à l'équipe.
+Source : wiki 00 — Piloter / 07 IA &amp; Claude · Version : 17/10/2026 (v3 : un sous-dossier par projet, un par siège) · Mis à jour par Antoine M. — le mode d'emploi de la mise en place et des mises à jour. Tout ce qui est décrit ici est dans ce dossier du wiki. Version visuelle : fichier html du même nom dans ce dossier, et artefact Claude « Organisation Claude Kampus 137 » chez Antoine M.</p>
+</blockquote>
+<h2>1. Trois niveaux, trois endroits</h2>
+<p>Claude lit, dans cet ordre de priorité : les instructions d'organisation (le compte entier, cinq sièges, tous les projets Kampus), puis les préférences du siège (la personne), puis les instructions du projet (l'usage) et ses fichiers de connaissance. La description d'un projet n'est pas lue en Chat : elle sert seulement à s'y retrouver dans la liste.</p>
+<table>
+<thead>
+<tr>
+<th>Niveau</th>
+<th>Où ça se règle</th>
+<th>Qui</th>
+<th>Fichier source au wiki</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organisation</td>
+<td>Paramètres d'organisation › Instructions</td>
+<td>Antoine M. (administrateur)</td>
+<td>01 Organisation et sièges / Instructions d'organisation</td>
+</tr>
+<tr>
+<td>Siège</td>
+<td>Paramètres › Profil : « Que doit savoir Claude de vous ? » et « Comment Claude doit-il répondre ? »</td>
+<td>chacun pour soi</td>
+<td>01 Organisation et sièges / un sous-dossier par personne (Siège A, Siège B, Siège C), fichier « 1 — Profil et préférences »</td>
+</tr>
+<tr>
+<td>Projet</td>
+<td>Page du projet › Instructions, Description, Connaissances (fichiers)</td>
+<td>Antoine M. (ou la personne qui a le GO)</td>
+<td>02 Projets / un sous-dossier par projet : le fichier « _Projet N — instructions et description » et les fichiers de contexte à joindre</td>
+</tr>
+</tbody>
+</table>
+<h2>2. L'arborescence du dossier 07 IA &amp; Claude</h2>
+<p>01 Organisation et sièges : ce document, les instructions d'organisation en vigueur, le questionnaire envoyé le 14/10, le journal des modifications, l'audit du 14/10 et le relevé « avant refonte » du 15/10. Puis un sous-dossier par personne — Siège A, Siège B, Siège C — avec, numérotés dans l'ordre de lecture : 1 — Profil et préférences à coller, projets, connecteurs, routines ; 2 — Présentation « Idées Claude » (PDF remis à la personne) ; 3 — Réponses au questionnaire (texte du mail) ; 4-5-6 — les trois decks « Découvrir l'IA ». Tout ce qui concerne une personne est là, et nulle part ailleurs : rien de personnel dans les projets partagés.
+02 Projets : un sous-dossier par projet (0 à 9). Dedans : le fichier « _Projet N — instructions et description » (nom, description d'une ligne, instructions à copier telles quelles, liste des fichiers à joindre, note mémoire, skills) et une copie de chaque fichier de contexte que ce projet utilise. Tout ce qu'il faut pour monter ou modifier un projet est au même endroit.
+03 Fichiers communs (sources) : l'original de chaque fichier de contexte, en .md, daté et sourcé en première ligne. Un même fichier (fiche-kampus, par exemple) est copié dans plusieurs projets : on le modifie ici, puis on le recopie dans les sous-dossiers des projets qui l'utilisent (la table du § 3 dit lesquels) et dans les projets claude.ai correspondants.</p>
+<h2>3. Mettre un projet en place (10 minutes par projet)</h2>
+<ol>
+<li>Ouvrir le sous-dossier du projet dans 02 Projets et son fichier « _Projet N — instructions et description ».</li>
+<li>Dans claude.ai, ouvrir le projet, cliquer sur son nom : coller le Nom et la Description (une ligne).</li>
+<li>Ouvrir « Instructions » (icône dans le panneau du projet) : effacer l'ancien texte, coller le bloc « Instructions » du fichier, enregistrer.</li>
+<li>Dans « Connaissances », retirer les fichiers périmés listés dans le fichier, puis ajouter tous les .md du sous-dossier (sauf le fichier « _Projet N » lui-même).</li>
+<li>Vérifier en posant une question qui dépend d'un fichier.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Projet (sous-dossier dans 02 Projets)</th>
+<th>Fichiers de contexte présents dans le sous-dossier, à joindre au projet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0. Comment utiliser Claude (fait le 16/10)</td>
+<td>guide-utiliser-claude-kampus, arborescence-projets</td>
+</tr>
+<tr>
+<td>1. Communication &amp; Réseaux</td>
+<td>charte-communication, fiche-kampus, offre-b2b-publiee</td>
+</tr>
+<tr>
+<td>2. Team Building Rennes — offre, site &amp; marketing B2B</td>
+<td>offre-b2b-publiee, cgv-b2b-essentiel, argumentaires-b2b, concurrence-b2b, fiche-kampus, stack-technique, grille-devis-sur-mesure, process-devis-et-suivi (+ les 3 HTML déjà dans le projet)</td>
+</tr>
+<tr>
+<td>3. Exploitation &amp; Opérations (fait le 16/10)</td>
+<td>fiche-kampus, equipe-et-roles, process-devis-et-suivi, grille-devis-sur-mesure, modeles-mails-exploitation</td>
+</tr>
+<tr>
+<td>4. Administratif, RH &amp; Finance</td>
+<td>cadre-admin-finance, equipe-et-roles, fiche-kampus</td>
+</tr>
+<tr>
+<td>5. Événementiel &amp; Privatisations</td>
+<td>typologies-evenements, fiche-kampus, offre-b2b-publiee, grille-devis-sur-mesure, cgv-b2b-essentiel, process-devis-et-suivi, modeles-mails-exploitation</td>
+</tr>
+<tr>
+<td>6. Expérience Client (B2C)</td>
+<td>reponses-avis-et-accueil, fiche-kampus, process-devis-et-suivi</td>
+</tr>
+<tr>
+<td>7. Stratégie &amp; Développement</td>
+<td>cadre-admin-finance, fiche-kampus, offre-b2b-publiee, concurrence-b2b, equipe-et-roles</td>
+</tr>
+<tr>
+<td>8. Technique &amp; Digital</td>
+<td>stack-technique, process-devis-et-suivi, fiche-kampus (+ les 3 documents déjà dans le projet)</td>
+</tr>
+<tr>
+<td>9. Développement Commercial</td>
+<td>fiche-kampus, offre-b2b-publiee, cgv-b2b-essentiel, argumentaires-b2b, concurrence-b2b, process-devis-et-suivi ; retirer un fichier personnel périmé</td>
+</tr>
+</tbody>
+</table>
+<p>Ordre conseillé : 9 (le chargé d'affaires démarre), puis 1, 5, 6, puis 2, 8, 4, 7.</p>
+<h2>4. Mettre un siège en place (5 minutes, par la personne elle-même)</h2>
+<p>Ouvrir son sous-dossier dans 01 Organisation et sièges (Siège A, Siège B…), fichier « 1 — Profil et préférences ». Dans claude.ai : avatar en bas à gauche › Paramètres › Profil. Coller le texte 1 dans « Que doit savoir Claude de vous ? », le texte 2 dans « Comment Claude doit-il répondre ? ». Activer les connecteurs indiqués (Paramètres › Connecteurs), puis les cocher dans la première conversation. Tester la routine 1 de la fiche.
+Le responsable d'exploitation : Microsoft 365. Le chargé d'affaires : Microsoft 365, Canva. Antoine M. : Microsoft 365, Canva, WordPress.com, Search Console, Brevo, Make. Le président et le directeur général : voir § 7.</p>
+<h2>5. Skills</h2>
+<p>Onze skills Kampus existent sur le compte. À vérifier par Antoine M. dans Paramètres d'organisation › Skills : qu'ils sont partagés à toute l'organisation (sinon le responsable d'exploitation et le chargé d'affaires ne les voient pas). Deux restent personnels à Antoine M. : redaction-email-antoine, journal-decalages. Un skill se déclenche par la formulation ; les formulations sont dans chaque fichier de projet et dans le guide du projet 0.</p>
+<h2>6. Mémoire</h2>
+<p>Chaque siège a sa mémoire, consultable et modifiable dans Paramètres › Mémoire. Les projets ont aussi une mémoire, qui se construit seule à partir des conversations ; on ne la programme pas. Ce qu'on peut faire : lui dire une fois ce qui est durable (ses jours de bureau, « mes mails = la boîte de contact »), et lui demander d'oublier ce qui est faux. Les corrections de la mémoire d'Antoine M. sont faites par lui.</p>
+<h2>7. Le président et le directeur général (cinq lignes)</h2>
+<p>Leurs sièges servent à lire et à décider, pas à produire. À faire : coller un profil de trois lignes (Président / Directeur général, ce qu'ils attendent : des synthèses d'une page, la décision en tête) et une préférence (« réponds court, chiffres sourcés, contredis-moi »). Projets utiles : 7. Stratégie &amp; Développement et 4. Administratif, RH &amp; Finance, préparés par Antoine M. ; 0 pour les questions sur l'outil. Connecteur Microsoft 365 seulement. Pas de routine imposée : ils posent leurs questions dans les projets 7 et 4 quand ils en ont.</p>
+<h2>8. Mettre à jour (la règle)</h2>
+<p>Le wiki fait foi. Quand un fait change (capacité, tarif, process, équipe) : 1) corriger le document source au wiki ; 2) corriger le fichier dans 03 Fichiers communs (sources), changer la date de version en première ligne ; 3) recopier ce fichier dans le sous-dossier de chaque projet qui l'utilise (02 Projets ; la table du § 3 dit lesquels) en remplaçant l'ancienne copie ; 4) remplacer le fichier dans « Connaissances » de chaque projet claude.ai concerné ; 5) noter la modification dans le journal. Ne jamais modifier une copie dans 02 sans passer par 03 : sinon deux projets finissent avec deux versions. Les instructions d'un projet ne changent que par Antoine M., avec un diff dans le journal. Les fiches de siège appartiennent à chacun : nouvelle version datée dans son sous-dossier, l'ancienne reste.</p>
+<h2>9. Trente jours après (Phase 5 : mise en service et mesure)</h2>
+<p>Un point par siège (15 minutes) : les routines tenues, celles abandonnées et pourquoi, une demande qui a raté reformulée. Trois mesures simples : temps de traitement des mails de la boîte de contact un jour de bureau (avant / après), nombre de relances envoyées par semaine (classeur Suivi des devis), nombre de publications par semaine. Puis ajustement des fichiers et des fiches.</p></main><footer>Document de passation remis à l'équipe, version anonymisée pour diffusion. Réalisation : Antoine Meyfroidt.</footer></body></html>

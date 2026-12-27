@@ -1,0 +1,341 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Passation — Formulaire anniversaire de kampus137.fr (17 12 2026) — version anonymisée</title><style>body{margin:0;background:#f4f6fa;color:#1b2740;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:940px;margin:0 auto;padding:36px 28px 60px;background:#fff}
+h1{font-size:28px;line-height:1.2;margin:0 0 14px}h2{font-size:20px;margin:34px 0 10px;padding-top:14px;border-top:1px solid #dde3ee}h3{font-size:16.5px;margin:22px 0 8px}
+blockquote{margin:14px 0;padding:12px 16px;background:#fff7e0;border-left:4px solid #f5b62e;font-size:14.5px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}th,td{border:1px solid #d5dcea;padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef2f8}
+code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:13px;word-break:break-word}footer{max-width:940px;margin:0 auto;padding:14px 28px 40px;font-size:12.5px;color:#5c6a85}</style></head><body><main><h1>Passation — Formulaire anniversaire de kampus137.fr (17 12 2026) — version anonymisée</h1>
+<blockquote>
+<p><strong>Version anonymisée pour diffusion.</strong> Adresses e-mail, liens, identifiants techniques, noms de collègues et de demandeurs ont été retirés ou remplacés par leur rôle ; le nom de l'éditeur du logiciel de caisse a été retiré. Les sections d'état, d'historique et de reste à faire, qui citent des demandes réelles, ont été retirées. Le reste est le document remis à l'équipe.</p>
+</blockquote>
+<p>17/12/2026 · Antoine M. (rédigée avec Claude) · Pour la personne qui devra modifier le formulaire de demande de réservation d'anniversaire, ou dépanner ce qui se passe après l'envoi. Ce document décrit le formulaire tel qu'il a été relevé dans WordPress le 17/12/2026 ; si le formulaire a changé depuis, c'est le formulaire qui fait foi. Il complète la fiche de ce dossier :</p>
+<ul>
+<li><code>Process réponse mail automatique anniversaires.docx</code> (juillet 2026) : le mail de confirmation envoyé au client par Power Automate, comment changer son texte, comment le dépanner.</li>
+</ul>
+<h2>1. L'essentiel</h2>
+<ul>
+<li>Le formulaire est le formulaire Gravity Forms n° 7 du site kampus137.fr. Il est affiché sur une seule page : kampus137.fr/formulaire-anniversaire/.</li>
+<li>Il se déroule pas à pas : chaque réponse fait apparaître la suite. Le bouton « Envoyer » n'apparaît qu'une fois les CGV cochées.</li>
+<li>Il n'encaisse rien et ne réserve rien. Il enregistre une demande, prévient l'équipe sur la boîte des anniversaires et déclenche le mail de confirmation au client. Le devis et l'acompte sont traités ensuite par l'équipe.</li>
+<li>Il n'est relié à aucun autre outil : un prix changé ici ne change rien dans le logiciel de caisse, et inversement.</li>
+<li>Avant toute modification, trois réflexes : dupliquer le formulaire, ne jamais supprimer un champ, purger le cache de la page après l'enregistrement. Le détail est au § 6.</li>
+</ul>
+<h2>2. Où se trouve quoi</h2>
+<p>Les identifiants WordPress ne sont pas dans cette fiche : demande-les à Antoine M.</p>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Où le trouver</th>
+<th>À savoir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Formulaire</td>
+<td>WordPress kampus137.fr › Formulaires › « Formulaire de demande de réservation d'un anniversaire : » (n° 7)</td>
+<td>80 champs. Gravity Forms 3.3.0</td>
+</tr>
+<tr>
+<td>Page publique</td>
+<td>kampus137.fr/formulaire-anniversaire/ (page WordPress n° 3455, éditeur de blocs)</td>
+<td>Bloc Gravity Forms, envoi sans rechargement de la page. Seule page du site qui affiche ce formulaire (61 pages contrôlées le 17/12/2026)</td>
+</tr>
+<tr>
+<td>Page affichée après l'envoi</td>
+<td>kampus137.fr/confirmation-de-demande-de-reservation-danniversaire/ (page n° 3481)</td>
+<td>Réglée dans Formulaires › n° 7 › Réglages › Confirmations (redirection)</td>
+</tr>
+<tr>
+<td>Demandes reçues</td>
+<td>Formulaires › Entrées, formulaire n° 7</td>
+<td>toutes les demandes, depuis la création du formulaire</td>
+</tr>
+<tr>
+<td>Mails envoyés</td>
+<td>Formulaires › n° 7 › Réglages › Notifications</td>
+<td>4 notifications, voir § 5</td>
+</tr>
+<tr>
+<td>Boîte de l'équipe</td>
+<td>La boîte des anniversaires (boîte partagée Microsoft 365)</td>
+<td>Reçoit les demandes et sert d'expéditeur à la confirmation</td>
+</tr>
+<tr>
+<td>Confirmation au client</td>
+<td>Power Automate, flux « Kampus — Confirmation anniversaire client »</td>
+<td>Décrit dans la fiche de juillet 2026</td>
+</tr>
+<tr>
+<td>Cache du site</td>
+<td>WP Rocket 3.24.4</td>
+<td>Garde l'ancienne version de la page tant qu'on ne la purge pas</td>
+</tr>
+<tr>
+<td>Protection anti-spam</td>
+<td>Formulaires › n° 7 › Réglages</td>
+<td>[détail retiré pour diffusion]</td>
+</tr>
+<tr>
+<td>Copie de sauvegarde</td>
+<td>Formulaires › « … anniversaire : (1) » (n° 14), inactif</td>
+<td>État du formulaire avant la modification du 17/12/2026</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Le parcours du client</h2>
+<p>Le numéro de chaque champ se lit dans l'éditeur du formulaire, en cliquant sur le champ. Ce numéro ne change jamais, même si on renomme le champ.</p>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Ce que le client remplit</th>
+<th>Champ</th>
+<th>Apparaît quand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Nombre estimatif d'enfants</td>
+<td>21</td>
+<td>Toujours</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Nombre d'activités : « 1 seule activité » ou « 2 activités »</td>
+<td>7</td>
+<td>Toujours</td>
+</tr>
+<tr>
+<td>3a</td>
+<td>1 activité : la formule, parmi 6</td>
+<td>114</td>
+<td>Champ 7 = « 1 seule activité »</td>
+</tr>
+<tr>
+<td></td>
+<td>Ligne de prix de la formule</td>
+<td>115 à 120</td>
+<td>Selon la formule choisie</td>
+</tr>
+<tr>
+<td></td>
+<td>Créneau Espace A (table réservée 2 h) : 10h00-12h00, 13h00-15h00, 13h30-15h30, 16h00-18h00, 16h30-18h30, 17h00-19h00, ou « Autre »</td>
+<td>10</td>
+<td>Formule Espace A</td>
+</tr>
+<tr>
+<td></td>
+<td>Créneau des autres espaces (1 h d'activité puis 30 min de goûter) : 10h30-12h00, 13h30-15h00, 14h00-15h30, 16h30-18h00, 17h00-18h30, 17h30-19h00, ou « Autre »</td>
+<td>11</td>
+<td>Formule Espace B, Espace C, Espace D, Espace E ou Espace F</td>
+</tr>
+<tr>
+<td>3b</td>
+<td>2 activités : la 1ère puis la 2ème, parmi 6</td>
+<td>50 et 53</td>
+<td>Champ 7 = « 2 activités »</td>
+</tr>
+<tr>
+<td></td>
+<td>Ligne de prix du duo</td>
+<td>52 à 85</td>
+<td>Selon les deux activités et leur ordre</td>
+</tr>
+<tr>
+<td></td>
+<td>Créneau (1ère activité, 30 min de goûter, 2ème activité) : 10h30-13h00, 13h00-15h30, 13h30-16h00, 16h30-19h00, ou « Autre »</td>
+<td>56</td>
+<td>Les deux activités sont choisies</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Goûter : Gâteau au chocolat, Tarte aux pommes, Tropézienne ou Pizza</td>
+<td>12</td>
+<td>Un créneau est choisi</td>
+</tr>
+<tr>
+<td></td>
+<td>2ème gâteau ou pizza (en supplément), ou « Je veux un seul gâteau »</td>
+<td>25</td>
+<td>Le goûter est choisi</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Options complémentaires : champagne des enfants, cornets de bonbons, portion de bonbons, ou « Je ne veux rien ajouter »</td>
+<td>14</td>
+<td>Le goûter est choisi</td>
+</tr>
+<tr>
+<td></td>
+<td>Ligne de prix de chaque option cochée</td>
+<td>34, 35, 125</td>
+<td>L'option est cochée</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Remarques (allergies, bonbons halal…), parent (prénom et nom), e-mail, téléphone, code postal et ville</td>
+<td>49, 89, 90, 91, 92</td>
+<td>Le goûter est choisi</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Prénom de l'enfant, date souhaitée, âge fêté</td>
+<td>94, 98, 123</td>
+<td>L'e-mail est saisi</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Accord pour être recontacté, puis CGV</td>
+<td>87, 97</td>
+<td>L'âge est saisi, puis l'accord est coché</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Bouton « Envoyer »</td>
+<td>—</td>
+<td>Les CGV sont cochées</td>
+</tr>
+</tbody>
+</table>
+<p>La date souhaitée et le créneau « Autre » sont du texte libre : le client peut y écrire ce qu'il veut. Le formulaire rappelle que les créneaux sont fixes le samedi et aménageables les mercredis et dimanches.</p>
+<p>Les règles d'affichage comparent du texte exact. Si tu changes un texte, corrige les règles qui le citent :</p>
+<table>
+<thead>
+<tr>
+<th>Si tu changes le texte de…</th>
+<th>Corrige la règle d'affichage de…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un choix du champ 7</td>
+<td>Champs 114, 50, 53, sections 51, 109 et 29, et la condition des deux mails internes (§ 5)</td>
+</tr>
+<tr>
+<td>Un choix du champ 114</td>
+<td>La ligne de prix correspondante (115 à 120), qui cite le libellé complet, prix compris. Champs 10 et 11 si le nom de l'espace en majuscules change</td>
+</tr>
+<tr>
+<td>Un choix des champs 50 ou 53</td>
+<td>Les lignes de prix des duos concernés (52 à 85)</td>
+</tr>
+<tr>
+<td>Un choix du champ 12</td>
+<td>Champ 25</td>
+</tr>
+<tr>
+<td>Une case du champ 14</td>
+<td>Champ 34, 35 ou 125</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Ce qui se passe à l'envoi</h2>
+<ol>
+<li>La demande est enregistrée dans Gravity Forms (Entrées).</li>
+<li>Le client est redirigé vers la page de confirmation.</li>
+<li>Les notifications partent :</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Notification</th>
+<th>Vers</th>
+<th>Part quand</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anniversaire une seule activité</td>
+<td>La boîte des anniversaires</td>
+<td>Champ 7 = « 1 seule activité »</td>
+<td>Fiche de la demande pour l'équipe</td>
+</tr>
+<tr>
+<td>Anniversaire 2 activités</td>
+<td>La boîte des anniversaires</td>
+<td>Champ 7 = « 2 activités »</td>
+<td>Fiche de la demande pour l'équipe</td>
+</tr>
+<tr>
+<td>AUTO — Robot confirmation client</td>
+<td>La boîte des anniversaires</td>
+<td>Toujours</td>
+<td>Mail technique, avec l'adresse du client dans l'objet. La règle Outlook « Ranger AUTO » le classe, le flux Power Automate le lit et envoie la confirmation depuis la boîte des anniversaires</td>
+</tr>
+<tr>
+<td>Votre demande de réservation d'anniversaire — Kampus 137</td>
+<td>Le client (champ 90), depuis [adresse d'un responsable]</td>
+<td>Toujours</td>
+<td>Confirmation envoyée directement par le site. Voir § 9</td>
+</tr>
+</tbody>
+</table>
+<p>Contrôle du 17/12/2026 sur une demande réelle : mail interne reçu à 14h04, mail robot à 14h04, confirmation envoyée par le flux à 14h05.</p>
+<p>Les deux mails internes partent de [adresse d'un responsable]. Ils reprennent le contact du parent, la formule ou les activités, le nombre d'enfants, le créneau, la date, les options, les remarques, le prénom et l'âge de l'enfant, le gâteau et le 2ème gâteau. Ils se terminent par trois lignes à remplir à la main : « Enfants confirmés », « BOX » et « LOGICIEL DE CAISSE ».</p>
+<p>Dans ces mails, chaque information est une balise qui désigne un champ par son numéro, par exemple <code>{Choix du goûter:12}</code>. Le texte placé avant les deux-points est décoratif : seul le numéro compte. Les options sont désignées case par case : 14.1 pour le champagne (avec 34.3 pour le nombre de bouteilles), 14.2 pour les cornets, 14.3 pour la portion.</p>
+<h2>6. Modifier le formulaire, pas à pas</h2>
+<ol>
+<li>Duplique le formulaire : dans Formulaires, survole le n° 7 et clique sur « Dupliquer ». Passe la copie en « Inactif ».</li>
+<li>Ouvre le n° 7 et fais ta modification.</li>
+<li>Si tu renommes ou retires un choix, corrige les règles d'affichage qui le citent (tableau du § 3).</li>
+<li>Clique sur « Enregistrer le formulaire ».</li>
+<li>Si tu as touché au goûter, aux options ou à un champ repris dans les mails, ouvre Réglages › Notifications et vérifie les balises des deux mails internes.</li>
+<li>Purge le cache : affiche kampus137.fr/formulaire-anniversaire/ en étant connecté à WordPress, puis, dans la barre du haut, WP Rocket › « Purger cette URL ».</li>
+<li>Ouvre la page en navigation privée et déroule les deux parcours, 1 activité et 2 activités, sans envoyer.</li>
+<li>Envoie une demande de test avec ta propre adresse. Préviens l'équipe que c'est un test, contrôle le mail interne et la confirmation reçue, puis mets la demande à la corbeille dans Entrées.</li>
+<li>Mets cette fiche à jour. Supprime la copie de sauvegarde quand le résultat est validé.</li>
+</ol>
+<p>Avec Claude : ouvre WordPress dans le navigateur, puis demande « Modifie le formulaire anniversaire d'après la passation du 17/12/2026 : [ta demande] ». Claude ne saisit pas les mots de passe : la session WordPress doit être ouverte avant. Il n'envoie pas de demande de test sans ton accord.</p>
+<h2>7. Pièges connus</h2>
+<table>
+<thead>
+<tr>
+<th>Piège</th>
+<th>Ce qu'il faut faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le libellé d'un choix sert aussi de valeur : les règles d'affichage comparent du texte exact</td>
+<td>Après avoir renommé un choix, rouvre chaque champ qui en dépend (tableau du § 3). Gravity Forms affiche un avertissement ; vérifie quand même les règles une par une</td>
+</tr>
+<tr>
+<td>Supprimer un champ supprime ses données dans toutes les demandes déjà reçues. Gravity Forms l'annonce au moment de la suppression</td>
+<td>Ne supprime pas. Passe le champ en visibilité « Administration » (onglet Avancé du champ) : il n'est plus affiché au client et l'historique est gardé</td>
+</tr>
+<tr>
+<td>Retirer une case des « Options complémentaires » renumérote les cases suivantes (14.1, 14.2…)</td>
+<td>Corrige les balises 14.x des deux mails internes. Déduction, non vérifiée sur un export : les options des anciennes demandes y seront décalées d'une colonne</td>
+</tr>
+<tr>
+<td>WP Rocket ne purge pas la page quand on enregistre le formulaire (constaté le 17/12/2026)</td>
+<td>Purge l'URL après chaque modification. Sinon les visiteurs gardent l'ancienne version</td>
+</tr>
+<tr>
+<td>Champs 24 « Pizza uniquement (en supplément) » et 33 « Pizza + gâteau » : gardés pour l'historique, en visibilité « Administration ». Leur règle d'affichage cite un choix qui n'existe plus, et c'est voulu</td>
+<td>Ne les supprime pas et ne « répare » pas leur règle : une ligne de prix risquerait de s'ajouter aux demandes sans que le client la voie. Des demandes antérieures mentionnent une pizza</td>
+</tr>
+<tr>
+<td>Un prix est écrit à plusieurs endroits (§ 4)</td>
+<td>Change-les tous, puis contrôle la ligne de prix affichée avec 10 enfants</td>
+</tr>
+<tr>
+<td>2 activités : 30 lignes de prix, une par duo et par ordre</td>
+<td>Modifie toujours les deux champs du duo</td>
+</tr>
+<tr>
+<td>L'objet du mail robot n'accepte pas les crochets, et il désigne le champ E-mail par son numéro (90)</td>
+<td>Ne change ni cet objet ni le champ E-mail sans relire la fiche de juillet 2026</td>
+</tr>
+<tr>
+<td>Le tableau « Commande » d'une demande n'est pas un devis. Pour une formule Espace A seule, le montant y est multiplié par l'âge fêté.</td>
+<td>Ne t'appuie pas sur ce total. Le client ne le voit pas : le formulaire n'affiche aucun total</td>
+</tr>
+<tr>
+<td>La date souhaitée et le créneau « Autre » sont du texte libre</td>
+<td>Relis toujours la demande avant de la saisir</td>
+</tr>
+</tbody>
+</table></main><footer>Document de passation remis à l'équipe, version anonymisée pour diffusion. Réalisation : Antoine Meyfroidt.</footer></body></html>

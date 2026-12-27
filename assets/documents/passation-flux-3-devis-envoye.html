@@ -1,0 +1,265 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fiche passation - Flux 3 devis le logiciel de caisse vers classeur (25 11 2026) — version anonymisée</title><style>body{margin:0;background:#f4f6fa;color:#1b2740;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:940px;margin:0 auto;padding:36px 28px 60px;background:#fff}
+h1{font-size:28px;line-height:1.2;margin:0 0 14px}h2{font-size:20px;margin:34px 0 10px;padding-top:14px;border-top:1px solid #dde3ee}h3{font-size:16.5px;margin:22px 0 8px}
+blockquote{margin:14px 0;padding:12px 16px;background:#fff7e0;border-left:4px solid #f5b62e;font-size:14.5px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}th,td{border:1px solid #d5dcea;padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef2f8}
+code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:13px;word-break:break-word}footer{max-width:940px;margin:0 auto;padding:14px 28px 40px;font-size:12.5px;color:#5c6a85}</style></head><body><main><h1>Fiche passation - Flux 3 devis le logiciel de caisse vers classeur (25 11 2026) — version anonymisée</h1>
+<blockquote>
+<p><strong>Version anonymisée pour diffusion.</strong> Adresses e-mail, liens, identifiants techniques, noms de collègues et de demandeurs ont été retirés ou remplacés par leur rôle ; le nom de l'éditeur du logiciel de caisse a été retiré. Les sections d'état, d'historique et de reste à faire, qui citent des demandes réelles, ont été retirées. Le reste est le document remis à l'équipe.</p>
+</blockquote>
+<p>19/11/2026, mise à jour le 26/11/2026 (après-midi) · Antoine M. · Version vérifiée : export du 26/11/2026, 10 h 16, avec le garde-fou du cas B, déposé dans ce dossier sous « Export - Flux 3 devis le logiciel de caisse vers classeur (26 11 2026).zip » · Emplacement : 03 — Vendre B2B › 07 Pilotage commercial › Maintenance flux devis (fiches et exports des flux 1 à 5) · Remplace « Fiche passation - Flux devis le logiciel de caisse vers classeur (19 11 2026).md » (archivée dans 90 — Archives › Suivi des devis — anciennes versions (2026-11))</p>
+<h2>À quoi sert le flux</h2>
+<p>Quand un devis part du logiciel de caisse, le flux retrouve la demande dans le classeur et la passe en « Devis envoyé » avec le N° de devis et la date d'envoi.</p>
+<p>C'est cette date qui déclenche les alertes R1 (J+7), R2 (J+14) et EXPIRE (60 jours), donc le récap du matin et les brouillons de relance du flux 4. Le flux n'envoie rien au client et ne modifie pas le logiciel de caisse.</p>
+<h2>Où il vit et qui le gère</h2>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nom du flux</td>
+<td><strong>Devis — le logiciel de caisse vers classeur (flux 3)</strong> (renommé le 25/11/2026 ; ancien nom : « Devis le logiciel de caisse vers classeur »)</td>
+</tr>
+<tr>
+<td>Outil</td>
+<td>Power Automate, compte d'Antoine M., interface en anglais</td>
+</tr>
+<tr>
+<td>Copropriétaires</td>
+<td>Le responsable d'exploitation, le directeur général, le chargé d'affaires</td>
+</tr>
+<tr>
+<td>Déclencheur</td>
+<td>Boîte partagée la boîte partagée des devis › Inbox, expéditeur l'adresse d'envoi du logiciel de caisse, objet contenant « Devis KAMPUS137 »</td>
+</tr>
+<tr>
+<td>Connecteurs</td>
+<td>Office 365 Outlook, Excel Online (Business)</td>
+</tr>
+<tr>
+<td>Classeur</td>
+<td>SharePoint kwiki › 03 — Vendre B2B › 07 Pilotage commercial › Suivi_Devis_K137.xlsx, table tblDevis</td>
+</tr>
+<tr>
+<td>Alertes</td>
+<td>Mail interne envoyé depuis la boîte partagée des devis vers la boîte de contact (cas C, D, E, et cas B si l'ID est vide ou en double)</td>
+</tr>
+<tr>
+<td>Mail d'échec</td>
+<td>« Échec du flux 3 — le logiciel de caisse vers classeur » à [adresse d'un responsable], [adresse d'un responsable] et [adresse d'un responsable], avec l'objet du mail le logiciel de caisse et le lien vers l'exécution</td>
+</tr>
+</tbody>
+</table>
+<p>Si le compte d'Antoine M. est désactivé, un copropriétaire doit rétablir les connexions dans le flux, sinon il s'arrête.</p>
+<h2>Ce que le flux lit</h2>
+<p>Le flux lit seulement le mail, jamais le PDF joint : pas d'outil payant (décision Antoine M., 19/11/2026).</p>
+<table>
+<thead>
+<tr>
+<th>Donnée</th>
+<th>Où dans le mail</th>
+<th>Usage dans le classeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N° de devis</td>
+<td>Objet, entre crochets : <code>O-AAMMJJ-NNNNNN</code></td>
+<td>Écrit dans N° de devis</td>
+</tr>
+<tr>
+<td>E-mail client</td>
+<td>Destinataire (To)</td>
+<td>Clé de rapprochement, non écrit (sauf ligne créée)</td>
+</tr>
+<tr>
+<td>Date d'envoi</td>
+<td>Date de réception, heure de Paris</td>
+<td>Date envoi devis, Date 1er devis si vide</td>
+</tr>
+<tr>
+<td>Nom du client</td>
+<td>Corps, balise h3 après « Client: »</td>
+<td>Structure, seulement pour une ligne créée</td>
+</tr>
+</tbody>
+</table>
+<p>Restent saisis à la main : <strong>Montant HT</strong> et <strong>Responsable</strong> (l'émetteur n'apparaît que dans le PDF, « EMIS PAR »).</p>
+<p>Le PDF porte un autre format de numéro (<code>[n° de pièce]</code>) : le classeur garde le format <code>O-…</code> de l'objet. La validité n'est pas écrite : l'alerte EXPIRE la calcule à partir de Date envoi devis.</p>
+<h2>Ce que fait le flux, cas par cas</h2>
+<p>Le flux cherche d'abord le N° de devis dans le classeur, puis l'e-mail du client. Il ne pose jamais « Remplacé » ni « Perdu » : c'est à un humain de trancher.</p>
+<table>
+<thead>
+<tr>
+<th>Cas</th>
+<th>Ce que le flux trouve</th>
+<th>Ce qu'il fait</th>
+<th>Alerte la boîte de contact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Le N° est déjà dans le classeur (devis renvoyé)</td>
+<td>Met à jour Date envoi devis, rien d'autre</td>
+<td>Non</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Une seule ligne « Nouvelle demande » avec cet e-mail</td>
+<td>Si l'ID de cette ligne est rempli et unique : écrit N°, Date envoi devis, Date 1er devis si vide, Statut « Devis envoyé », Prochaine action « Attendre retour client », Date prochaine action = envoi + 7 jours. Sinon : n'écrit rien</td>
+<td>Seulement si l'ID est vide ou en double</td>
+</tr>
+<tr>
+<td>C</td>
+<td>L'e-mail est sur une ligne Devis envoyé ou Relancé avec un autre N°</td>
+<td>N'écrit rien</td>
+<td>Oui : remplacement ou 2e événement ?</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Plusieurs lignes « Nouvelle demande » avec cet e-mail</td>
+<td>N'écrit rien</td>
+<td>Oui : quelle ligne ?</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Aucune ligne avec cet e-mail</td>
+<td>Crée une ligne en « Devis envoyé » (Date demande = date du devis, Email, N°, dates, Structure, Commentaires « Créée par flux 3 — vérifier rattachement »)</td>
+<td>Oui : vérifier ou fusionner avec une ligne existante</td>
+</tr>
+</tbody>
+</table>
+<p>Ce qu'on fait à réception d'une alerte : ouvrir le classeur, rattacher le N° à la bonne ligne à la main, passer l'ancien devis en « Remplacé » si besoin, supprimer la ligne en double (cas E).</p>
+<h2>Les actions du flux</h2>
+<p>Version vérifiée : export du 26/11/2026, 10 h 16 (différences avec l'export du 19/11 20 h 24 : l'action du cas E, le mail d'échec et le garde-fou du cas B). Interface Power Automate en anglais.</p>
+<p><strong>Réglages du déclencheur</strong> : <em>When a new email arrives in a shared mailbox (V2)</em>, la boîte partagée des devis, Inbox, From <code>l'adresse d'envoi du logiciel de caisse</code>, Subject Filter <code>Devis [enseigne]</code>, Include Attachments <code>No</code>. Settings › Concurrency control : On, degré 1 (un même devis part parfois 4 fois en 3 minutes).</p>
+<p><strong>Lecture du mail</strong></p>
+<ol>
+<li>Compose <strong>NumDevis</strong> : <code>trim(first(split(last(split(triggerOutputs()?['body/subject'],'[')),']')))</code></li>
+<li>Compose <strong>EmailClient</strong> : <code>toLower(trim(first(split(triggerOutputs()?['body/toRecipients'],';'))))</code></li>
+<li>Compose <strong>DateEnvoi</strong> : <code>formatDateTime(convertTimeZone(triggerOutputs()?['body/receivedDateTime'],'UTC','Romance Standard Time'),'yyyy-MM-dd')</code></li>
+<li>Compose <strong>DateProchaineAction</strong> : <code>addDays(outputs('DateEnvoi'),7,'yyyy-MM-dd')</code></li>
+<li>Compose <strong>Structure</strong> : <code>trim(first(split(last(split(triggerOutputs()?['body/body'],'margin-bottom:0"&gt;')),'&lt;/h3&gt;')))</code></li>
+<li><strong>Condition</strong> (AND) : NumDevis <em>starts with</em> <code>O-</code> ET <code>length(outputs('EmailClient'))</code> <em>is greater than</em> <code>0</code>. Sinon : Terminate, statut Cancelled, rien n'est écrit.</li>
+</ol>
+<p><strong>Lecture du classeur et choix du cas</strong></p>
+<ol>
+<li><strong>Lire classeur</strong> : <em>List rows present in a table</em>, Suivi_Devis_K137.xlsx, tblDevis, DateTime Format <code>ISO 8601</code>, pas de Filter Query, pagination On (5000).</li>
+<li><strong>LignesNum</strong> : <em>Filter array</em> sur Lire classeur, <code>@equals(trim(string(item()?['N° de devis'])), outputs('NumDevis'))</code></li>
+<li><strong>LignesEmail</strong> : <em>Filter array</em> sur Lire classeur, <code>@equals(toLower(trim(string(item()?['Email']))), outputs('EmailClient'))</code></li>
+<li><strong>LignesNouvelle</strong> : <em>Filter array</em> sur <strong>LignesEmail</strong>, <code>@equals(item()?['Statut'], 'Nouvelle demande')</code></li>
+<li><strong>LignesEnCours</strong> : <em>Filter array</em> sur <strong>LignesEmail</strong>, <code>@or(equals(item()?['Statut'], 'Devis envoyé'), equals(item()?['Statut'], 'Relancé'))</code></li>
+<li>Compose <strong>Cas</strong> : <code>if(greater(length(body('LignesNum')),0),'A',if(equals(length(body('LignesNouvelle')),1),'B',if(greater(length(body('LignesNouvelle')),1),'D',if(greater(length(body('LignesEnCours')),0),'C','E'))))</code></li>
+</ol>
+<p><strong>Switch sur <code>outputs('Cas')</code></strong></p>
+<table>
+<thead>
+<tr>
+<th>Case (Equals)</th>
+<th>Action</th>
+<th>Détail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><em>Update a row</em></td>
+<td>Clé N° de devis = NumDevis ; Date envoi devis seulement</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Garde-fou puis <em>Update a row 1</em></td>
+<td>Compose <strong>ID_cible</strong> = ID de la ligne trouvée ; Filter array <strong>LignesMemeID</strong> = lignes du classeur avec cet ID ; Condition <strong>ID_unique</strong> = ID non vide ET une seule ligne. Vrai → <em>Update a row 1</em>, clé ID = ID_cible, champ ID vide ; N° de devis, Date envoi devis, Date 1er devis si vide, Statut <code>Devis envoyé</code>, Prochaine action <code>Attendre retour client</code>, Date prochaine action. Faux → alerte « cas B : ID vide ou en double », rien n'est écrit</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Mail d'alerte</td>
+<td>Depuis la boîte partagée des devis vers la boîte de contact, « Le flux n'a rien écrit »</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Mail d'alerte</td>
+<td>Même mail, texte du cas D</td>
+</tr>
+<tr>
+<td>E</td>
+<td><em>Add a row into a table</em> + mail d'alerte</td>
+<td>ID vide ; Date demande = DateEnvoi, Structure, Email, N°, Date 1er devis, Date envoi devis, Statut <code>Devis envoyé</code>, Responsable <code>À attribuer</code>, Prochaine action, Date prochaine action, Commentaires « Créée par flux 3 — vérifier rattachement. Date demande = date du devis par défaut. »</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>Aucune</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Objet des alertes : <code>[Flux devis] &lt;N°&gt; à rattacher à la main (cas &lt;lettre&gt;)</code>. Pour le garde-fou du cas B : <code>[Flux devis] &lt;N°&gt; à rattacher à la main (cas B : ID vide ou en double)</code>.</p>
+<p><strong>Mail d'échec</strong> (hors du Switch, au niveau principal) : <em>Send an email (V2)</em> <strong>Mail_echec</strong>, Run after sur Switch : <em>Has failed</em>, <em>Is skipped</em>, <em>Has timed out</em>. Il part si une action échoue, y compris avant le Switch (le Switch est alors ignoré). Il ne part pas quand le flux s'arrête volontairement (Terminate, statut Cancelled). Destinataires : [adresse d'un responsable], [adresse d'un responsable], [adresse d'un responsable] ; objet « Échec du flux 3 — le logiciel de caisse vers classeur » ; corps : « Le devis le logiciel de caisse n'a pas été rattaché : le rattacher à la main dans le classeur », l'objet du mail le logiciel de caisse et le lien vers l'exécution.</p>
+<h2>Dépannage</h2>
+<p>Premier réflexe : ouvrir le lien du mail « Échec du flux 3 », ou Power Automate › Mes flux › Devis — le logiciel de caisse vers classeur (flux 3) › historique des exécutions, puis lire l'action en rouge.</p>
+<table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Cause probable</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le flux ne se déclenche plus</td>
+<td>Objet ou expéditeur changé côté le logiciel de caisse, ou copies rangées hors Inbox par une règle Outlook</td>
+<td>Comparer une copie récente aux filtres du déclencheur</td>
+</tr>
+<tr>
+<td>Exécutions annulées (Cancelled)</td>
+<td>NumDevis ne commence plus par <code>O-</code> (format d'objet modifié), ou destinataire vide</td>
+<td>Revoir l'expression NumDevis ; traiter le devis à la main</td>
+</tr>
+<tr>
+<td>EmailClient vide ou en erreur</td>
+<td>Nom interne du champ To différent</td>
+<td>Remplacer <code>body/toRecipients</code> par le contenu dynamique « To »</td>
+</tr>
+<tr>
+<td>Structure contient <code>&amp;#39;</code> ou du HTML</td>
+<td>Apostrophe encodée, ou mise en page du mail le logiciel de caisse modifiée</td>
+<td>Corriger la ligne à la main ; revoir l'expression si récurrent</td>
+</tr>
+<tr>
+<td>Tout tombe en cas E alors que la demande existe</td>
+<td>Colonne Email, Statut ou N° de devis renommée : les Filter array ne trouvent plus rien</td>
+<td>Remettre le nom d'origine, ou corriger le nom dans chaque <em>Filter array</em></td>
+</tr>
+<tr>
+<td>Trop d'alertes « aucune ligne » (cas E)</td>
+<td>Devis envoyé à une autre adresse que celle du formulaire</td>
+<td>Fusionner à la main ; renseigner la bonne adresse dans le logiciel de caisse</td>
+</tr>
+<tr>
+<td>Alerte « cas B : ID vide ou en double »</td>
+<td>ID vide : Structure ou Date demande manque (souvent une ligne saisie à la main). ID en double : deux lignes avec la même structure et la même date de demande</td>
+<td>Rattacher le devis à la main ; compléter Structure et Date demande, ou distinguer les deux lignes</td>
+</tr>
+<tr>
+<td>Connexion expirée</td>
+<td>Mot de passe changé ou compte désactivé</td>
+<td>Rétablir la connexion Outlook ou Excel dans le flux</td>
+</tr>
+</tbody>
+</table>
+<h2>Règles à ne pas casser</h2>
+<ol>
+<li>Ne pas renommer ni déplacer les colonnes N° de devis, Email, Statut, Date envoi devis, Date 1er devis, Prochaine action, Date prochaine action, Structure, Commentaires. Le flux 4 utilise aussi N° de devis comme clé anti-doublon (colonne ID de l'onglet Historique) : voir « Fiche passation - Flux 4 brouillons relance R1 (25 11 2026).md ».</li>
+<li>Ne pas renommer les statuts de la liste Paramètres : les flux 1, 3 et 4 les lisent.</li>
+<li>Ne jamais écrire dans la colonne ID (formule).</li>
+<li>Publier une nouvelle version du classeur par SharePoint › Charger › Remplacer, pour garder l'identifiant du fichier.</li>
+<li>Ne pas déplacer les copies le logiciel de caisse hors de l'Inbox de la boîte partagée des devis par une règle Outlook sans modifier le déclencheur.</li>
+<li>Ne pas renommer ID_cible, LignesMemeID ni ID_unique : leurs noms sont appelés dans les expressions.</li>
+<li>Toute modification du flux est notée dans cette fiche, avec la date et le nom, et un nouvel export est déposé dans ce dossier sous le nom « Export - Flux 3 devis le logiciel de caisse vers classeur (jj mm aaaa).zip » (l'ancien va dans 90 — Archives).</li>
+</ol></main><footer>Document de passation remis à l'équipe, version anonymisée pour diffusion. Réalisation : Antoine Meyfroidt.</footer></body></html>

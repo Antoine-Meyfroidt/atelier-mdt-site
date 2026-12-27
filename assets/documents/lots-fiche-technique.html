@@ -1,0 +1,414 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fiche technique - Demandes de lots (08 12 2026) — version anonymisée</title><style>body{margin:0;background:#f4f6fa;color:#1b2740;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:940px;margin:0 auto;padding:36px 28px 60px;background:#fff}
+h1{font-size:28px;line-height:1.2;margin:0 0 14px}h2{font-size:20px;margin:34px 0 10px;padding-top:14px;border-top:1px solid #dde3ee}h3{font-size:16.5px;margin:22px 0 8px}
+blockquote{margin:14px 0;padding:12px 16px;background:#fff7e0;border-left:4px solid #f5b62e;font-size:14.5px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}th,td{border:1px solid #d5dcea;padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef2f8}
+code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:13px;word-break:break-word}footer{max-width:940px;margin:0 auto;padding:14px 28px 40px;font-size:12.5px;color:#5c6a85}</style></head><body><main><h1>Fiche technique - Demandes de lots (08 12 2026) — version anonymisée</h1>
+<blockquote>
+<p><strong>Version anonymisée pour diffusion.</strong> Adresses e-mail, liens, identifiants techniques, noms de collègues et de demandeurs ont été retirés ou remplacés par leur rôle ; le nom de l'éditeur du logiciel de caisse a été retiré. Les sections d'état, d'historique et de reste à faire, qui citent des demandes réelles, ont été retirées. Le reste est le document remis à l'équipe.</p>
+</blockquote>
+<p>08/12/2026, mis à jour le 11/12/2026 · Antoine M. (rédigée avec Claude) · Pour la personne qui maintient ou répare l'automatisation. Le traitement quotidien des demandes est décrit dans <code>Mode opératoire - Demandes de lots (08 12 2026).md</code> (ce dossier). Remplace <code>Fiche passation - Demandes de lots (04 12 2026).md</code>, rangée dans <code>Archives/</code>.</p>
+<h2>1. Vue d'ensemble</h2>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Outil</th>
+<th>Ce qui se passe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Formulaire</td>
+<td>Gravity Forms, formulaire 10 « Demande de lots &amp; Dotations » (kampus137.fr)</td>
+<td>L'association remplit le formulaire. La notification « Transfert Make » envoie 10 champs au mailhook Make</td>
+</tr>
+<tr>
+<td>2. Mise en forme</td>
+<td>Make, scénario « Demandes de lots »</td>
+<td>Découpe les 10 champs et envoie un mail d'objet <code>[ÉTIQUETTE]</code> à la boîte partagée des lots</td>
+</tr>
+<tr>
+<td>3. Saisie</td>
+<td>Power Automate, « Liaison Formulaire - Suivi de Lots »</td>
+<td>À l'arrivée du mail, ajoute une ligne dans <code>Suivi_demande_de_lots.xlsx</code></td>
+</tr>
+<tr>
+<td>4. Décision</td>
+<td>Humain, colonne Statut du classeur</td>
+<td>Validé, Refusé ou En attente. Validation : le responsable d'exploitation, le chargé d'affaires ou Antoine M., réponse sous une semaine (décision du 11/12/2026)</td>
+</tr>
+<tr>
+<td>5. Réponse</td>
+<td>Power Automate, « Envoi automatique réponses lots », tous les jours à 9 h</td>
+<td>Mail d'acceptation + une page de 4 bons, ou mail de refus, depuis la boîte partagée des lots</td>
+</tr>
+<tr>
+<td>6. Suivi</td>
+<td>Power Automate, flux 1 « Devis — récap du matin », 9 h 30 du mercredi au dimanche</td>
+<td>Encadré « Demandes de lots &amp; dotations » : demandes sans réponse et stock de bons</td>
+</tr>
+</tbody>
+</table>
+<p>Liens :</p>
+<ul>
+<li>Make : <code>[lien]</code> (scénario), <code>[lien]</code> (file du mailhook)</li>
+<li>Power Automate, environnement <code>[environnement]</code> : flux de saisie <code>[identifiant]</code>, flux d'envoi <code>[identifiant]</code>, flux 1 <code>[identifiant]</code>. Adresse : <code>[lien]/flows/&lt;identifiant&gt;/details</code></li>
+<li>Gravity Forms : kampus137.fr › Formulaires › « Demande de lots &amp; Dotations »</li>
+</ul>
+<h2>2. Formulaire (Gravity Forms 10)</h2>
+<p>Page d'intro avec les conditions : kampus137.fr › /dotations-associations/ . Formulaire : /formulaire-de-demande-de-lots/ . Les liens donnés aux associations pointent vers la page d'intro.</p>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Détail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Champs transmis à Make, dans l'ordre</td>
+<td>structure, type de structure, <strong>date de l'événement</strong> (champ 14), ville, code postal, nom, prénom, téléphone, e-mail, raison de la demande. 10 champs</td>
+</tr>
+<tr>
+<td>Champ 14 « Date de votre événement »</td>
+<td>Obligatoire, trois cases JJ / MM / AAAA</td>
+</tr>
+<tr>
+<td>Champ 15 (HTML, masqué)</td>
+<td>Script : bloque l'envoi si l'événement a lieu dans moins de 14 jours (« Votre événement doit avoir lieu au moins 2 semaines après la date de votre demande. »). <strong>Ne pas le supprimer.</strong></td>
+</tr>
+<tr>
+<td>Champ 13 « nature de l'événement »</td>
+<td>Affiché seulement si Raison = « Autre ». <strong>Non transmis</strong> à Make (voir § 11, étape optionnelle)</td>
+</tr>
+<tr>
+<td>SIRET/RNA</td>
+<td>Supprimé le 04/12/2026</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Make, scénario « Demandes de lots »</h2>
+<p>Équipe [identifiant] (eu1), scénario [identifiant], mode « Immediately as data arrives ».</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Mailhook « Formulaire Lots » (hook [identifiant])</td>
+<td>Reçoit la notification « Transfert Make ». Si le scénario est coupé, les envois s'accumulent dans la file du mailhook</td>
+</tr>
+<tr>
+<td>2. Parse CSV</td>
+<td>Découpe le texte en <strong>exactement 10 colonnes</strong>. [détail retiré pour diffusion]</td>
+</tr>
+<tr>
+<td>9. Microsoft 365 Email</td>
+<td>Envoie le mail <code>[ÉTIQUETTE]</code> à la boîte partagée des lots avec les 10 colonnes recollées. Connexion Microsoft 365 d'Antoine M.</td>
+</tr>
+</tbody>
+</table>
+<p>Make affiche les heures en heure locale.</p>
+<p>Risques connus, <strong>non testés</strong> (hypothèses tirées des réglages du blueprint) :</p>
+<ul>
+<li>[détail retiré pour diffusion]</li>
+<li>L'option « Allow storing of incomplete executions » est désactivée (<code>dlq: false</code>) : la page « Incomplete executions » reste toujours vide, et une erreur n'y laisse aucune trace. L'historique du scénario fait foi.</li>
+<li>Pistes à décider (§ 15) : contrôler les réponses avant l'envoi à Make, ou activer le stockage des exécutions incomplètes.</li>
+</ul>
+<h2>4. Flux « Liaison Formulaire - Suivi de Lots » (saisie)</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>When a new email arrives in a shared mailbox (V2)</td>
+<td>Boîte la boîte partagée des lots, dossier Boîte de réception, objet filtré sur <code>[ÉTIQUETTE]</code></td>
+</tr>
+<tr>
+<td>Compose</td>
+<td>Découpe le mail en champs. Lit l'aperçu (<code>bodyPreview</code>) ; si l'aperçu atteint 250 caractères, lit le corps complet (l'aperçu Outlook s'arrête à 255 caractères)</td>
+</tr>
+<tr>
+<td>List rows present in a table</td>
+<td>Lit le classeur</td>
+</tr>
+<tr>
+<td>Filter array</td>
+<td>Cherche une demande <strong>déjà validée</strong> de la même structure : même e-mail <strong>ou</strong> même nom de structure, sans tenir compte des majuscules ni des espaces. Sert à remplir Derniere_Demande</td>
+</tr>
+<tr>
+<td>Add a row into a table</td>
+<td>Ajoute la ligne. Date_Evenement : JJ/MM/AAAA converti en date (écrit tel quel si le texte n'a pas cette forme). Commentaire = 11ᵉ champ du mail s'il existe (vide tant que Make en transmet 10)</td>
+</tr>
+<tr>
+<td>Alerte échec saisie demande de lots</td>
+<td>Seulement si l'ajout a échoué ou expiré : mail 🔴 à la boîte partagée des lots et Antoine M. avec les données brutes et le lien vers l'exécution</td>
+</tr>
+<tr>
+<td>Terminer</td>
+<td>Marque l'exécution en échec quand l'alerte est partie</td>
+</tr>
+</tbody>
+</table>
+<p>L'ancienne version « ARCHIVE - Liaison Formulaire - Suivi de Lots v1 (remplacé, ne pas activer) » est désactivée. La rallumer ferait saisir chaque demande deux fois.</p>
+<h2>5. Flux « Envoi automatique réponses lots » (envoi)</h2>
+<p>Tous les jours à 9 h (Romance Standard Time), depuis la boîte partagée des lots.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recurrence</td>
+<td>9 h, heure de Paris</td>
+</tr>
+<tr>
+<td>List rows present in a table</td>
+<td>Lit le classeur</td>
+</tr>
+<tr>
+<td>Apply to each (simultanéité 1)</td>
+<td>Une demande à la fois</td>
+</tr>
+<tr>
+<td>Condition (acceptations)</td>
+<td>Statut = « Validé », Mail_Envoye vide <strong>et</strong> événement pas encore passé (Date_Evenement vide, ou au moins égale à la date du jour). Une demande validée dont l'événement est passé ne part jamais et reste dans le récap « ⚠️ Événement passé »</td>
+</tr>
+<tr>
+<td>Liste_du_dossier, Bons_valides</td>
+<td>Liste <code>Bons dotations › 2 - Disponibles</code> et garde les pages valables encore plus de 30 jours (<strong>marge de 30 jours = hypothèse à valider</strong>). Pages valables jusqu'au 31/08/2027 : dernier envoi possible le 31/07/2027</td>
+</tr>
+<tr>
+<td>Stock_de_bons_disponible</td>
+<td>Pas de page valable : la demande va dans Lots_sans_stock, Mail_Envoye reste vide, nouvel essai le lendemain</td>
+</tr>
+<tr>
+<td>Bon_choisi, Obtenir le contenu</td>
+<td>Première page valable par ordre de nom, donc celle qui expire le plus tôt (le nom commence par la date de validité)</td>
+</tr>
+<tr>
+<td>Envoyer un e-mail (V2)</td>
+<td>Objet « Votre demande de lots Kampus 137 — Acceptée ! 🎉 », PDF joint « Bons Kampus 137 - <structure>.pdf »</td>
+</tr>
+<tr>
+<td>Créer un fichier, Supprimer le fichier</td>
+<td>Déplace la page dans <code>3 - Envoyés</code> sous le nom <code>ID&lt;n&gt; - &lt;nom d'origine&gt;</code></td>
+</tr>
+<tr>
+<td>Mettre à jour une ligne</td>
+<td>Mail_Envoye = Oui</td>
+</tr>
+<tr>
+<td>Incident après envoi</td>
+<td>Se déclenche quand « Mettre à jour une ligne » échoue, expire <strong>ou n'est pas lancée</strong> : donc aussi quand le mail à l'association, la copie dans <code>3 - Envoyés</code> ou la suppression de la page a échoué. Le mail 🚨 donne l'état de chaque étape et la page concernée, avec une consigne en deux cas (§ 9)</td>
+</tr>
+<tr>
+<td>Condition 1 (refus)</td>
+<td>Statut = « Refusé » et Mail_Envoye vide → mail de refus depuis la boîte partagée des lots (motif : quota mensuel ou une demande par structure et par an) → Mail_Envoye = Oui. Pas de contrôle de date. Pas d'alerte 🚨 : si la mise à jour de la ligne échoue après le refus, la boucle échoue (alerte 🔴 envoi) et le refus repartira le lendemain, sauf si l'on met Mail_Envoye = Oui à la main (le refus envoyé se voit dans Éléments envoyés de la boîte partagée des lots)</td>
+</tr>
+<tr>
+<td>Demandes_sans_bons</td>
+<td>Après la boucle : s'il y a des demandes sans bon, un mail ⚠️ « Stock de bons dotations vide » à Antoine M. et la boîte partagée des lots</td>
+</tr>
+<tr>
+<td>Échec à signaler</td>
+<td>Boucle ou alerte stock en échec : mail 🔴 « Lots — le flux d'envoi automatique a échoué le jj/mm/aaaa », puis Terminer en échec</td>
+</tr>
+</tbody>
+</table>
+<p>Comportement connu : presque chaque matin, la lecture du classeur reçoit d'abord une erreur 429 d'Excel (trop de requêtes). Power Automate réessaie seul et l'exécution réussit environ 5 minutes plus tard. Rien à faire tant qu'elle finit en « Réussi ».</p>
+<p>Copie de secours : « BACKUP Envoi reponses lots 2026-12-04 », désactivée (état du matin du 04/12, avant les corrections). Supprimable fin décembre si rien ne casse. Le flux 1 a la sienne : « BACKUP Devis recap du matin flux 1 2026-12-04 » (voir sa fiche).</p>
+<h2>6. Flux 1 « Devis — récap du matin »</h2>
+<p>Flux partagé avec les devis, 9 h 30 du mercredi au dimanche, envoyé à la boîte de contact, le responsable d'exploitation, le chargé d'affaires et Antoine M. L'encadré « Demandes de lots &amp; dotations » liste les demandes dont Mail_Envoye est vide, avec « 🎉 Événement le jj/mm/aaaa » ou, en rouge, « ⚠️ Événement passé : jj/mm/aaaa », et le stock de bons. Sa fiche : 03 — Vendre B2B › 07 Pilotage commercial › Maintenance flux devis.</p>
+<h2>7. Classeur <code>Suivi_demande_de_lots.xlsx</code></h2>
+<p>Ce dossier, feuille « Demande de lots - 2026 », table <code>Demande_de_lots</code> (en-têtes ligne 2, données à partir de la ligne 3). Les flux visent le fichier par son identifiant : le renommer ou le déplacer casse les flux.</p>
+<table>
+<thead>
+<tr>
+<th>Col.</th>
+<th>Colonne</th>
+<th>Rempli par</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>ID</td>
+<td>Formule <code>=IF(B3&lt;&gt;"",ROW()-2,"")</code> (en français : <code>=SI(B3&lt;&gt;"";LIGNE()-2;"")</code>). L'ID est la position de la ligne</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Date_Demande</td>
+<td>Flux de saisie (jour d'arrivée du mail <code>[ÉTIQUETTE]</code>)</td>
+</tr>
+<tr>
+<td>C à L</td>
+<td>Nom de la structure, Type de structure, Date_Evenement, Ville, Code postal, Nom, Prénom, Téléphone, E-mail, Raison de la demande</td>
+<td>Flux de saisie</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Statut</td>
+<td><strong>Humain</strong>, liste déroulante : <code>Validé</code>, <code>Refusé</code> ou <code>En attente</code></td>
+</tr>
+<tr>
+<td>N</td>
+<td>Mail_Envoye</td>
+<td>Flux d'envoi (« Oui »). Liste déroulante : <code>Oui</code> seulement</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Derniere_Demande</td>
+<td>Flux de saisie (dernière demande validée de la même structure)</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Delai_Jours</td>
+<td>Formule <code>=IF(OR(O3="",B3=""),"—",IFERROR(INT(B3)-INT(O3),"—"))</code>. Les « — » sous le tableau sont normaux</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>Mois_Jauge</td>
+<td>Formule <code>=IF(B3="","",TEXT(B3,"mmmm aaaa"))</code></td>
+</tr>
+<tr>
+<td>R</td>
+<td>Commentaire</td>
+<td>Flux de saisie (11ᵉ champ, vide aujourd'hui)</td>
+</tr>
+</tbody>
+</table>
+<p>Les formules sont écrites ici en anglais, telles que le fichier les enregistre. Excel en français les affiche traduites (SI, LIGNE, OU, SIERREUR, ENT, TEXTE, NB.SI.ENS, SOMME) avec des <code>;</code>.</p>
+<p>Sous le tableau, des formules anciennes restent en A9:A513, P9:P513 et Q9:Q503 (en Q avec le format <code>"MMMM YYYY"</code>, et non <code>"mmmm aaaa"</code> comme dans le tableau). Effet constaté : aucun, la ligne de test ID 7 a été ajoutée normalement en ligne 9 le 08/12 et comptée dans la jauge. Ne pas les effacer sans refaire un test.</p>
+<p>Feuille Jauge_Mensuelle : un quota mensuel de bons (cellule J2). Par mois : <code>=COUNTIFS(Demande_de_lots[Mois_Jauge],A3,Demande_de_lots[Statut],"Validé")*4</code>. Garder les références au tableau : des plages du type <code>Q$3:Q$500</code> se décalent quand on supprime une ligne (c'est arrivé le 04/12). La feuille couvre janvier 2026 → juin 2027 (lignes 3 à 20) et la ligne « TOTAL ANNUEL » additionne ces 18 mois : ajouter des mois avant juillet 2027.</p>
+<p>Listes (validation des données, posées le 08/12/2026) :</p>
+<ul>
+<li><code>M3:M2000</code> (Statut) : liste <code>Validé,Refusé,En attente</code>, alerte d'erreur <strong>bloquante</strong> « Statut non reconnu », message d'aide à la sélection de la case.</li>
+<li><code>N3:N2000</code> (Mail_Envoye) : liste <code>Oui</code>, alerte bloquante « Valeur non reconnue », message rappelant que le flux remplit la colonne et citant les deux exceptions du mode opératoire (consigne d'un mail d'incident, demande déjà traitée par un autre canal).</li>
+<li>Les lignes ajoutées par le flux de saisie tombent dans ces plages. Pas de conflit avec les flux : la saisie crée des lignes où Statut et Mail_Envoye sont vides (cases vides autorisées), et le flux d'envoi n'écrit que « Oui ».</li>
+<li>Piège Excel en ligne : dans la source d'une liste, séparer les valeurs par des <strong>virgules</strong>. Avec des points-virgules, Excel en ligne crée une seule valeur « Validé;Refusé;En attente » et refuserait « Validé ». Dans le champ Source, ne pas faire ctrl+a : ça insère une plage de cellules.</li>
+<li>Avant le 08/12, une liste « À traiter;Validé;Refusé;En attente » existait sous le tableau, sans alerte et absente des 6 lignes de demandes : elle ne bloquait rien. Remplacée.</li>
+</ul>
+<p>Mise en forme (08/12/2026, à la demande d'Antoine M.) :</p>
+<ul>
+<li>En-têtes (lignes 1 et 2) en bleu marine, texte blanc. Lignes de demandes sur fond blanc, texte noir normal (Arial 10), retour à la ligne automatique, bordures grises fines, hauteur de ligne automatique. Option « Lignes à bandes » du tableau décochée (Création de tableau), sinon une ligne sur deux apparaît en gris.</li>
+<li>Seule la colonne Statut est colorée, par une mise en forme conditionnelle sur <code>M3:M2000</code> (4 règles, dans cet ordre) : <code>Validé</code> vert <code>#5CB85C</code>, <code>Refusé</code> rouge <code>#D9534F</code>, <code>En attente</code> orange <code>#F4A623</code> (texte blanc gras pour les trois), et jaune <code>#FFFF00</code> quand la ligne a une Date_Demande mais pas de Statut, règle <code>=($B3&lt;&gt;"")*($M3="")</code>. Le jaune signale une action à faire, comme dans le suivi des devis (<code>Suivi_Devis_K137.xlsx</code>).</li>
+<li>Les lignes ajoutées par le flux de saisie reprennent le format de la dernière ligne du tableau. Avant le 08/12, cette ligne était en bleu marine, d'où des demandes entièrement bleues. Si une nouvelle ligne arrive colorée, refaire le format à partir d'une ligne blanche (pinceau de reproduction de mise en forme).</li>
+</ul>
+<p>Excel en ligne : pour saisir, double-clic sur la cellule, puis taper et Tab. Pour supprimer une ligne, clic sur le numéro de ligne, clic droit › Delete Row. Une saisie dans une colonne calculée se propage à toute la colonne.</p>
+<h2>8. Stock de bons</h2>
+<p>Dossier <code>Bons dotations</code> (ce dossier) : <code>1 - À découper</code>, <code>2 - Disponibles</code>, <code>3 - Envoyés</code>, <code>9 - Exports d'origine</code>, <code>outil</code>, <code>Journal des bons.csv</code>.</p>
+<p>Chaque mois : exporter depuis le logiciel de caisse un PDF de 10 pages × 4 bons « 1 activité achetée = 1 activité offerte » (export à voir avec le responsable d'exploitation), le déposer dans <code>1 - À découper</code>, double-cliquer sur <code>Découper les bons.cmd</code>. L'outil (<code>outil/Decouper-bons.ps1</code>, PowerShell 5.1, moteurs PDF et OCR de Windows) tourne <strong>sur un PC Windows, depuis le dossier synchronisé</strong> : un double-clic depuis SharePoint dans le navigateur ne fait rien. Il crée une page par fichier dans <code>2 - Disponibles</code>, avec la date de validité en tête du nom (<code>Bons_2027-08-31_20261204-1251_p01.pdf</code>), lue sur le bon par l'OCR (il la demande s'il ne la lit pas), range l'export dans <code>9 - Exports d'origine</code> et complète <code>Journal des bons.csv</code>.</p>
+<h2>9. Mails d'alerte</h2>
+<table>
+<thead>
+<tr>
+<th>Mail</th>
+<th>Envoyé par</th>
+<th>Destinataires</th>
+<th>Que faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴 Lots — une demande n'a pas pu être enregistrée dans le suivi</td>
+<td>Flux de saisie</td>
+<td>La boîte partagée des lots, Antoine M.</td>
+<td>Ajouter la ligne à la main avec les données du mail (première ligne vide sous le tableau, à partir de la colonne B, sans toucher A, P et Q ; Derniere_Demande à chercher soi-même), puis ouvrir l'exécution (lien dans le mail)</td>
+</tr>
+<tr>
+<td>⚠️ Stock de bons dotations vide — N demande(s) de lots en attente</td>
+<td>Flux d'envoi</td>
+<td>Antoine M., la boîte partagée des lots</td>
+<td>Export le logiciel de caisse + « Découper les bons » (§ 8). Les demandes partent le lendemain 9 h</td>
+</tr>
+<tr>
+<td>🚨 Lots — incident sur la demande ID n</td>
+<td>Flux d'envoi</td>
+<td>La boîte partagée des lots, Antoine M.</td>
+<td>Lire l'état des étapes dans le mail. Si « Mail à la structure » = Succeeded : avant le lendemain 9 h, Mail_Envoye = Oui à la main, puis vérifier que la page citée n'est plus dans <code>2 - Disponibles</code> (sinon la déplacer dans <code>3 - Envoyés</code>, renommée <code>ID&lt;n&gt; - &lt;nom d'origine&gt;</code>). Sinon : rien à faire, nouvel essai le lendemain 9 h</td>
+</tr>
+<tr>
+<td>🔴 Lots — le flux d'envoi automatique a échoué le jj/mm/aaaa</td>
+<td>Flux d'envoi</td>
+<td>Antoine M., la boîte partagée des lots</td>
+<td>Ouvrir l'exécution. Causes fréquentes : classeur verrouillé, colonne renommée, connexion à reconnecter. Les demandes non traitées repartent le lendemain. Attention : un refus déjà envoyé dont la ligne n'a pas été mise à jour repart aussi (§ 5, Condition 1)</td>
+</tr>
+</tbody>
+</table>
+<p>Aucune alerte Kampus 137 ne part quand Make désactive le scénario. Signe à surveiller : plus aucune demande dans le classeur ni dans le récap pendant plusieurs jours.</p>
+<h2>10. Règles à ne pas casser</h2>
+<ul>
+<li>Formulaire, Make et flux de saisie vont ensemble. Pour changer l'ordre ou le nombre de champs de la notification « Transfert Make », modifier dans cet ordre : d'abord le Parse CSV et le corps du mail dans Make, puis l'action Compose du flux de saisie (positions 0 à 9), et la notification en dernier.</li>
+<li>Ne pas renommer ni déplacer <code>Suivi_demande_de_lots.xlsx</code> ni la table <code>Demande_de_lots</code>, et ne renommer <strong>aucune</strong> colonne de la table : les flux les lisent et les écrivent par leur nom.</li>
+<li>Ne pas retirer les listes des colonnes Statut et Mail_Envoye (§ 7) : le flux d'envoi compare le texte exact « Validé » / « Refusé ».</li>
+<li>Ne pas trier le tableau ni supprimer de ligne sans raison : les ID se renumérotent, et les fichiers de <code>3 - Envoyés</code> portent l'ID du jour de l'envoi.</li>
+<li>Ne pas renommer les dossiers <code>2 - Disponibles</code> et <code>3 - Envoyés</code>, ni changer le format des noms de pages de bons (la date de validité y est lue).</li>
+<li>Ne pas renommer les actions citées dans les expressions (Apply_to_each, Bon_choisi, Bons_valides, Liste_du_dossier, Demandes_sans_bons, Compose, Add_a_row_into_a_table…).</li>
+<li>Ne pas rallumer l'ancien flux « ARCHIVE - Liaison Formulaire - Suivi de Lots v1 (remplacé, ne pas activer) » ni la copie « BACKUP Envoi reponses lots 2026-12-04 » : doublons de saisie ou d'envoi.</li>
+<li>Ne jamais envoyer à Make une notification qui n'a pas exactement 10 champs : le scénario se coupe.</li>
+</ul>
+<h2>11. Pannes connues et dépannage</h2>
+<h3>Make se coupe (aucune demande n'arrive)</h3>
+<p>Cause du 04/12/2026 à 18 h 22 : une notification de test à 11 champs a fait échouer le Parse CSV (« Number of columns on line 3 does not match header »). Make a désactivé le scénario ; les 6 envois suivants sont restés en file jusqu'au 08/12.</p>
+<ol>
+<li>Make › scénario « Demandes de lots » › Historique : lire l'erreur.</li>
+<li>Menu Webhooks › « Formulaire Lots » › file : supprimer les envois de test, sinon ils arrivent dans le classeur.</li>
+<li>Corriger la cause, puis remettre le scénario sur ON en choisissant <strong>« Process old data »</strong> (traite la file). « Delete old data » vide la file : les demandes sont perdues.</li>
+<li>Vérifier que la file est vide et que l'historique du scénario ne montre pas de nouvelle erreur. La page des exécutions incomplètes (<code>…/scenarios [identifiant]/dlq</code>) reste vide quoi qu'il arrive : l'option est désactivée (§ 3).</li>
+<li>Les lignes récupérées portent la date de la relance dans Date_Demande.</li>
+</ol>
+<p>Erreur 429 « MailboxConcurrency » au moment de la relance (trop de mails envoyés en même temps à Microsoft 365) : Make réessaie seul. <strong>Ne pas faire « Replay run » en plus</strong> : le 08/12, ça a créé 2 lignes en double (supprimées) et 2 mails en double dans la boîte partagée des lots.</p>
+<h3>Le flux de saisie échoue</h3>
+<p>Alerte 🔴 saisie. Ajouter la ligne à la main, puis lire l'exécution : connexion Outlook ou Excel expirée, classeur verrouillé, mail au format inattendu.</p>
+<h3>Le flux d'envoi échoue</h3>
+<p>Alerte 🔴 envoi. Les demandes non traitées gardent Mail_Envoye vide et repartent le lendemain. Pour relancer tout de suite : page du flux › Run › « Run flow ». Ne jamais remettre Mail_Envoye à vide sur une ligne déjà partie : l'association recevrait une deuxième page.</p>
+<h3>Étape optionnelle : transmettre la nature de l'événement (champ 13)</h3>
+<p>Dans cet ordre : dans Make, passer le Parse CSV de 10 à 11 colonnes et compléter le corps du mail ; ensuite seulement, compléter la fin de la notification « Transfert Make ». Le flux de saisie lit déjà ce 11ᵉ champ et le met dans Commentaire.</p>
+<h2>12. Exports et restauration</h2>
+<p>Exports du 08/12/2026 dans <code>Exports des flux (08 12 2026)/</code> (ce dossier) :</p>
+<table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Power Automate - Liaison Formulaire - Suivi de Lots (export 08 12 2026).zip</code></td>
+<td>Flux de saisie, package</td>
+</tr>
+<tr>
+<td><code>Power Automate - Envoi automatique réponses lots (export 08 12 2026).zip</code></td>
+<td>Flux d'envoi, package</td>
+</tr>
+<tr>
+<td><code>Make - Demandes de lots (blueprint 08 12 2026).json</code></td>
+<td>Scénario Make (blueprint)</td>
+</tr>
+</tbody>
+</table>
+<p>Les exports ne contiennent pas les mots de passe : il faut resélectionner les connexions à l'import. Le flux 1 a sa propre fiche et n'est pas exporté ici.</p>
+<p>Exporter à nouveau :</p>
+<ul>
+<li>Power Automate : page de détails du flux › Export › Package (.zip) (ou <code>…/flows/&lt;identifiant&gt;/export</code>), remplir Name et Description, puis Export : le .zip se télécharge.</li>
+<li>Make : ouvrir le scénario en édition › menu ⋮ en haut à droite › Export blueprint.</li>
+</ul>
+<p>Restaurer (procédures standard, <strong>pas testées le 08/12</strong>) :</p>
+<ul>
+<li>Power Automate : My flows › Import › Import Package (Legacy) › choisir le .zip › réglage du flux : « Update » (remplace le flux existant) ou « Create as new » (nouvelle copie) › choisir les connexions (« Select during import ») : Outlook et Excel Online pour le flux de saisie, Outlook, Excel Online et SharePoint pour le flux d'envoi › Import. Une copie créée en plus de l'original doit rester désactivée, sinon doublons.</li>
+<li>Make : ouvrir le scénario en édition › ⋮ › Import blueprint › choisir le .json › vérifier le mailhook et la connexion Microsoft 365 › Enregistrer.</li>
+</ul>
+<p>Refaire un export après chaque modification d'un flux ou du scénario, daté dans le nom.</p></main><footer>Document de passation remis à l'équipe, version anonymisée pour diffusion. Réalisation : Antoine Meyfroidt.</footer></body></html>

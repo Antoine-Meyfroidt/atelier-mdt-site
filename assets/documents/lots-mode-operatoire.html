@@ -1,0 +1,164 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Mode opératoire - Demandes de lots (08 12 2026) — version anonymisée</title><style>body{margin:0;background:#f4f6fa;color:#1b2740;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:940px;margin:0 auto;padding:36px 28px 60px;background:#fff}
+h1{font-size:28px;line-height:1.2;margin:0 0 14px}h2{font-size:20px;margin:34px 0 10px;padding-top:14px;border-top:1px solid #dde3ee}h3{font-size:16.5px;margin:22px 0 8px}
+blockquote{margin:14px 0;padding:12px 16px;background:#fff7e0;border-left:4px solid #f5b62e;font-size:14.5px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}th,td{border:1px solid #d5dcea;padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef2f8}
+code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:13px;word-break:break-word}footer{max-width:940px;margin:0 auto;padding:14px 28px 40px;font-size:12.5px;color:#5c6a85}</style></head><body><main><h1>Mode opératoire - Demandes de lots (08 12 2026) — version anonymisée</h1>
+<blockquote>
+<p><strong>Version anonymisée pour diffusion.</strong> Adresses e-mail, liens, identifiants techniques, noms de collègues et de demandeurs ont été retirés ou remplacés par leur rôle ; le nom de l'éditeur du logiciel de caisse a été retiré. Les sections d'état, d'historique et de reste à faire, qui citent des demandes réelles, ont été retirées. Le reste est le document remis à l'équipe.</p>
+</blockquote>
+<p>08/12/2026, mis à jour le 15/12/2026 · Antoine M. (rédigé avec Claude) · Pour la personne qui traite les demandes de lots au quotidien. Aucune connaissance technique n'est nécessaire. Pour réparer ou modifier l'automatisation, voir <code>Fiche technique - Demandes de lots (08 12 2026).md</code> (ce dossier).</p>
+<p>Qui valide les demandes : <strong>Le responsable d'exploitation, le chargé d'affaires ou Antoine M.</strong>, selon qui est disponible. Objectif : une réponse sous une semaine. Le mail part le lendemain du statut à 9 h : mettre le statut au plus tard 6 jours après la demande.</p>
+<h2>1. En bref</h2>
+<p>Les associations, écoles et CSE demandent des lots sur kampus137.fr. Chaque demande arrive toute seule dans le classeur <code>Suivi_demande_de_lots.xlsx</code> (ce dossier). Ton seul travail : <strong>décider, dans la colonne Statut, si la demande est validée ou refusée</strong>. Le reste part tout seul : le mail de réponse et, si c'est validé, une page de 4 bons en PDF.</p>
+<h2>2. Le parcours d'une demande</h2>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Qui</th>
+<th>Ce qui se passe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Formulaire</td>
+<td>L'association</td>
+<td>Elle lit les conditions sur kampus137.fr › /dotations-associations/ puis remplit le formulaire. Son événement doit avoir lieu <strong>au moins 2 semaines plus tard</strong>, sinon le formulaire refuse l'envoi</td>
+</tr>
+<tr>
+<td>2. Classeur</td>
+<td>Automatique</td>
+<td>Quelques minutes après, une ligne apparaît dans le classeur, Statut et Mail_Envoye vides</td>
+</tr>
+<tr>
+<td>3. Récap du matin</td>
+<td>Automatique</td>
+<td>Au récap de 9 h 30 suivant, la demande apparaît dans l'encadré « Demandes de lots &amp; dotations », avec le stock de bons. Le récap part du mercredi au dimanche : une demande arrivée le dimanche y apparaît le mercredi. Elle y reste tant qu'aucune réponse n'est partie</td>
+</tr>
+<tr>
+<td>4. Décision</td>
+<td><strong>Toi</strong></td>
+<td>Tu ouvres le classeur et tu mets le Statut : Validé, Refusé ou En attente</td>
+</tr>
+<tr>
+<td>5. Réponse</td>
+<td>Automatique</td>
+<td>Au passage suivant de 9 h (tous les jours), le mail part depuis la boîte partagée des lots. Validé : mail d'acceptation + page de 4 bons. Refusé : mail de refus. La colonne Mail_Envoye passe à « Oui »</td>
+</tr>
+</tbody>
+</table>
+<p>Exemple : tu valides un lundi à 15 h, la réponse part le mardi à 9 h. Tu valides un mardi à 8 h 30, elle part le jour même à 9 h.</p>
+<h2>3. Décider</h2>
+<p>Ouvre <code>Suivi_demande_de_lots.xlsx</code> et regarde la ligne :</p>
+<table>
+<thead>
+<tr>
+<th>Colonne</th>
+<th>À regarder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nom de la structure, Type de structure, Ville</td>
+<td>Qui demande</td>
+</tr>
+<tr>
+<td><strong>Date_Evenement</strong></td>
+<td>Si la date est passée, les bons ne partiront pas même si tu valides. Le mail de refus cite le quota mensuel ou la règle d'une demande par an, pas la date : demande à Antoine M. quoi faire (règle pas encore fixée). Si elle est très proche, les bons risquent d'arriver trop tard</td>
+</tr>
+<tr>
+<td>Raison de la demande</td>
+<td>Tombola / loto, kermesse, tournoi, récompense de bénévoles, autre</td>
+</tr>
+<tr>
+<td>Derniere_Demande, Delai_Jours</td>
+<td>Remplies si la même structure (même e-mail ou même nom) a déjà eu une demande validée. Elles servent à repérer une structure qui redemande dans l'année</td>
+</tr>
+<tr>
+<td>Feuille <strong>Jauge_Mensuelle</strong></td>
+<td>Un quota mensuel de bons, par pages de 4 bons. Le mois compté est celui de la demande.</td>
+</tr>
+</tbody>
+</table>
+<p>Règles connues, reprises dans le mail de refus : <strong>une seule demande par structure et par an</strong>, et <strong>un quota mensuel</strong>. Les autres critères (types de structures, distance, nature de l'événement…) ne sont écrits nulle part : à fixer par la personne qui valide.</p>
+<h2>4. Mettre le Statut</h2>
+<p>Dans le classeur (Excel en ligne), clique dans la case Statut de la ligne, puis sur la petite flèche à droite de la case, et <strong>choisis dans la liste</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Statut</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Validé</code> (avec l'accent)</td>
+<td>Au prochain 9 h : mail d'acceptation + une page de 4 bons « 1 activité achetée = 1 activité offerte » (selon l'activité)</td>
+</tr>
+<tr>
+<td><code>Refusé</code> (avec l'accent)</td>
+<td>Au prochain 9 h : mail de refus (motif : quota mensuel atteint ou une seule demande par structure et par an)</td>
+</tr>
+<tr>
+<td><code>En attente</code></td>
+<td>Rien ne part. La demande reste dans le récap</td>
+</tr>
+</tbody>
+</table>
+<p>Depuis le 08/12/2026, la colonne n'accepte que ces trois valeurs : une autre saisie (« valide », « OK »…) est refusée par Excel avec un message « Statut non reconnu ». Choisis alors « Annuler » et reprends la liste. Pour retirer un statut mis par erreur : sélectionne la case et appuie sur Suppr, avant le passage de 9 h.</p>
+<p>La case Statut change de couleur toute seule : <strong>jaune = demande à traiter</strong> (pas encore de statut), vert = Validé, rouge = Refusé, orange = En attente. Le reste du classeur reste blanc.</p>
+<h2>5. À faire</h2>
+<ul>
+<li>Lire l'encadré lots du récap de 9 h 30 et traiter les demandes dans la semaine : les associations ont prévu leur événement 2 semaines à l'avance au minimum. Le récap part à la boîte de contact, le responsable d'exploitation, le chargé d'affaires et Antoine M. ; les mails d'alerte vont à la boîte partagée des lots et Antoine M. Si tu n'es dans aucun de ces envois, demande à Antoine M. de t'ajouter ou de te donner accès à la boîte partagée des lots.</li>
+<li>Vérifier la date de l'événement avant de valider.</li>
+<li>Refuser franchement plutôt que laisser traîner : un refus part avec un mail poli.</li>
+<li>Fermer le classeur une fois le Statut mis.</li>
+<li>Pour une demande reçue <strong>par mail, téléphone ou réseaux sociaux</strong> : ne pas la saisir dans le classeur, répondre avec le modèle « Réponse lots » (modèle 1 de <code>Modèles de mails - Demandes de lots (04 12 2026).md</code>, ce dossier), installé comme signature dans Outlook : Répondre › Insérer › Signature › « Réponse lots ». Il renvoie vers le formulaire.</li>
+<li>Si un mail d'alerte arrive (§ 7), suivre la consigne du tableau.</li>
+<li>Demande en double (la même structure sur deux lignes) : ne supprime pas de ligne et ne mets pas Refusé sur l'une des deux sans l'avis d'Antoine M. Refusé enverrait un refus à une association peut-être déjà validée sur l'autre ligne. La règle n'est pas encore fixée.</li>
+</ul>
+<h2>6. À ne pas faire</h2>
+<ul>
+<li><strong>Ne pas remplir Mail_Envoye à la main.</strong> « Oui » bloque tout envoi. Seules exceptions : la consigne d'un mail 🚨, ou une demande déjà traitée par un autre canal. La colonne n'accepte que « Oui » (liste).</li>
+<li><strong>Ne pas trier le tableau ni supprimer de ligne.</strong> Le numéro (ID) d'une demande est sa position : supprimer ou trier renumérote tout.</li>
+<li>Ne pas renommer ni déplacer le classeur, ses colonnes, ni les dossiers <code>Bons dotations › 2 - Disponibles</code> et <code>3 - Envoyés</code>.</li>
+<li>Ne pas toucher aux formules (colonnes ID, Delai_Jours et Mois_Jauge, feuille Jauge_Mensuelle) ni aux listes des colonnes Statut et Mail_Envoye.</li>
+<li>Ne pas garder le classeur ouvert en modification vers 9 h : le flux d'envoi écrit dedans à ce moment-là.</li>
+<li>Ne pas envoyer de bons à la main pour une demande du formulaire : le flux l'aurait fait aussi, l'association en recevrait deux fois.</li>
+<li>Ne pas modifier le formulaire, Make ou les flux Power Automate sans la personne qui maintient l'automatisation : une notification de test à 11 champs envoyée à Make a suffi à tout couper du 04 au 08/12/2026.</li>
+</ul>
+<h2>7. Les mails d'alerte</h2>
+<p>Ils arrivent sur la boîte partagée des lots et chez Antoine M.</p>
+<table>
+<thead>
+<tr>
+<th>Mail</th>
+<th>Que faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴 Lots — une demande n'a pas pu être enregistrée dans le suivi</td>
+<td>Ajouter la ligne à la main : taper les données du mail dans la première ligne vide sous le tableau, à partir de la colonne B (Date_Demande). Le tableau doit s'agrandir tout seul et l'ID apparaître en colonne A ; sinon, s'arrêter et prévenir Antoine M. Ne rien écrire dans les colonnes A, P et Q. Derniere_Demande reste vide : regarder soi-même si la structure a déjà eu une demande validée. Puis prévenir Antoine M.</td>
+</tr>
+<tr>
+<td>⚠️ Stock de bons dotations vide</td>
+<td>Plus de page de bons valable. Faire l'export du logiciel de caisse du mois et lancer « Découper les bons » (§ 8). Les demandes validées partent le lendemain à 9 h</td>
+</tr>
+<tr>
+<td>🚨 Lots — incident sur la demande ID n</td>
+<td>Le mail détaille l'état de chaque étape. <strong>Si « Mail à la structure » est en Succeeded</strong> (le mail est parti) : avant le lendemain 9 h, mettre « Oui » dans Mail_Envoye de cette ligne, puis vérifier que la page de bons citée n'est plus dans <code>2 - Disponibles</code> ; si elle y est encore, la déplacer dans <code>3 - Envoyés</code>. Sans cela, l'association recevrait une deuxième page, ou la même page partirait chez une autre association. <strong>Sinon</strong> (le mail n'est pas parti) : ne rien faire, le flux réessaie le lendemain à 9 h. Dans le doute, prévenir Antoine M.</td>
+</tr>
+<tr>
+<td>🔴 Lots — le flux d'envoi automatique a échoué</td>
+<td>Prévenir Antoine M. Les demandes non traitées repartent seules le lendemain</td>
+</tr>
+</tbody>
+</table>
+<p>Autre signe de panne : <strong>plus aucune demande n'arrive</strong> depuis plusieurs jours alors que la saison est active. Prévenir Antoine M. (voir la fiche technique, § 11 « Make se coupe »).</p>
+<h2>8. Le stock de bons</h2>
+<p>Une fois par mois : exporter depuis le logiciel de caisse un PDF de 10 pages × 4 bons « 1 activité achetée = 1 activité offerte » (l'export n'est pas décrit ici : voir avec le responsable d'exploitation), le déposer dans <code>Bons dotations › 1 - À découper</code>, puis double-cliquer sur <code>Découper les bons.cmd</code>. Ce double-clic se fait <strong>dans l'Explorateur de fichiers d'un PC Windows où le kwiki est synchronisé</strong>, pas depuis SharePoint dans le navigateur : l'outil tourne sur le PC. Il range une page par fichier dans <code>2 - Disponibles</code>. Une page envoyée passe toute seule dans <code>3 - Envoyés</code>.</p>
+<p>L'aval du responsable d'exploitation sur ces bons (validité, scan en caisse) est en attente au 08/12/2026.</p>
+<h2>9. Contact</h2>
+<p>Maintenance de l'automatisation (formulaire, Make, Power Automate, classeur) : Antoine M. Tout ce qui touche au logiciel de caisse (bons, validité, scan en caisse) : le responsable d'exploitation</p></main><footer>Document de passation remis à l'équipe, version anonymisée pour diffusion. Réalisation : Antoine Meyfroidt.</footer></body></html>
