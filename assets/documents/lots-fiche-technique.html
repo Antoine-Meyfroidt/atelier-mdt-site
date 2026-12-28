@@ -3,9 +3,10 @@ main{max-width:940px;margin:0 auto;padding:36px 28px 60px;background:#fff}
 h1{font-size:28px;line-height:1.2;margin:0 0 14px}h2{font-size:20px;margin:34px 0 10px;padding-top:14px;border-top:1px solid #dde3ee}h3{font-size:16.5px;margin:22px 0 8px}
 blockquote{margin:14px 0;padding:12px 16px;background:#fff7e0;border-left:4px solid #f5b62e;font-size:14.5px}
 table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}th,td{border:1px solid #d5dcea;padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef2f8}
-code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:13px;word-break:break-word}footer{max-width:940px;margin:0 auto;padding:14px 28px 40px;font-size:12.5px;color:#5c6a85}</style></head><body><main><h1>Fiche technique - Demandes de lots (08 12 2026) — version anonymisée</h1>
+code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:13px;word-break:break-word}
+@media(max-width:720px){main{padding:26px 16px 48px}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}footer{max-width:940px;margin:0 auto;padding:14px 28px 40px;font-size:12.5px;color:#5c6a85}</style></head><body><main><h1>Fiche technique - Demandes de lots (08 12 2026) — version anonymisée</h1>
 <blockquote>
-<p><strong>Version anonymisée pour diffusion.</strong> Adresses e-mail, liens, identifiants techniques, noms de collègues et de demandeurs ont été retirés ou remplacés par leur rôle ; le nom de l'éditeur du logiciel de caisse a été retiré. Les sections d'état, d'historique et de reste à faire, qui citent des demandes réelles, ont été retirées. Le reste est le document remis à l'équipe.</p>
+<p><strong>Version anonymisée pour diffusion.</strong> Adresses e-mail, liens, identifiants et numéros techniques, emplacements de dossiers, noms de collègues, de demandeurs et de la marque B2B ont été retirés ou remplacés par leur rôle ; le nom de l'éditeur du logiciel de caisse a été retiré. Les sections d'état, d'historique et de reste à faire, qui citent des demandes réelles, ont été retirées. Le reste est le document remis à l'équipe.</p>
 </blockquote>
 <p>08/12/2026, mis à jour le 11/12/2026 · Antoine M. (rédigée avec Claude) · Pour la personne qui maintient ou répare l'automatisation. Le traitement quotidien des demandes est décrit dans <code>Mode opératoire - Demandes de lots (08 12 2026).md</code> (ce dossier). Remplace <code>Fiche passation - Demandes de lots (04 12 2026).md</code>, rangée dans <code>Archives/</code>.</p>
 <h2>1. Vue d'ensemble</h2>
@@ -20,7 +21,7 @@ code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:13px;word-br
 <tbody>
 <tr>
 <td>1. Formulaire</td>
-<td>Gravity Forms, formulaire 10 « Demande de lots &amp; Dotations » (kampus137.fr)</td>
+<td>Gravity Forms, formulaire « Demande de lots &amp; Dotations » (kampus137.fr)</td>
 <td>L'association remplit le formulaire. La notification « Transfert Make » envoie 10 champs au mailhook Make</td>
 </tr>
 <tr>
@@ -56,8 +57,8 @@ code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:13px;word-br
 <li>Power Automate, environnement <code>[environnement]</code> : flux de saisie <code>[identifiant]</code>, flux d'envoi <code>[identifiant]</code>, flux 1 <code>[identifiant]</code>. Adresse : <code>[lien]/flows/&lt;identifiant&gt;/details</code></li>
 <li>Gravity Forms : kampus137.fr › Formulaires › « Demande de lots &amp; Dotations »</li>
 </ul>
-<h2>2. Formulaire (Gravity Forms 10)</h2>
-<p>Page d'intro avec les conditions : kampus137.fr › /dotations-associations/ . Formulaire : /formulaire-de-demande-de-lots/ . Les liens donnés aux associations pointent vers la page d'intro.</p>
+<h2>2. Formulaire (Gravity Forms)</h2>
+<p>Une page d'intro avec les conditions, puis la page du formulaire : [liens]. Les liens donnés aux associations pointent vers la page d'intro.</p>
 <table>
 <thead>
 <tr>
@@ -230,7 +231,7 @@ code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:13px;word-br
 <p>Comportement connu : presque chaque matin, la lecture du classeur reçoit d'abord une erreur 429 d'Excel (trop de requêtes). Power Automate réessaie seul et l'exécution réussit environ 5 minutes plus tard. Rien à faire tant qu'elle finit en « Réussi ».</p>
 <p>Copie de secours : « BACKUP Envoi reponses lots 2026-12-04 », désactivée (état du matin du 04/12, avant les corrections). Supprimable fin décembre si rien ne casse. Le flux 1 a la sienne : « BACKUP Devis recap du matin flux 1 2026-12-04 » (voir sa fiche).</p>
 <h2>6. Flux 1 « Devis — récap du matin »</h2>
-<p>Flux partagé avec les devis, 9 h 30 du mercredi au dimanche, envoyé à la boîte de contact, le responsable d'exploitation, le chargé d'affaires et Antoine M. L'encadré « Demandes de lots &amp; dotations » liste les demandes dont Mail_Envoye est vide, avec « 🎉 Événement le jj/mm/aaaa » ou, en rouge, « ⚠️ Événement passé : jj/mm/aaaa », et le stock de bons. Sa fiche : 03 — Vendre B2B › 07 Pilotage commercial › Maintenance flux devis.</p>
+<p>Flux partagé avec les devis, 9 h 30 du mercredi au dimanche, envoyé à la boîte de contact, le responsable d'exploitation, le chargé d'affaires et Antoine M. L'encadré « Demandes de lots &amp; dotations » liste les demandes dont Mail_Envoye est vide, avec « 🎉 Événement le jj/mm/aaaa » ou, en rouge, « ⚠️ Événement passé : jj/mm/aaaa », et le stock de bons. Sa fiche : [dossier du wiki].</p>
 <h2>7. Classeur <code>Suivi_demande_de_lots.xlsx</code></h2>
 <p>Ce dossier, feuille « Demande de lots - 2026 », table <code>Demande_de_lots</code> (en-têtes ligne 2, données à partir de la ligne 3). Les flux visent le fichier par son identifiant : le renommer ou le déplacer casse les flux.</p>
 <table>
@@ -291,7 +292,7 @@ code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:13px;word-br
 </table>
 <p>Les formules sont écrites ici en anglais, telles que le fichier les enregistre. Excel en français les affiche traduites (SI, LIGNE, OU, SIERREUR, ENT, TEXTE, NB.SI.ENS, SOMME) avec des <code>;</code>.</p>
 <p>Sous le tableau, des formules anciennes restent en A9:A513, P9:P513 et Q9:Q503 (en Q avec le format <code>"MMMM YYYY"</code>, et non <code>"mmmm aaaa"</code> comme dans le tableau). Effet constaté : aucun, la ligne de test ID 7 a été ajoutée normalement en ligne 9 le 08/12 et comptée dans la jauge. Ne pas les effacer sans refaire un test.</p>
-<p>Feuille Jauge_Mensuelle : un quota mensuel de bons (cellule J2). Par mois : <code>=COUNTIFS(Demande_de_lots[Mois_Jauge],A3,Demande_de_lots[Statut],"Validé")*4</code>. Garder les références au tableau : des plages du type <code>Q$3:Q$500</code> se décalent quand on supprime une ligne (c'est arrivé le 04/12). La feuille couvre janvier 2026 → juin 2027 (lignes 3 à 20) et la ligne « TOTAL ANNUEL » additionne ces 18 mois : ajouter des mois avant juillet 2027.</p>
+<p>Feuille Jauge_Mensuelle : un quota mensuel de bons (cellule J2). Par mois : <code>=COUNTIFS(Demande_de_lots[Mois_Jauge],A3,Demande_de_lots[Statut],"Validé")*4</code>. Garder les références au tableau : des plages du type <code>Q$3:Q$500</code> se décalent quand on supprime une ligne. La feuille couvre janvier 2026 → juin 2027 (lignes 3 à 20) et la ligne « TOTAL ANNUEL » additionne ces 18 mois : ajouter des mois avant juillet 2027.</p>
 <p>Listes (validation des données, posées le 08/12/2026) :</p>
 <ul>
 <li><code>M3:M2000</code> (Statut) : liste <code>Validé,Refusé,En attente</code>, alerte d'erreur <strong>bloquante</strong> « Statut non reconnu », message d'aide à la sélection de la case.</li>
@@ -303,13 +304,13 @@ code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:13px;word-br
 <p>Mise en forme (08/12/2026, à la demande d'Antoine M.) :</p>
 <ul>
 <li>En-têtes (lignes 1 et 2) en bleu marine, texte blanc. Lignes de demandes sur fond blanc, texte noir normal (Arial 10), retour à la ligne automatique, bordures grises fines, hauteur de ligne automatique. Option « Lignes à bandes » du tableau décochée (Création de tableau), sinon une ligne sur deux apparaît en gris.</li>
-<li>Seule la colonne Statut est colorée, par une mise en forme conditionnelle sur <code>M3:M2000</code> (4 règles, dans cet ordre) : <code>Validé</code> vert <code>#5CB85C</code>, <code>Refusé</code> rouge <code>#D9534F</code>, <code>En attente</code> orange <code>#F4A623</code> (texte blanc gras pour les trois), et jaune <code>#FFFF00</code> quand la ligne a une Date_Demande mais pas de Statut, règle <code>=($B3&lt;&gt;"")*($M3="")</code>. Le jaune signale une action à faire, comme dans le suivi des devis (<code>Suivi_Devis_K137.xlsx</code>).</li>
+<li>Seule la colonne Statut est colorée, par une mise en forme conditionnelle sur <code>M3:M2000</code> (4 règles, dans cet ordre) : <code>Validé</code> vert <code>#5CB85C</code>, <code>Refusé</code> rouge <code>#D9534F</code>, <code>En attente</code> orange <code>#F4A623</code> (texte blanc gras pour les trois), et jaune <code>#FFFF00</code> quand la ligne a une Date_Demande mais pas de Statut, règle <code>=($B3&lt;&gt;"")*($M3="")</code>. Le jaune signale une action à faire, comme dans le suivi des devis.</li>
 <li>Les lignes ajoutées par le flux de saisie reprennent le format de la dernière ligne du tableau. Avant le 08/12, cette ligne était en bleu marine, d'où des demandes entièrement bleues. Si une nouvelle ligne arrive colorée, refaire le format à partir d'une ligne blanche (pinceau de reproduction de mise en forme).</li>
 </ul>
 <p>Excel en ligne : pour saisir, double-clic sur la cellule, puis taper et Tab. Pour supprimer une ligne, clic sur le numéro de ligne, clic droit › Delete Row. Une saisie dans une colonne calculée se propage à toute la colonne.</p>
 <h2>8. Stock de bons</h2>
 <p>Dossier <code>Bons dotations</code> (ce dossier) : <code>1 - À découper</code>, <code>2 - Disponibles</code>, <code>3 - Envoyés</code>, <code>9 - Exports d'origine</code>, <code>outil</code>, <code>Journal des bons.csv</code>.</p>
-<p>Chaque mois : exporter depuis le logiciel de caisse un PDF de 10 pages × 4 bons « 1 activité achetée = 1 activité offerte » (export à voir avec le responsable d'exploitation), le déposer dans <code>1 - À découper</code>, double-cliquer sur <code>Découper les bons.cmd</code>. L'outil (<code>outil/Decouper-bons.ps1</code>, PowerShell 5.1, moteurs PDF et OCR de Windows) tourne <strong>sur un PC Windows, depuis le dossier synchronisé</strong> : un double-clic depuis SharePoint dans le navigateur ne fait rien. Il crée une page par fichier dans <code>2 - Disponibles</code>, avec la date de validité en tête du nom (<code>Bons_2027-08-31_20261204-1251_p01.pdf</code>), lue sur le bon par l'OCR (il la demande s'il ne la lit pas), range l'export dans <code>9 - Exports d'origine</code> et complète <code>Journal des bons.csv</code>.</p>
+<p>Chaque mois : exporter depuis le logiciel de caisse un PDF de plusieurs pages de 4 bons « 1 activité achetée = 1 activité offerte » (export à voir avec le responsable d'exploitation), le déposer dans <code>1 - À découper</code>, double-cliquer sur <code>Découper les bons.cmd</code>. L'outil (<code>outil/Decouper-bons.ps1</code>, PowerShell 5.1, moteurs PDF et OCR de Windows) tourne <strong>sur un PC Windows, depuis le dossier synchronisé</strong> : un double-clic depuis SharePoint dans le navigateur ne fait rien. Il crée une page par fichier dans <code>2 - Disponibles</code>, avec la date de validité en tête du nom (<code>Bons_2027-08-31_20261204-1251_p01.pdf</code>), lue sur le bon par l'OCR (il la demande s'il ne la lit pas), range l'export dans <code>9 - Exports d'origine</code> et complète <code>Journal des bons.csv</code>.</p>
 <h2>9. Mails d'alerte</h2>
 <table>
 <thead>
@@ -361,7 +362,7 @@ code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:13px;word-br
 </ul>
 <h2>11. Pannes connues et dépannage</h2>
 <h3>Make se coupe (aucune demande n'arrive)</h3>
-<p>Cause du 04/12/2026 à 18 h 22 : une notification de test à 11 champs a fait échouer le Parse CSV (« Number of columns on line 3 does not match header »). Make a désactivé le scénario ; les 6 envois suivants sont restés en file jusqu'au 08/12.</p>
+<p>Cause connue : [détail retiré pour diffusion]. Make désactive alors le scénario, et les envois suivants restent en file.</p>
 <ol>
 <li>Make › scénario « Demandes de lots » › Historique : lire l'erreur.</li>
 <li>Menu Webhooks › « Formulaire Lots » › file : supprimer les envois de test, sinon ils arrivent dans le classeur.</li>
